@@ -24,7 +24,7 @@ namespace bluetooth {
      * Turn Bluetooth on or off.
      * @param enabled true to turn on, false to turn off
      */
-    //% blockId=btSetEnabled
+    //% blockId=bt_set_enabled
     //% block="set bluetooth $enabled"
     //% shim=bluetooth::setEnabled
     //% enabled.shadow="toggleOnOff"
@@ -39,7 +39,7 @@ namespace bluetooth {
      * Connect to another EV3 brick by its name over Bluetooth.
      * @param brickName name of the brick to connect to, eg: "EV3"
      */
-    //% blockId=btConnectToBrick
+    //% blockId=bt_connect_to_brick
     //% block="connect to brick $brickName"
     //% shim=bluetooth::connectToBrick
     //% weight=100
@@ -53,7 +53,7 @@ namespace bluetooth {
      * Returns true if connected to the specified brick.
      * @param brickName name of the brick to check, eg: "EV3"
      */
-    //% blockId=btIsConnected
+    //% blockId=bt_is_connected
     //% block="bluetooth connected to $brickName"
     //% shim=bluetooth::isConnected
     //% weight=90
@@ -67,7 +67,7 @@ namespace bluetooth {
      * Disconnect from a specific brick.
      * @param brickName name of the brick to disconnect, eg: "EV3"
      */
-    //% blockId=btDisconnect
+    //% blockId=bt_disconnect
     //% block="disconnect from brick $brickName"
     //% shim=bluetooth::disconnectBrick
     //% weight=80
@@ -80,7 +80,7 @@ namespace bluetooth {
     /**
      * Returns the status of the Bluetooth connection.
      */
-    //% blockId=btStatus
+    //% blockId=bt_status
     //% block="bluetooth status"
     //% shim=bluetooth::status
     //% weight=75
@@ -94,7 +94,7 @@ namespace bluetooth {
      * @param mailbox the mailbox name, eg: "mailbox1"
      * @param value the text to send, eg: "hello"
      */
-    //% blockId=btSendText
+    //% blockId=bt_send_text
     //% block="send text $value to mailbox $mailbox"
     //% shim=bluetooth::sendTextMessage
     //% mailbox.defl="mailbox1"
@@ -110,7 +110,7 @@ namespace bluetooth {
      * @param mailbox the mailbox name, eg: "mailbox1"
      * @param value the number to send, eg: 0
      */
-    //% blockId=btSendNumber
+    //% blockId=bt_send_number
     //% block="send number $value to mailbox $mailbox"
     //% shim=bluetooth::sendNumberMessage
     //% weight=90
@@ -126,7 +126,7 @@ namespace bluetooth {
      * @param mailbox the mailbox name, eg: "mailbox1"
      * @param value the logic value to send
      */
-    //% blockId=btSendLogic
+    //% blockId=bt_send_logic
     //% block="send logic $value to mailbox $mailbox"
     //% shim=bluetooth::sendLogicMessage
     //% weight=80
@@ -141,7 +141,7 @@ namespace bluetooth {
      * @param mailbox the mailbox name, eg: "mailbox1"
      * @param handler code to run when a message arrives
      */
-    //% blockId=btOnTextReceived
+    //% blockId=bt_on_text_received
     //% block="on text received $receivedText in mailbox $mailbox"
     //% weight=100
     //% group="Receive"
@@ -161,7 +161,7 @@ namespace bluetooth {
      * @param mailbox the mailbox name, eg: "mailbox1"
      * @param handler code to run when a number arrives
      */
-    //% blockId=btOnNumberReceived
+    //% blockId=bt_on_number_received
     //% block="on number received $receivedNumber in mailbox $mailbox"
     //% weight=90
     //% group="Receive"
@@ -181,7 +181,7 @@ namespace bluetooth {
      * @param mailbox the mailbox name, eg: "mailbox1"
      * @param handler code to run when a logic value arrives
      */
-    //% blockId=btOnLogicReceived
+    //% blockId=bt_on_logic_received
     //% block="on logic received $receivedLogic in mailbox $mailbox"
     //% weight=80
     //% group="Receive"
@@ -200,7 +200,7 @@ namespace bluetooth {
      * Read the last text message received in the specified mailbox.
      * @param mailbox the mailbox name, eg: "mailbox1"
      */
-    //% blockId=btReadText
+    //% blockId=bt_read_text
     //% block="read text from mailbox $mailbox"
     //% shim=bluetooth::readTextMessage
     //% weight=70
@@ -214,7 +214,7 @@ namespace bluetooth {
      * Read the last number received in the specified mailbox.
      * @param mailbox the mailbox name, eg: "mailbox1"
      */
-    //% blockId=btReadNumber
+    //% blockId=bt_read_number
     //% block="read number from mailbox $mailbox"
     //% shim=bluetooth::readNumberMessage
     //% weight=60
@@ -228,7 +228,7 @@ namespace bluetooth {
      * Read the last logic (boolean) value received in the specified mailbox.
      * @param mailbox the mailbox name, eg: "mailbox1"
      */
-    //% blockId=btReadLogic
+    //% blockId=bt_read_logic
     //% block="read logic from mailbox $mailbox"
     //% shim=bluetooth::readLogicMessage
     //% weight=50
