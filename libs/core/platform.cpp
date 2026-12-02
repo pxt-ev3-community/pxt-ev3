@@ -21,10 +21,6 @@ namespace pxt {
 #define CMD_DMESG 3 // Request dump of runtime debug log (dmesg) buffer
 #define CMD_PING 4 // Healthcheck ping: check if PXT app is currently running
 
-#define EV3_AF_BLUETOOTH 31 // Linux socket address family for Bluetooth (AF_BLUETOOTH)
-
-#define VM_BRICK_NAME_SIZE 120 // Maximum size of the EV3 brick name in LMS2012 VM memory
-
 int lmsPid; // Process ID of the LEGO LMS2012 firmware, paused (SIGSTOP) during PXT execution
 static pthread_t mainThreadId; // Main JavaScript user execution thread ID
 
