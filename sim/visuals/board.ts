@@ -99,6 +99,7 @@ namespace pxsim.visuals {
     const EV3_HEIGHT = 151.66585;
     export const SCREEN_WIDTH = 178;
     export const SCREEN_HEIGHT = 128;
+    
     export interface IBoardTheme {
         accent?: string;
         highContrast?: boolean;
@@ -140,6 +141,7 @@ namespace pxsim.visuals {
     }
 
     export class EV3View implements BoardView {
+        
         public static BOARD_WIDTH = 500;
         public static BOARD_HEIGHT = 500;
 
@@ -275,6 +277,13 @@ namespace pxsim.visuals {
                     }
                     break;
                 }
+                case NodeType.NXTSoundSensor: {
+                    const state = ev3board().getInputNodes()[port] as NXTSoundSensorNode;
+                    if (state.getMode() != NXTSoundSensorMode.None) {
+                        view = new SoundLevelControl(this.element, this.defs, state, port);
+                    }
+                    break;
+                }
                 case NodeType.MediumMotor:
                 case NodeType.LargeMotor: {
                     const state = ev3board().getMotors()[port];
@@ -313,10 +322,12 @@ namespace pxsim.visuals {
                     view = new UltrasonicSensorView(port); break;
                 case NodeType.InfraredSensor:
                     view = new InfraredView(port); break;
-                case NodeType.NXTLightSensor:
-                    view = new NXTLightSensorView(port); break;
                 case NodeType.NXTTouchSensor:
                     view = new NXTTouchSensorView(port); break;
+                case NodeType.NXTLightSensor:
+                    view = new NXTLightSensorView(port); break;
+                case NodeType.NXTSoundSensor:
+                    view = new NXTSoundSensorView(port); break;
                 case NodeType.Brick:
                     //return new BrickView(0);
                     view = this.layoutView.getBrick(); break;
@@ -424,6 +435,8 @@ namespace pxsim.visuals {
             this.screenCanvasCtx = this.screenCanvas.getContext("2d");
 
             this.screenCanvasTemp = document.createElement("canvas");
+            this.screenCanvasTemp.width = SCREEN_WIDTH;
+            this.screenCanvasTemp.height = SCREEN_HEIGHT;
             this.screenCanvasTemp.style.display = 'none';
         }
 
@@ -563,23 +576,21 @@ namespace pxsim.visuals {
 
             this.screenCanvas.style.top = `${bBox.top + 1}px`;
             this.screenCanvas.style.left = `${bBox.left + ((bBox.width - this.screenScaledWidth) * 0.5)}px`;
-            this.screenCanvas.width = this.screenScaledWidth;
-            this.screenCanvas.height = this.screenScaledHeight;
+            this.screenCanvas.style.width = `${this.screenScaledWidth}px`;
+            this.screenCanvas.style.height = `${this.screenScaledHeight}px`;
 
             this.screenCanvas.style.cursor = !isLandscape ? "zoom-in" : "zoom-out";
 
-            this.screenCanvasData = this.screenCanvasCtx.getImageData(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+            if (this.screenCanvas.width !== SCREEN_WIDTH || this.screenCanvas.height !== SCREEN_HEIGHT) {
+                this.screenCanvas.width = SCREEN_WIDTH;
+                this.screenCanvas.height = SCREEN_HEIGHT;
+            }
 
-            new Uint32Array(this.screenCanvasData.data.buffer).set(state.screen)
-
-            // Move the image to another canvas element in order to scale it
-            this.screenCanvasTemp.style.width = `${SCREEN_WIDTH}`;
-            this.screenCanvasTemp.style.height = `${SCREEN_HEIGHT}`;
-
-            this.screenCanvasTemp.getContext("2d").putImageData(this.screenCanvasData, 0, 0);
-
-            this.screenCanvasCtx.scale(scale, scale);
-            this.screenCanvasCtx.drawImage(this.screenCanvasTemp, 0, 0);
+            if (!this.screenCanvasData) {
+                this.screenCanvasData = this.screenCanvasCtx.createImageData(SCREEN_WIDTH, SCREEN_HEIGHT);
+            }
+            new Uint32Array(this.screenCanvasData.data.buffer).set(state.screen);
+            this.screenCanvasCtx.putImageData(this.screenCanvasData, 0, 0);
         }
 
         private updateXY(width: number, height: number) {

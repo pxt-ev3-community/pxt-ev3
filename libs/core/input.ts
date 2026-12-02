@@ -333,7 +333,9 @@ namespace sensors.internal {
             sensors.__sensorUsed(this._port, this._deviceType());
         }
 
-        _activated() { }
+        _activated() {
+            // Pass
+        }
 
         // 1-based
         port() {
@@ -397,8 +399,8 @@ namespace sensors.internal {
             return analogMM.getNumber(NumberFormat.Int16LE, AnalogOff.InPin6 + 2 * this._port);
         }
 
-        protected _writeDcm(value: string) {
-            writeDcm(this._port, value.charCodeAt(0));
+        protected _writeDcm(value: DcmMode) {
+            writeDcm(this._port, value);
         }
 
         _deviceType() {
@@ -634,7 +636,7 @@ namespace sensors.internal {
         const buf = control.createBuffer(DAL.NUM_INPUTS);
         // '-' keeps the current DCM state for the port
         for (let i = 0; i < DAL.NUM_INPUTS; i++) {
-            buf[i] = "-".charCodeAt(0);
+            buf[i] = DcmMode.Keep;
         }
         // '0'..'7' select predefined DCM output configurations
         // 'f' releases (floats) all DCM-controlled output pins
@@ -694,6 +696,15 @@ namespace sensors.internal {
 
     function getI2cNumber(length: number, format: NumberFormat, off: number, port: number) {
         return getI2cBytes(port, length).getNumber(format, off);
+    }
+
+    export const enum DcmMode {
+        Keep = 0x2D, // ASCII '-': Keep current state of the pins (no change)
+        Float = 0x66, // ASCII 'f': Float / high-impedance mode (all output pins released)
+        AllLow = 0x30, // ASCII '0': Pin 5 LOW, Pin 6 LOW (neither pin driven)
+        Pin6High = 0x31, // ASCII '1': Pin 5 LOW, Pin 6 HIGH (signal on Pin 6)
+        Pin5High = 0x32, // ASCII '2': Pin 5 HIGH, Pin 6 LOW (signal on Pin 5; powers NXT Light LED & Sound dBA filter)
+        BothHigh = 0x33 // ASCII '3': Pin 5 HIGH, Pin 6 HIGH (signal on both pins)
     }
 
     const enum NxtColOff {
