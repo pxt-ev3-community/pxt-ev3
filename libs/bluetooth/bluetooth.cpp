@@ -14,6 +14,7 @@
 #include <dirent.h>
 #include <stdarg.h>
 #include <signal.h>
+#include <sys/ioctl.h>
 
 // ──────────────────────────────────────────────────────────────────────────────
 // EV3 Bluetooth brick-to-brick messaging
@@ -55,6 +56,21 @@
 #define MBOX_TYPE_NUMERIC 1
 #define MBOX_TYPE_LOGIC 2
 
+// BlueZ HCI socket ioctl constants and structs (Linux net/bluetooth/hci_sock.h & hci.h)
+#define EV3_BTPROTO_HCI   1
+#define EV3_HCIDEVUP      _IOW('H', 201, int)
+#define EV3_HCIDEVDOWN    _IOW('H', 202, int)
+#define EV3_HCIGETDEVINFO _IOR('H', 211, int)
+#define EV3_HCISETSCAN    _IOW('H', 221, int)
+#define EV3_HCI_UP_BIT    0
+#define EV3_HCI_PSCAN_BIT 3
+#define EV3_HCI_ISCAN_BIT 4
+#define EV3_SCAN_INQUIRY  0x01
+#define EV3_SCAN_PAGE     0x02
+#define EV3_HCI_MAX_NAME_LENGTH      248
+#define EV3_HCI_OP_WRITE_LOCAL_NAME  0x0c13
+#define EV3_HCI_OP_WRITE_SCAN_ENABLE 0x0c1a
+
 // sockaddr_rc — mirrors BlueZ struct sockaddr_rc
 struct BtBdAddr { 
     uint8_t b[6];
@@ -64,6 +80,47 @@ struct SockAddrRc {
     sa_family_t rc_family;
     BtBdAddr rc_bdaddr;
     uint8_t rc_channel;
+};
+
+struct SockAddrHci {
+    sa_family_t hci_family;
+    uint16_t hci_dev;
+    uint16_t hci_channel;
+};
+
+struct HciDevStats {
+    uint32_t err_rx;
+    uint32_t err_tx;
+    uint32_t cmd_tx;
+    uint32_t evt_rx;
+    uint32_t acl_tx;
+    uint32_t acl_rx;
+    uint32_t sco_tx;
+    uint32_t sco_rx;
+    uint32_t byte_rx;
+    uint32_t byte_tx;
+};
+
+struct HciDevInfo {
+    uint16_t dev_id;
+    char name[8];
+    BtBdAddr bdaddr;
+    uint32_t flags;
+    uint8_t type;
+    uint8_t features[8];
+    uint32_t pkt_type;
+    uint32_t link_policy;
+    uint32_t link_mode;
+    uint16_t acl_mtu;
+    uint16_t acl_pkts;
+    uint16_t sco_mtu;
+    uint16_t sco_pkts;
+    HciDevStats stat;
+};
+
+struct HciDevReq {
+    uint16_t dev_id;
+    uint32_t dev_opt;
 };
 
 // Connection slot
@@ -92,11 +149,16 @@ static BtConnection btConns[BT_MAX_CONNECTIONS];
 static int btConnCount = 0;
 static pthread_mutex_t btMutex = PTHREAD_MUTEX_INITIALIZER;
 static bool btRxRunning = false;
-static bool btServerRunning = false;
+static volatile bool btServerRunning = false;
+static pthread_t btServerTid;
+static bool btServerThreadStarted = false;
+static pthread_mutex_t btServerReadyMutex = PTHREAD_MUTEX_INITIALIZER;
+static bool btServerBindDone = false;
 static int serverFd1 = -1;
 static int serverFd2 = -1;
 static pthread_mutex_t btInitMutex = PTHREAD_MUTEX_INITIALIZER;
 static bool btInitialized = false;
+static bool btEnabled = false;
 
 static pthread_mutex_t btStatusMutex = PTHREAD_MUTEX_INITIALIZER;
 static char btLastStatus[256] = "ready";
@@ -105,7 +167,8 @@ static MailboxSlot mailboxSlots[MAX_MAILBOX_SLOTS];
 static int mailboxSlotCount = 0;
 
 // Forward declarations
-static void ensureBtServer();
+static void ensureBtServer(bool waitForBind = false);
+static void stopBtServer();
 static void ensureRxThread();
 static void initBluetooth();
 static bool findNameByAddr(const char *macStr, char nameOut[VM_BRICK_NAME_SIZE]);
@@ -705,9 +768,15 @@ static void *btServerThread(void *) {
         setBtStatus("Srv err S1:e%d S2:e%d", s1Err, s2Err);
         DMESG("BT: server could not bind any RFCOMM channels (s1Err=%d, s2Err=%d)", s1Err, s2Err);
         btServerRunning = false;
+        pthread_mutex_lock(&btServerReadyMutex);
+        btServerBindDone = true;
+        pthread_mutex_unlock(&btServerReadyMutex);
         return NULL;
     } else {
         setBtStatus("Srv ok S1:%s S2:%s", serverFd1 >= 0 ? "ok" : "err", serverFd2 >= 0 ? "ok" : "err");
+        pthread_mutex_lock(&btServerReadyMutex);
+        btServerBindDone = true;
+        pthread_mutex_unlock(&btServerReadyMutex);
     }
 
     while (btServerRunning) {
@@ -724,8 +793,11 @@ static void *btServerThread(void *) {
             if (serverFd2 > maxFd) maxFd = serverFd2;
         }
 
-        struct timeval tv = { 1, 0 }; // 1 sec timeout
+        if (maxFd < 0 || !btServerRunning) break;
+
+        struct timeval tv = { 0, 200000 }; // 200ms timeout for responsive shutdown
         int rc = select(maxFd + 1, &fds, NULL, NULL, &tv);
+        if (!btServerRunning) break;
         if (rc <= 0) continue;
 
         int activeServers[2] = { serverFd1, serverFd2 };
@@ -802,26 +874,223 @@ static void *btServerThread(void *) {
         close(serverFd2);
         serverFd2 = -1;
     }
+    btServerRunning = false;
     return NULL;
 }
 
-static void ensureBtServer() {
+static void ensureBtServer(bool waitForBind) {
     if (btServerRunning) return;
+    if (btServerThreadStarted) {
+        pthread_join(btServerTid, NULL);
+        btServerThreadStarted = false;
+    }
+    pthread_mutex_lock(&btServerReadyMutex);
+    btServerBindDone = false;
+    pthread_mutex_unlock(&btServerReadyMutex);
+
     btServerRunning = true;
-    pthread_t tid;
-    pthread_create(&tid, NULL, btServerThread, NULL);
-    pthread_detach(tid);
+    if (pthread_create(&btServerTid, NULL, btServerThread, NULL) == 0) {
+        btServerThreadStarted = true;
+        if (waitForBind) {
+            for (int i = 0; i < 200; i++) {
+                pthread_mutex_lock(&btServerReadyMutex);
+                bool done = btServerBindDone;
+                pthread_mutex_unlock(&btServerReadyMutex);
+                if (done) break;
+                usleep(10000);
+            }
+        }
+    } else {
+        btServerRunning = false;
+    }
+}
+
+static void stopBtServer() {
+    btServerRunning = false;
+    if (btServerThreadStarted) {
+        pthread_join(btServerTid, NULL);
+        btServerThreadStarted = false;
+    }
+}
+
+static void loadLocalBrickName(char *out, size_t maxLen) {
+    if (!out || maxLen == 0) return;
+    out[0] = 0;
+
+    const char *paths[] = {
+        "./settings/BrickName",
+        "/home/root/lms2012/sys/settings/BrickName"
+    };
+    for (size_t i = 0; i < sizeof(paths) / sizeof(paths[0]); i++) {
+        FILE *f = fopen(paths[i], "r");
+        if (f) {
+            if (fgets(out, (int)maxLen, f)) {
+                out[strcspn(out, "\r\n")] = 0;
+            }
+            fclose(f);
+            if (out[0] != 0) return;
+        }
+    }
+    if (gethostname(out, maxLen) == 0) {
+        out[maxLen - 1] = 0;
+    }
+}
+
+static bool hciSendCmd(uint16_t devId, uint16_t opcode, const void *params, uint8_t paramLen) {
+    int cmdSock = socket(EV3_AF_BLUETOOTH, SOCK_RAW, EV3_BTPROTO_HCI);
+    if (cmdSock < 0) return false;
+
+    SockAddrHci addr;
+    memset(&addr, 0, sizeof(addr));
+    addr.hci_family = EV3_AF_BLUETOOTH;
+    addr.hci_dev = devId;
+    addr.hci_channel = 0;
+    if (bind(cmdSock, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+        close(cmdSock);
+        return false;
+    }
+
+    uint8_t pkt[4 + EV3_HCI_MAX_NAME_LENGTH];
+    if ((int)paramLen > EV3_HCI_MAX_NAME_LENGTH) {
+        close(cmdSock);
+        return false;
+    }
+    pkt[0] = 0x01; // HCI_COMMAND_PKT
+    pkt[1] = opcode & 0xFF;
+    pkt[2] = (opcode >> 8) & 0xFF;
+    pkt[3] = paramLen;
+    if (paramLen > 0 && params) {
+        memcpy(pkt + 4, params, paramLen);
+    }
+
+    ssize_t written = write(cmdSock, pkt, 4 + paramLen);
+    usleep(30000);
+    close(cmdSock);
+    return written == (ssize_t)(4 + paramLen);
+}
+
+static void hciApplyNameAndScan(int hciSock) {
+    char brickName[EV3_HCI_MAX_NAME_LENGTH];
+    memset(brickName, 0, sizeof(brickName));
+    loadLocalBrickName(brickName, sizeof(brickName));
+    if (brickName[0] != 0) {
+        hciSendCmd(0, EV3_HCI_OP_WRITE_LOCAL_NAME, brickName, EV3_HCI_MAX_NAME_LENGTH);
+    }
+
+    HciDevReq dr;
+    dr.dev_id = 0;
+    dr.dev_opt = EV3_SCAN_INQUIRY | EV3_SCAN_PAGE;
+    ioctl(hciSock, EV3_HCISETSCAN, &dr);
+
+    uint8_t scanMode = EV3_SCAN_INQUIRY | EV3_SCAN_PAGE;
+    hciSendCmd(0, EV3_HCI_OP_WRITE_SCAN_ENABLE, &scanMode, 1);
+}
+
+static bool hciGetInfo(HciDevInfo &di, int &errOut) {
+    int hciSock = socket(EV3_AF_BLUETOOTH, SOCK_RAW, EV3_BTPROTO_HCI);
+    if (hciSock < 0) {
+        errOut = errno;
+        return false;
+    }
+    memset(&di, 0, sizeof(di));
+    di.dev_id = 0;
+    if (ioctl(hciSock, EV3_HCIGETDEVINFO, &di) < 0) {
+        errOut = errno;
+        close(hciSock);
+        return false;
+    }
+    close(hciSock);
+    return true;
+}
+
+static bool hciIsUp() {
+    HciDevInfo di;
+    int err = 0;
+    if (!hciGetInfo(di, err)) return false;
+    return (di.flags & (1u << EV3_HCI_UP_BIT)) != 0;
+}
+
+static bool hciSetPower(bool on, int &errOut) {
+    int hciSock = socket(EV3_AF_BLUETOOTH, SOCK_RAW, EV3_BTPROTO_HCI);
+    if (hciSock < 0) {
+        errOut = errno;
+        return false;
+    }
+
+    HciDevInfo di;
+    memset(&di, 0, sizeof(di));
+    di.dev_id = 0;
+    if (ioctl(hciSock, EV3_HCIGETDEVINFO, &di) < 0) {
+        errOut = errno;
+        close(hciSock);
+        return false;
+    }
+
+    if (on) {
+        bool transitionedUp = false;
+        if ((di.flags & (1u << EV3_HCI_UP_BIT)) == 0) {
+            if (ioctl(hciSock, EV3_HCIDEVUP, 0) < 0 && errno != EALREADY) {
+                errOut = errno;
+                close(hciSock);
+                return false;
+            }
+            transitionedUp = true;
+        }
+        if (transitionedUp) {
+            // Wait for TI CC2560 controller reset and BlueZ post-UP setup (matches lms2012)
+            usleep(400000);
+        }
+
+        hciApplyNameAndScan(hciSock);
+
+        // Verify UP and scan bits; retry once if BlueZ overwrote scan mode during init
+        const uint32_t scanMask = (1u << EV3_HCI_PSCAN_BIT) | (1u << EV3_HCI_ISCAN_BIT);
+        memset(&di, 0, sizeof(di));
+        di.dev_id = 0;
+        if (ioctl(hciSock, EV3_HCIGETDEVINFO, &di) == 0 && (di.flags & scanMask) != scanMask) {
+            usleep(200000);
+            hciApplyNameAndScan(hciSock);
+        }
+    } else {
+        if ((di.flags & (1u << EV3_HCI_UP_BIT)) != 0) {
+            if (ioctl(hciSock, EV3_HCIDEVDOWN, 0) < 0 && errno != EALREADY) {
+                errOut = errno;
+                close(hciSock);
+                return false;
+            }
+        }
+    }
+
+    // Verify resulting hardware interface state
+    memset(&di, 0, sizeof(di));
+    di.dev_id = 0;
+    if (ioctl(hciSock, EV3_HCIGETDEVINFO, &di) < 0) {
+        errOut = errno;
+        close(hciSock);
+        return false;
+    }
+    close(hciSock);
+
+    bool isUp = (di.flags & (1u << EV3_HCI_UP_BIT)) != 0;
+    if (isUp != on) {
+        errOut = EIO;
+        return false;
+    }
+    return true;
 }
 
 static void initBluetooth() {
     pthread_mutex_lock(&btInitMutex);
     if (!btInitialized) {
         btInitialized = true;
+        btEnabled = true;
         signal(SIGPIPE, SIG_IGN);
-        // Ensure local Bluetooth adapter is UP and connectable (Page Scan + Inquiry Scan)
-        system("/usr/bin/hciconfig hci0 up 2>/dev/null; /usr/bin/hciconfig hci0 piscan 2>/dev/null");
+        int err = 0;
+        if (!hciSetPower(true, err)) {
+            DMESG("BT: hciSetPower(true) on init failed errno=%d", err);
+        }
         checkInheritedSockets();
-        ensureBtServer();
+        ensureBtServer(false);
         ensureRxThread();
     }
     pthread_mutex_unlock(&btInitMutex);
@@ -865,6 +1134,10 @@ static uint16_t msgCounter = 0;
 static void broadcastMailbox(const char *mailbox, const uint8_t *payload, int payloadLen) {
     if (!mailbox) return;
     initBluetooth();
+    if (!btEnabled) {
+        DMESG("BT: broadcastMailbox '%s' skipped - bluetooth is disabled", mailbox);
+        return;
+    }
     uint16_t mc = ++msgCounter;
 
     int targets[BT_MAX_CONNECTIONS];
@@ -929,6 +1202,63 @@ String status() {
 }
 
 //%
+void setEnabled(bool enabled) {
+    initBluetooth();
+    pthread_mutex_lock(&btInitMutex);
+    int err = 0;
+    if (enabled) {
+        if (!btEnabled || !hciIsUp()) {
+            if (!hciSetPower(true, err)) {
+                btEnabled = false;
+                setBtStatus("On err: e%d", err);
+                DMESG("BT: enable failed errno=%d", err);
+            } else {
+                btEnabled = true;
+                setBtStatus("ready");
+                ensureBtServer(true);
+                ensureRxThread();
+                HciDevInfo di;
+                const uint32_t scanMask = (1u << EV3_HCI_PSCAN_BIT) | (1u << EV3_HCI_ISCAN_BIT);
+                if (hciGetInfo(di, err) && (di.flags & scanMask) != scanMask) {
+                    setBtStatus("No scan f:%x", di.flags);
+                    DMESG("BT: scan flags missing after enable: flags=0x%x", di.flags);
+                }
+                DMESG("BT: enabled");
+            }
+        }
+    } else {
+        if (btEnabled || hciIsUp()) {
+            btEnabled = false;
+            // Disconnect all active connections
+            pthread_mutex_lock(&btMutex);
+            for (int i = 0; i < btConnCount; i++) {
+                if (btConns[i].fd >= 0) {
+                    close(btConns[i].fd);
+                    btConns[i].fd = -1;
+                }
+                btConns[i].active = false;
+                btConns[i].rxLen = 0;
+            }
+            btConnCount = 0;
+            pthread_mutex_unlock(&btMutex);
+
+            // Stop server thread cleanly before powering down HCI adapter
+            stopBtServer();
+
+            // Power down local adapter via HCI ioctl and verify HCI_UP == 0
+            if (hciSetPower(false, err)) {
+                setBtStatus("disabled");
+                DMESG("BT: disabled");
+            } else {
+                setBtStatus("Off err: e%d", err);
+                DMESG("BT: disable failed errno=%d", err);
+            }
+        }
+    }
+    pthread_mutex_unlock(&btInitMutex);
+}
+
+//%
 void connectToBrick(String brickName) {
     if (!brickName) {
         setBtStatus("Err: null name");
@@ -941,6 +1271,11 @@ void connectToBrick(String brickName) {
     }
 
     initBluetooth();
+    if (!btEnabled) {
+        setBtStatus("Err: bt disabled");
+        DMESG("BT: connectToBrick '%s' failed - bluetooth is disabled", name);
+        return;
+    }
 
     pthread_mutex_lock(&btMutex);
     for (int i = 0; i < btConnCount; i++) {
@@ -1096,6 +1431,7 @@ void connectToBrick(String brickName) {
 //%
 bool isConnected(String brickName) {
     initBluetooth();
+    if (!btEnabled) return false;
     pthread_mutex_lock(&btMutex);
     bool found = false;
     if (!brickName || brickName->getUTF8Size() == 0) {

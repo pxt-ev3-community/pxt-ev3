@@ -21,6 +21,21 @@ const enum MailboxDataType {
 namespace bluetooth {
 
     /**
+     * Turn Bluetooth on or off.
+     * @param enabled true to turn on, false to turn off
+     */
+    //% blockId=btSetEnabled
+    //% block="set bluetooth $enabled"
+    //% shim=bluetooth::setEnabled
+    //% enabled.shadow="toggleOnOff"
+    //% enabled.defl=true
+    //% weight=105
+    //% group="Connection"
+    export function setEnabled(enabled: boolean): void {
+        return;
+    }
+
+    /**
      * Connect to another EV3 brick by its name over Bluetooth.
      * @param brickName name of the brick to connect to, eg: "EV3"
      */
