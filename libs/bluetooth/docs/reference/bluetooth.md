@@ -29,6 +29,7 @@ bluetooth.onTextReceived("mailbox1", function (receivedText) {
 [bluetooth connected to](/reference/bluetooth/is-connected),
 [disconnect from brick](/reference/bluetooth/disconnect-brick),
 [bluetooth status](/reference/bluetooth/status),
+[bluetooth debug status](/reference/bluetooth/debug-status),
 [send text](/reference/bluetooth/send-text-message),
 [send number](/reference/bluetooth/send-number-message),
 [send logic](/reference/bluetooth/send-logic-message),

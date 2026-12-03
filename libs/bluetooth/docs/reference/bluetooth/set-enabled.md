@@ -19,11 +19,11 @@ Use the Up and Down buttons on the brick to toggle Bluetooth and display its sta
 ```blocks
 brick.buttonUp.onEvent(ButtonEvent.Pressed, function () {
     bluetooth.setEnabled(true)
-    brick.showString(bluetooth.status(), 1)
+    brick.setStatusLight(StatusLight.Green)
 })
 brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
     bluetooth.setEnabled(false)
-    brick.showString(bluetooth.status(), 1)
+    brick.setStatusLight(StatusLight.Off)
 })
 ```
 

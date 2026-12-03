@@ -56,6 +56,13 @@
 #define MBOX_TYPE_NUMERIC 1
 #define MBOX_TYPE_LOGIC 2
 
+// BluetoothStatus enum values — must match BluetoothStatus in bluetooth.ts
+#define BT_STATUS_DISABLED 0
+#define BT_STATUS_READY 1
+#define BT_STATUS_CONNECTING 2
+#define BT_STATUS_CONNECTED 3
+#define BT_STATUS_ERROR 4
+
 // BlueZ HCI socket ioctl constants and structs (Linux net/bluetooth/hci_sock.h & hci.h)
 #define EV3_BTPROTO_HCI 1
 #define EV3_HCIDEVUP _IOW('H', 201, int)
@@ -158,10 +165,12 @@ static int serverFd1 = -1;
 static int serverFd2 = -1;
 static pthread_mutex_t btInitMutex = PTHREAD_MUTEX_INITIALIZER;
 static bool btInitialized = false;
-static bool btEnabled = false;
+static volatile bool btEnabled = false;
 
 static pthread_mutex_t btStatusMutex = PTHREAD_MUTEX_INITIALIZER;
 static char btLastStatus[256] = "ready";
+static bool btConnecting = false;
+static bool btLastError = false;
 
 static MailboxSlot mailboxSlots[MAX_MAILBOX_SLOTS];
 static int mailboxSlotCount = 0;
@@ -175,14 +184,33 @@ static bool hciGetInfo(HciDevInfo &di, int &errOut);
 static void hciEnsureScanEnabled();
 static bool findNameByAddr(const char *macStr, char nameOut[VM_BRICK_NAME_SIZE]);
 
+static void setBtDiagStatus(bool isError, const char *fmt, va_list args) {
+    pthread_mutex_lock(&btStatusMutex);
+    btLastError = isError;
+    vsnprintf(btLastStatus, sizeof(btLastStatus), fmt, args);
+    pthread_mutex_unlock(&btStatusMutex);
+    DMESG("BT STATUS: %s", btLastStatus);
+}
+
 static void setBtStatus(const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
-    pthread_mutex_lock(&btStatusMutex);
-    vsnprintf(btLastStatus, sizeof(btLastStatus), fmt, args);
-    pthread_mutex_unlock(&btStatusMutex);
+    setBtDiagStatus(false, fmt, args);
     va_end(args);
-    DMESG("BT STATUS: %s", btLastStatus);
+}
+
+static void setBtErrStatus(const char *fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    setBtDiagStatus(true, fmt, args);
+    va_end(args);
+}
+
+static void setBtConnecting(bool connecting) {
+    pthread_mutex_lock(&btStatusMutex);
+    btConnecting = connecting;
+    if (connecting) btLastError = false;
+    pthread_mutex_unlock(&btStatusMutex);
 }
 
 //// Helpers
@@ -796,7 +824,7 @@ static void *btServerThread(void *) {
     }
 
     if (serverFd1 < 0 && serverFd2 < 0) {
-        setBtStatus("Srv err S1:e%d S2:e%d", s1Err, s2Err);
+        setBtErrStatus("Srv err S1:e%d S2:e%d", s1Err, s2Err);
         DMESG("BT: server could not bind any RFCOMM channels (s1Err=%d, s2Err=%d)", s1Err, s2Err);
         btServerRunning = false;
         pthread_mutex_lock(&btServerReadyMutex);
@@ -1326,7 +1354,38 @@ namespace bluetooth {
 using namespace pxt;
 
 //%
-String status() {
+int status() {
+    initBluetooth();
+    pthread_mutex_lock(&btStatusMutex);
+    bool connecting = btConnecting;
+    bool lastErr = btLastError;
+    pthread_mutex_unlock(&btStatusMutex);
+
+    if (!btEnabled) {
+        return lastErr ? BT_STATUS_ERROR : BT_STATUS_DISABLED;
+    }
+    if (connecting) {
+        return BT_STATUS_CONNECTING;
+    }
+
+    pthread_mutex_lock(&btMutex);
+    bool hasConn = false;
+    for (int i = 0; i < btConnCount; i++) {
+        if (btConns[i].active && btConns[i].fd >= 0) {
+            hasConn = true;
+            break;
+        }
+    }
+    pthread_mutex_unlock(&btMutex);
+
+    if (hasConn) {
+        return BT_STATUS_CONNECTED;
+    }
+    return lastErr ? BT_STATUS_ERROR : BT_STATUS_READY;
+}
+
+//%
+String debugStatus() {
     char tmp[256];
     pthread_mutex_lock(&btStatusMutex);
     strncpy(tmp, btLastStatus, sizeof(tmp) - 1);
@@ -1344,7 +1403,7 @@ void setEnabled(bool enabled) {
         if (!btEnabled || !hciIsUp()) {
             if (!hciSetPower(true, err)) {
                 btEnabled = false;
-                setBtStatus("On err: e%d", err);
+                setBtErrStatus("On err: e%d", err);
                 DMESG("BT: enable failed errno=%d", err);
             } else {
                 btEnabled = true;
@@ -1354,7 +1413,7 @@ void setEnabled(bool enabled) {
                 HciDevInfo di;
                 const uint32_t scanMask = (1u << EV3_HCI_PSCAN_BIT) | (1u << EV3_HCI_ISCAN_BIT);
                 if (hciGetInfo(di, err) && (di.flags & scanMask) != scanMask) {
-                    setBtStatus("No scan f:%x", di.flags);
+                    setBtErrStatus("No scan f:%x", di.flags);
                     DMESG("BT: scan flags missing after enable: flags=0x%x", di.flags);
                 }
                 DMESG("BT: enabled");
@@ -1388,7 +1447,8 @@ void setEnabled(bool enabled) {
                 setBtStatus("disabled");
                 DMESG("BT: disabled");
             } else {
-                setBtStatus("Off err: e%d", err);
+                btEnabled = hciIsUp();
+                setBtErrStatus("Off err: e%d", err);
                 DMESG("BT: disable failed errno=%d", err);
             }
         }
@@ -1399,18 +1459,18 @@ void setEnabled(bool enabled) {
 //%
 void connectToBrick(String brickName) {
     if (!brickName) {
-        setBtStatus("Err: null name");
+        setBtErrStatus("Err: null name");
         return;
     }
     const char *name = brickName->getUTF8Data();
     if (!name || !name[0]) {
-        setBtStatus("Err: empty name");
+        setBtErrStatus("Err: empty name");
         return;
     }
 
     initBluetooth();
     if (!btEnabled) {
-        setBtStatus("Err: bt disabled");
+        setBtErrStatus("Err: bt disabled");
         DMESG("BT: connectToBrick '%s' failed - bluetooth is disabled", name);
         return;
     }
@@ -1426,12 +1486,13 @@ void connectToBrick(String brickName) {
     }
     if (btConnCount >= BT_MAX_CONNECTIONS) {
         pthread_mutex_unlock(&btMutex);
-        setBtStatus("Err: max conns (%d)", BT_MAX_CONNECTIONS);
+        setBtErrStatus("Err: max conns (%d)", BT_MAX_CONNECTIONS);
         DMESG("BT: max connections reached");
         return;
     }
     pthread_mutex_unlock(&btMutex);
 
+    setBtConnecting(true);
     setBtStatus("Resolving %s...", name);
 
     BtAddrList tried = {};
@@ -1468,15 +1529,17 @@ void connectToBrick(String brickName) {
         }
     }
 
+    setBtConnecting(false);
+
     if (tried.count == 0) {
-        setBtStatus("Not found: '%s'", name);
+        setBtErrStatus("Not found: '%s'", name);
         DMESG("BT: connectToBrick '%s' failed - address not found", name);
         return;
     }
 
     if (connectedFd < 0) {
         const char *macTail = strlen(lastAddr) >= 17 ? (lastAddr + 9) : lastAddr;
-        setBtStatus("F %s 1:%d 2:%d", macTail, ch1Err, ch2Err);
+        setBtErrStatus("F %s 1:%d 2:%d", macTail, ch1Err, ch2Err);
         DMESG("BT: failed to connect to '%s' (%s): c1=%d c2=%d", name, lastAddr, ch1Err, ch2Err);
         return;
     }
@@ -1503,7 +1566,7 @@ void connectToBrick(String brickName) {
         DMESG("BT: connected to '%s' (slot %d, fd %d)", name, slot, connectedFd);
     } else {
         close(connectedFd);
-        setBtStatus("Err: no slot");
+        setBtErrStatus("Err: no slot");
     }
     pthread_mutex_unlock(&btMutex);
 

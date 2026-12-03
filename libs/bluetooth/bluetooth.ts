@@ -1,4 +1,20 @@
 /**
+ * Connection status of the Bluetooth module.
+ */
+const enum BluetoothStatus {
+    //% block="disabled" blockIdentity=bluetooth.statusValue
+    Disabled = 0,
+    //% block="ready" blockIdentity=bluetooth.statusValue
+    Ready = 1,
+    //% block="connecting" blockIdentity=bluetooth.statusValue
+    Connecting = 2,
+    //% block="connected" blockIdentity=bluetooth.statusValue
+    Connected = 3,
+    //% block="error" blockIdentity=bluetooth.statusValue
+    Error = 4
+}
+
+/**
  * Data type for a mailbox message
  */
 const enum MailboxDataType {
@@ -91,7 +107,34 @@ namespace bluetooth {
     //% weight=75
     //% group="Connection"
     //% help=bluetooth/status
-    export function status(): string {
+    export function status(): BluetoothStatus {
+        return BluetoothStatus.Ready; // Stub for TypeScript/simulator; hardware uses C++ shim bluetooth::status
+    }
+
+    /**
+     * A Bluetooth status value.
+     * @param status the status value, eg: BluetoothStatus.Connected
+     */
+    //% blockId=bt_status_value
+    //% block="status $status"
+    //% shim=TD_ID
+    //% weight=74
+    //% group="Connection"
+    //% help=bluetooth/status
+    export function statusValue(status: BluetoothStatus): BluetoothStatus {
+        return status;
+    }
+
+    /**
+     * Returns the detailed Bluetooth diagnostic status string.
+     */
+    //% blockId=bt_debug_status
+    //% block="bluetooth debug status"
+    //% shim=bluetooth::debugStatus
+    //% blockHidden=1
+    //% group="Connection"
+    //% help=bluetooth/debug-status
+    export function debugStatus(): string {
         return "";
     }
 

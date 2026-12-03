@@ -14,11 +14,13 @@ The target brick must already be paired with this brick in the EV3 Bluetooth men
 
 ## Example
 
-Connect to a brick named `"EV3-Slave"` and show the connection status on line 1.
+Connect to a brick named `"EV3-Slave"` and turn the status light green if connected.
 
 ```blocks
 bluetooth.connectToBrick("EV3-Slave")
-brick.showString(bluetooth.status(), 1)
+if (bluetooth.status() == BluetoothStatus.Connected) {
+    brick.setStatusLight(StatusLight.Green)
+}
 ```
 
 ## See also
