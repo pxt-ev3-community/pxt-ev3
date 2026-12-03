@@ -51,7 +51,7 @@
 #define SYSTEM_REPLY_ERROR 0x05
 #define WRITEMAILBOX 0x9E
 
-// MailboxDataType values — must match enums.d.ts
+// MailboxDataType values — must match MailboxDataType in bluetooth.ts
 #define MBOX_TYPE_TEXT 0
 #define MBOX_TYPE_NUMERIC 1
 #define MBOX_TYPE_LOGIC 2
@@ -237,11 +237,23 @@ static uint32_t unpackU32LE(const uint8_t *src) {
 
 // Send a WRITEMAILBOX System Command packet
 static bool sendMailboxPacket(int fd, const char *mailbox, const uint8_t *payload, int payloadLen, uint16_t msgcount) {
-    if (fd < 0 || !mailbox) return false;
-    uint8_t buf[BT_MAX_MAILBOX_DATA + 64];
-    int pos = 0;
+    if (fd < 0 || !mailbox || payloadLen < 0) return false;
+    if (payloadLen > 0 && !payload) return false;
 
     int nameChars = (int)strlen(mailbox); // length EXCLUDING null terminator
+    if (nameChars <= 0) return false;
+    if (nameChars > BT_MAX_MAILBOX_NAME - 1) {
+        nameChars = BT_MAX_MAILBOX_NAME - 1;
+    }
+
+    uint8_t buf[BT_MAX_MAILBOX_NAME + BT_MAX_MAILBOX_DATA + 16];
+    const int headerBytes = 2 + 2 + 1 + 1 + 1 + (nameChars + 1) + 4;
+    const int maxPayload = (int)sizeof(buf) - headerBytes;
+    if (payloadLen > maxPayload) {
+        payloadLen = maxPayload;
+    }
+
+    int pos = 0;
 
     // [0-1] placeholder for message length
     buf[pos++] = 0;
@@ -255,8 +267,9 @@ static bool sendMailboxPacket(int fd, const char *mailbox, const uint8_t *payloa
     // [6] mailbox name length (EXCLUDING null terminator, per spec)
     buf[pos++] = (uint8_t)nameChars;
     // [7..] mailbox name (null-terminated)
-    memcpy(buf + pos, mailbox, nameChars + 1); // copy including null
-    pos += nameChars + 1;
+    memcpy(buf + pos, mailbox, nameChars);
+    pos += nameChars;
+    buf[pos++] = 0;
     // payload size (LE uint32)
     packU32LE(buf + pos, (uint32_t)payloadLen);
     pos += 4;
