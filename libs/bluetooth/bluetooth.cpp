@@ -171,6 +171,8 @@ static void ensureBtServer(bool waitForBind = false);
 static void stopBtServer();
 static void ensureRxThread();
 static void initBluetooth();
+static bool hciGetInfo(HciDevInfo &di, int &errOut);
+static void hciEnsureScanEnabled();
 static bool findNameByAddr(const char *macStr, char nameOut[VM_BRICK_NAME_SIZE]);
 
 static void setBtStatus(const char *fmt, ...) {
@@ -425,14 +427,37 @@ static bool parseBtAddr(const char *str, BtBdAddr &out) {
     return true;
 }
 
-// Search a specific file for a MAC / Brick Name mapping
-static bool searchFileForBrick(const char *path, const char *brickName, char addrOut[18]) {
-    FILE *f = fopen(path, "r");
-    if (!f) return false;
+#define MAX_BT_CANDIDATES 16
 
+struct BtAddrList {
+    char addrs[MAX_BT_CANDIDATES][18];
+    int count;
+};
+
+static bool containsAddr(const BtAddrList &list, const char *addr) {
+    for (int i = 0; i < list.count; i++) {
+        if (strcasecmp(list.addrs[i], addr) == 0) return true;
+    }
+    return false;
+}
+
+static void addUniqueAddr(BtAddrList &list, const char *addr) {
+    if (!addr || strlen(addr) != 17 || list.count >= MAX_BT_CANDIDATES) return;
+    BtBdAddr tmp;
+    if (!parseBtAddr(addr, tmp) || containsAddr(list, addr)) return;
+    strncpy(list.addrs[list.count], addr, 17);
+    list.addrs[list.count][17] = 0;
+    list.count++;
+}
+
+// Collect all MACs matching brickName from a file (newest entry first)
+static void collectAddrsFromFile(const char *path, const char *brickName, BtAddrList &list) {
+    FILE *f = fopen(path, "r");
+    if (!f) return;
+
+    BtAddrList fileMatches = {};
     char line[256];
-    bool found = false;
-    while (fgets(line, sizeof(line), f) && !found) {
+    while (fgets(line, sizeof(line), f)) {
         int llen = (int)strlen(line);
         while (llen > 0 && (line[llen - 1] == '\r' || line[llen - 1] == '\n' || line[llen - 1] == ' ')) {
             line[--llen] = 0;
@@ -443,28 +468,54 @@ static bool searchFileForBrick(const char *path, const char *brickName, char add
         char macCandidate[18];
         memcpy(macCandidate, line, 17);
         macCandidate[17] = 0;
-        if (parseBtAddr(macCandidate, testBd)) {
-            char *p = line + 17;
-            while (*p == ' ' || *p == '\t' || *p == '"' || *p == '=') {
-                p++;
-            }
-            char nameCandidate[VM_BRICK_NAME_SIZE];
-            strncpy(nameCandidate, p, sizeof(nameCandidate) - 1);
-            nameCandidate[sizeof(nameCandidate) - 1] = 0;
-            int nlen = (int)strlen(nameCandidate);
-            if (nlen > 0 && nameCandidate[nlen - 1] == '"') {
-                nameCandidate[--nlen] = 0;
-            }
+        if (!parseBtAddr(macCandidate, testBd)) continue;
 
-            if (strcasecmp(nameCandidate, brickName) == 0) {
-                strncpy(addrOut, macCandidate, 17);
-                addrOut[17] = 0;
-                found = true;
-            }
+        char *p = line + 17;
+        while (*p == ' ' || *p == '\t' || *p == '"' || *p == '=') {
+            p++;
+        }
+        char nameCandidate[VM_BRICK_NAME_SIZE];
+        strncpy(nameCandidate, p, sizeof(nameCandidate) - 1);
+        nameCandidate[sizeof(nameCandidate) - 1] = 0;
+        int nlen = (int)strlen(nameCandidate);
+        if (nlen > 0 && nameCandidate[nlen - 1] == '"') {
+            nameCandidate[--nlen] = 0;
+        }
+
+        if (strcasecmp(nameCandidate, brickName) == 0) {
+            addUniqueAddr(fileMatches, macCandidate);
         }
     }
     fclose(f);
-    return found;
+
+    // BlueZ appends newer sightings/pairings at the end of 'names', so try newest first
+    for (int i = fileMatches.count - 1; i >= 0; i--) {
+        addUniqueAddr(list, fileMatches.addrs[i]);
+    }
+}
+
+static bool isMacInLinkKeys(const char *macStr) {
+    DIR *dir = opendir("/var/lib/bluetooth");
+    if (!dir) return false;
+    struct dirent *ent;
+    bool paired = false;
+    while ((ent = readdir(dir)) != NULL && !paired) {
+        if (ent->d_name[0] == '.') continue;
+        char path[256];
+        snprintf(path, sizeof(path), "/var/lib/bluetooth/%s/linkkeys", ent->d_name);
+        FILE *f = fopen(path, "r");
+        if (!f) continue;
+        char line[256];
+        while (fgets(line, sizeof(line), f)) {
+            if (strlen(line) >= 17 && strncasecmp(line, macStr, 17) == 0) {
+                paired = true;
+                break;
+            }
+        }
+        fclose(f);
+    }
+    closedir(dir);
+    return paired;
 }
 
 // Resolve remote MAC address to Brick Name
@@ -527,20 +578,42 @@ static bool findNameByAddr(const char *macStr, char nameOut[VM_BRICK_NAME_SIZE])
     return false;
 }
 
-// Find BT address for a brick name
-static bool findAddrByName(const char *brickName, char addrOut[18]) {
-    if (!brickName || !brickName[0]) return false;
+static void collectActiveAclAddrs(const char *brickName, BtAddrList &list) {
+    FILE *f = popen("/usr/bin/hcitool con 2>/dev/null", "r");
+    if (!f) f = popen("hcitool con 2>/dev/null", "r");
+    if (!f) return;
 
-    // 1. Direct MAC address check (e.g. "00:16:53:12:34:56")
-    BtBdAddr tmpAddr;
-    if (parseBtAddr(brickName, tmpAddr)) {
-        strncpy(addrOut, brickName, 17);
-        addrOut[17] = 0;
-        DMESG("BT: target '%s' is direct MAC", addrOut);
-        return true;
+    char line[256], addr[18];
+    while (fgets(line, sizeof(line), f)) {
+        char *p = strstr(line, "ACL ");
+        if (!p) continue;
+        p += 4;
+        if (sscanf(p, "%17s", addr) != 1 || strlen(addr) != 17) continue;
+
+        char cmd[64];
+        snprintf(cmd, sizeof(cmd), "/usr/bin/hcitool name %s", addr);
+        FILE *nc = popen(cmd, "r");
+        if (!nc) continue;
+        char nameBuf[VM_BRICK_NAME_SIZE];
+        if (fgets(nameBuf, sizeof(nameBuf), nc)) {
+            nameBuf[strcspn(nameBuf, "\r\n")] = 0;
+            if (strcasecmp(nameBuf, brickName) == 0) {
+                DMESG("BT: found '%s' -> %s via hcitool con", brickName, addr);
+                addUniqueAddr(list, addr);
+            }
+        }
+        pclose(nc);
     }
+    pclose(f);
+}
 
-    // 2. Search BlueZ caches in /var/lib/bluetooth and /etc/bluetooth
+// Collect cached candidate MACs ordered by: active ACL -> paired (linkkeys) -> other caches (newest first)
+static void collectCachedAddrs(const char *brickName, BtAddrList &list) {
+    if (!brickName || !brickName[0]) return;
+
+    collectActiveAclAddrs(brickName, list);
+
+    BtAddrList raw = {};
     const char *baseDirs[] = { "/var/lib/bluetooth", "/etc/bluetooth" };
     for (size_t b = 0; b < sizeof(baseDirs)/sizeof(baseDirs[0]); b++) {
         DIR *dir = opendir(baseDirs[b]);
@@ -550,16 +623,11 @@ static bool findAddrByName(const char *brickName, char addrOut[18]) {
             if (ent->d_name[0] == '.') continue;
             char path[256];
             snprintf(path, sizeof(path), "%s/%s/names", baseDirs[b], ent->d_name);
-            if (searchFileForBrick(path, brickName, addrOut)) {
-                closedir(dir);
-                DMESG("BT: found '%s' -> %s in %s", brickName, addrOut, path);
-                return true;
-            }
+            collectAddrsFromFile(path, brickName, raw);
         }
         closedir(dir);
     }
 
-    // 3. Search settings directory: ./settings/ and /home/root/lms2012/sys/settings/
     const char *settingsPaths[] = {
         "./settings/Bluetooth",
         "/home/root/lms2012/sys/settings/Bluetooth",
@@ -567,83 +635,46 @@ static bool findAddrByName(const char *brickName, char addrOut[18]) {
         "/etc/bluetooth/names"
     };
     for (size_t s = 0; s < sizeof(settingsPaths)/sizeof(settingsPaths[0]); s++) {
-        if (searchFileForBrick(settingsPaths[s], brickName, addrOut)) {
-            DMESG("BT: found '%s' -> %s in %s", brickName, addrOut, settingsPaths[s]);
-            return true;
-        }
+        collectAddrsFromFile(settingsPaths[s], brickName, raw);
     }
 
-    // 4. Check active ACL connections via hcitool con
-    FILE *f = popen("/usr/bin/hcitool con 2>/dev/null", "r");
-    if (!f) f = popen("hcitool con 2>/dev/null", "r");
-    if (f) {
-        char line[256], addr[18];
-        bool found = false;
-        while (fgets(line, sizeof(line), f) && !found) {
-            char *p = strstr(line, "ACL ");
-            if (!p) continue;
-            p += 4;
-            if (sscanf(p, "%17s", addr) != 1 || strlen(addr) != 17) continue;
-
-            char cmd[64];
-            snprintf(cmd, sizeof(cmd), "/usr/bin/hcitool name %s", addr);
-            FILE *nc = popen(cmd, "r");
-            if (!nc) continue;
-            char nameBuf[VM_BRICK_NAME_SIZE];
-            if (fgets(nameBuf, sizeof(nameBuf), nc)) {
-                nameBuf[strcspn(nameBuf, "\r\n")] = 0;
-                if (strcasecmp(nameBuf, brickName) == 0) {
-                    strncpy(addrOut, addr, 17);
-                    addrOut[17] = 0;
-                    found = true;
-                }
-            }
-            pclose(nc);
-        }
-        pclose(f);
-        if (found) {
-            DMESG("BT: found '%s' -> %s via hcitool con", brickName, addrOut);
-            return true;
+    for (int i = 0; i < raw.count; i++) {
+        if (isMacInLinkKeys(raw.addrs[i])) {
+            addUniqueAddr(list, raw.addrs[i]);
         }
     }
+    for (int i = 0; i < raw.count; i++) {
+        addUniqueAddr(list, raw.addrs[i]);
+    }
+}
 
-    // 5. Fallback: inquiry scan via hcitool scan
-    DMESG("BT: '%s' not found in cache, scanning with hcitool scan...", brickName);
+static void collectScanAddrs(const char *brickName, BtAddrList &list) {
+    DMESG("BT: scanning with hcitool scan for '%s'...", brickName);
     FILE *scan = popen("/usr/bin/hcitool scan 2>/dev/null", "r");
     if (!scan) scan = popen("hcitool scan 2>/dev/null", "r");
-    if (scan) {
-        char line[256], addr[18];
-        bool found = false;
-        while (fgets(line, sizeof(line), scan) && !found) {
-            char *tab = strchr(line, ':');
-            if (tab && tab - line >= 2) {
-                char *start = tab - 2;
-                if (sscanf(start, "%17s", addr) == 1 && strlen(addr) == 17) {
-                    char *name = start + 17;
-                    while (*name == ' ' || *name == '\t') {
-                        name++;
-                    }
-                    int len = (int)strlen(name);
-                    while (len > 0 && (name[len - 1] == '\r' || name[len - 1] == '\n' || name[len - 1] == ' ')) {
-                        name[--len] = 0;
-                    }
-                    if (strcasecmp(name, brickName) == 0) {
-                        strncpy(addrOut, addr, 17);
-                        addrOut[17] = 0;
-                        found = true;
-                    }
-                }
-            }
+    if (!scan) return;
+
+    char line[256], addr[18];
+    while (fgets(line, sizeof(line), scan)) {
+        char *tab = strchr(line, ':');
+        if (!tab || tab - line < 2) continue;
+        char *start = tab - 2;
+        if (sscanf(start, "%17s", addr) != 1 || strlen(addr) != 17) continue;
+
+        char *name = start + 17;
+        while (*name == ' ' || *name == '\t') {
+            name++;
         }
-        pclose(scan);
-        if (found) {
-            DMESG("BT: found '%s' -> %s via hcitool scan", brickName, addrOut);
-            return true;
+        int len = (int)strlen(name);
+        while (len > 0 && (name[len - 1] == '\r' || name[len - 1] == '\n' || name[len - 1] == ' ')) {
+            name[--len] = 0;
+        }
+        if (strcasecmp(name, brickName) == 0) {
+            DMESG("BT: found '%s' -> %s via hcitool scan", brickName, addr);
+            addUniqueAddr(list, addr);
         }
     }
-
-    DMESG("BT: brick '%s' not found", brickName);
-    return false;
+    pclose(scan);
 }
 
 // Check if LMS2012 already opened an RFCOMM socket
@@ -773,13 +804,21 @@ static void *btServerThread(void *) {
         pthread_mutex_unlock(&btServerReadyMutex);
         return NULL;
     } else {
-        setBtStatus("Srv ok S1:%s S2:%s", serverFd1 >= 0 ? "ok" : "err", serverFd2 >= 0 ? "ok" : "err");
+        HciDevInfo sdi;
+        int sErr = 0;
+        unsigned int sFlags = hciGetInfo(sdi, sErr) ? (unsigned int)sdi.flags : 0u;
+        setBtStatus("S1:%s S2:%s f:%x", serverFd1 >= 0 ? "ok" : "err", serverFd2 >= 0 ? "ok" : "err", sFlags);
         pthread_mutex_lock(&btServerReadyMutex);
         btServerBindDone = true;
         pthread_mutex_unlock(&btServerReadyMutex);
     }
 
+    int scanTicks = 0;
     while (btServerRunning) {
+        if (++scanTicks >= 10) {
+            scanTicks = 0;
+            hciEnsureScanEnabled();
+        }
         fd_set fds;
         FD_ZERO(&fds);
         int maxFd = -1;
@@ -969,6 +1008,17 @@ static bool hciSendCmd(uint16_t devId, uint16_t opcode, const void *params, uint
     return written == (ssize_t)(4 + paramLen);
 }
 
+static void hciEnableScan(int hciSock) {
+    if (hciSock >= 0) {
+        HciDevReq dr;
+        dr.dev_id = 0;
+        dr.dev_opt = EV3_SCAN_INQUIRY | EV3_SCAN_PAGE;
+        ioctl(hciSock, EV3_HCISETSCAN, &dr);
+    }
+    uint8_t scanMode = EV3_SCAN_INQUIRY | EV3_SCAN_PAGE;
+    hciSendCmd(0, EV3_HCI_OP_WRITE_SCAN_ENABLE, &scanMode, 1);
+}
+
 static void hciApplyNameAndScan(int hciSock) {
     char brickName[EV3_HCI_MAX_NAME_LENGTH];
     memset(brickName, 0, sizeof(brickName));
@@ -977,13 +1027,7 @@ static void hciApplyNameAndScan(int hciSock) {
         hciSendCmd(0, EV3_HCI_OP_WRITE_LOCAL_NAME, brickName, EV3_HCI_MAX_NAME_LENGTH);
     }
 
-    HciDevReq dr;
-    dr.dev_id = 0;
-    dr.dev_opt = EV3_SCAN_INQUIRY | EV3_SCAN_PAGE;
-    ioctl(hciSock, EV3_HCISETSCAN, &dr);
-
-    uint8_t scanMode = EV3_SCAN_INQUIRY | EV3_SCAN_PAGE;
-    hciSendCmd(0, EV3_HCI_OP_WRITE_SCAN_ENABLE, &scanMode, 1);
+    hciEnableScan(hciSock);
 }
 
 static bool hciGetInfo(HciDevInfo &di, int &errOut) {
@@ -1008,6 +1052,20 @@ static bool hciIsUp() {
     int err = 0;
     if (!hciGetInfo(di, err)) return false;
     return (di.flags & (1u << EV3_HCI_UP_BIT)) != 0;
+}
+
+// Re-enable Page/Inquiry Scan if lms2012 cleared scan bits in the background
+static void hciEnsureScanEnabled() {
+    const uint32_t upBit = (1u << EV3_HCI_UP_BIT);
+    const uint32_t scanMask = (1u << EV3_HCI_PSCAN_BIT) | (1u << EV3_HCI_ISCAN_BIT);
+    HciDevInfo di;
+    int err = 0;
+    if (!hciGetInfo(di, err)) return;
+    if ((di.flags & upBit) == 0 || (di.flags & scanMask) == scanMask) return;
+
+    int hciSock = socket(EV3_AF_BLUETOOTH, SOCK_RAW, EV3_BTPROTO_HCI);
+    hciEnableScan(hciSock);
+    if (hciSock >= 0) close(hciSock);
 }
 
 static bool hciSetPower(bool on, int &errOut) {
@@ -1183,6 +1241,82 @@ static void broadcastMailbox(const char *mailbox, const uint8_t *payload, int pa
     }
 }
 
+static int tryConnectAddr(const char *name, const char *addr, int &ch1Err, int &ch2Err) {
+    BtBdAddr remoteBd;
+    if (!parseBtAddr(addr, remoteBd)) return -1;
+
+    // Try MakeCode server (Channel 2) first so background lms2012 on Channel 1 cannot intercept it,
+    // then fall back to Channel 1 (EV3-G / lms2012 bricks).
+    const uint8_t channels[] = { BT_RFCOMM_CHANNEL_2, BT_RFCOMM_CHANNEL_1 };
+    ch1Err = 0;
+    ch2Err = 0;
+
+    for (size_t c = 0; c < sizeof(channels) / sizeof(channels[0]); c++) {
+        uint8_t ch = channels[c];
+        int *errPtr = (ch == BT_RFCOMM_CHANNEL_1) ? &ch1Err : &ch2Err;
+        int fd = socket(EV3_AF_BLUETOOTH, SOCK_STREAM, EV3_BTPROTO_RFCOMM);
+        if (fd < 0) {
+            *errPtr = errno;
+            DMESG("BT: socket() errno=%d", errno);
+            continue;
+        }
+
+        SockAddrRc remote;
+        memset(&remote, 0, sizeof(remote));
+        remote.rc_family = EV3_AF_BLUETOOTH;
+        remote.rc_channel = ch;
+        memcpy(&remote.rc_bdaddr, &remoteBd, sizeof(remoteBd));
+
+        DMESG("BT: attempting connect to '%s' (%s) ch %d...", name, addr, ch);
+
+        int flags = fcntl(fd, F_GETFL, 0);
+        fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+
+        int res = connect(fd, (struct sockaddr *)&remote, sizeof(remote));
+        if (res == 0 || errno == EINPROGRESS) {
+            if (res != 0) {
+                fd_set wfds;
+                FD_ZERO(&wfds);
+                FD_SET(fd, &wfds);
+                struct timeval tv = { 6, 0 }; // 6 second timeout (> 5.12s HCI Page Timeout)
+                int sel = select(fd + 1, NULL, &wfds, NULL, &tv);
+                if (sel > 0) {
+                    int so_error = 0;
+                    socklen_t len = sizeof(so_error);
+                    getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_error, &len);
+                    *errPtr = so_error;
+                } else {
+                    *errPtr = ETIMEDOUT;
+                }
+            } else {
+                *errPtr = 0;
+            }
+
+            if (*errPtr == 0) {
+                fcntl(fd, F_SETFL, flags);
+                struct timeval tv_sock = { 2, 0 };
+                setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv_sock, sizeof(tv_sock));
+                setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv_sock, sizeof(tv_sock));
+                DMESG("BT: connected to '%s' (%s) on ch %d", name, addr, ch);
+                return fd;
+            }
+            DMESG("BT: connect on ch %d failed err=%d", ch, *errPtr);
+        } else {
+            *errPtr = errno;
+            DMESG("BT: connect on ch %d failed errno=%d", ch, errno);
+        }
+
+        close(fd);
+
+        // If Layer-1/2 paging timed out (host unreachable), skip trying another channel on the same dead MAC
+        if (ch == BT_RFCOMM_CHANNEL_2 && (*errPtr == EHOSTDOWN || *errPtr == ENETDOWN)) {
+            ch1Err = *errPtr;
+            break;
+        }
+    }
+    return -1;
+}
+
 } // namespace pxt
 
 
@@ -1225,6 +1359,10 @@ void setEnabled(bool enabled) {
                 }
                 DMESG("BT: enabled");
             }
+        } else {
+            hciEnsureScanEnabled();
+            ensureBtServer(true);
+            ensureRxThread();
         }
     } else {
         if (btEnabled || hciIsUp()) {
@@ -1296,106 +1434,50 @@ void connectToBrick(String brickName) {
 
     setBtStatus("Resolving %s...", name);
 
-    char addr[18] = {};
-    if (!findAddrByName(name, addr)) {
+    BtAddrList tried = {};
+    int connectedFd = -1;
+    int ch1Err = 0, ch2Err = 0;
+    char lastAddr[18] = {};
+
+    BtBdAddr directBd;
+    if (parseBtAddr(name, directBd)) {
+        strncpy(lastAddr, name, 17);
+        lastAddr[17] = 0;
+        addUniqueAddr(tried, lastAddr);
+        connectedFd = tryConnectAddr(name, lastAddr, ch1Err, ch2Err);
+    } else {
+        BtAddrList candidates = {};
+        collectCachedAddrs(name, candidates);
+        for (int i = 0; i < candidates.count && connectedFd < 0; i++) {
+            strncpy(lastAddr, candidates.addrs[i], 17);
+            lastAddr[17] = 0;
+            addUniqueAddr(tried, lastAddr);
+            connectedFd = tryConnectAddr(name, lastAddr, ch1Err, ch2Err);
+        }
+
+        if (connectedFd < 0) {
+            BtAddrList scanCandidates = {};
+            collectScanAddrs(name, scanCandidates);
+            for (int i = 0; i < scanCandidates.count && connectedFd < 0; i++) {
+                if (containsAddr(tried, scanCandidates.addrs[i])) continue;
+                strncpy(lastAddr, scanCandidates.addrs[i], 17);
+                lastAddr[17] = 0;
+                addUniqueAddr(tried, lastAddr);
+                connectedFd = tryConnectAddr(name, lastAddr, ch1Err, ch2Err);
+            }
+        }
+    }
+
+    if (tried.count == 0) {
         setBtStatus("Not found: '%s'", name);
         DMESG("BT: connectToBrick '%s' failed - address not found", name);
         return;
     }
 
-    BtBdAddr remoteBd;
-    if (!parseBtAddr(addr, remoteBd)) {
-        setBtStatus("Bad addr: %s", addr);
-        DMESG("BT: bad addr '%s'", addr);
-        return;
-    }
-
-    // Try channels: BT_RFCOMM_CHANNEL_1, then BT_RFCOMM_CHANNEL_2
-    const uint8_t channels[] = { BT_RFCOMM_CHANNEL_1, BT_RFCOMM_CHANNEL_2 };
-    int connectedFd = -1;
-    int ch1Err = 0, ch2Err = 0;
-
-    for (size_t c = 0; c < sizeof(channels) / sizeof(channels[0]); c++) {
-        uint8_t ch = channels[c];
-        int fd = socket(EV3_AF_BLUETOOTH, SOCK_STREAM, EV3_BTPROTO_RFCOMM);
-        if (fd < 0) {
-            if (ch == BT_RFCOMM_CHANNEL_1) {
-                ch1Err = errno;
-            } else {
-                ch2Err = errno;
-            }
-            DMESG("BT: socket() errno=%d", errno);
-            continue;
-        }
-
-        SockAddrRc remote;
-        memset(&remote, 0, sizeof(remote));
-        remote.rc_family = EV3_AF_BLUETOOTH;
-        remote.rc_channel = ch;
-        memcpy(&remote.rc_bdaddr, &remoteBd, sizeof(remoteBd));
-
-        DMESG("BT: attempting connect to '%s' (%s) ch %d...", name, addr, ch);
-
-        int flags = fcntl(fd, F_GETFL, 0);
-        fcntl(fd, F_SETFL, flags | O_NONBLOCK);
-
-        int res = connect(fd, (struct sockaddr *)&remote, sizeof(remote));
-        if (res == 0) {
-            fcntl(fd, F_SETFL, flags);
-            connectedFd = fd;
-            struct timeval tv_sock = { 2, 0 };
-            setsockopt(connectedFd, SOL_SOCKET, SO_SNDTIMEO, &tv_sock, sizeof(tv_sock));
-            setsockopt(connectedFd, SOL_SOCKET, SO_RCVTIMEO, &tv_sock, sizeof(tv_sock));
-            DMESG("BT: connected to '%s' on ch %d", name, ch);
-            break;
-        } else if (errno == EINPROGRESS) {
-            fd_set wfds;
-            FD_ZERO(&wfds);
-            FD_SET(fd, &wfds);
-            struct timeval tv = { 4, 0 }; // 4 second timeout per channel
-            res = select(fd + 1, NULL, &wfds, NULL, &tv);
-            if (res > 0) {
-                int so_error = 0;
-                socklen_t len = sizeof(so_error);
-                getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_error, &len);
-                if (so_error == 0) {
-                    fcntl(fd, F_SETFL, flags);
-                    connectedFd = fd;
-                    struct timeval tv_sock = { 2, 0 };
-                    setsockopt(connectedFd, SOL_SOCKET, SO_SNDTIMEO, &tv_sock, sizeof(tv_sock));
-                    setsockopt(connectedFd, SOL_SOCKET, SO_RCVTIMEO, &tv_sock, sizeof(tv_sock));
-                    DMESG("BT: connected to '%s' on ch %d", name, ch);
-                    break;
-                } else {
-                    if (ch == BT_RFCOMM_CHANNEL_1) {
-                        ch1Err = so_error;
-                    } else {
-                        ch2Err = so_error;
-                    }
-                    DMESG("BT: connect on ch %d failed so_error=%d", ch, so_error);
-                }
-            } else {
-                if (ch == BT_RFCOMM_CHANNEL_1) {
-                    ch1Err = ETIMEDOUT;
-                } else {
-                    ch2Err = ETIMEDOUT;
-                }
-                DMESG("BT: connect on ch %d timed out (res=%d)", ch, res);
-            }
-        } else {
-            if (ch == BT_RFCOMM_CHANNEL_1) {
-                ch1Err = errno;
-            } else {
-                ch2Err = errno;
-            }
-            DMESG("BT: connect on ch %d failed errno=%d", ch, errno);
-        }
-        close(fd);
-    }
-
     if (connectedFd < 0) {
-        setBtStatus("Fail: c1:e%d c2:e%d", ch1Err, ch2Err);
-        DMESG("BT: failed to connect to '%s' (%s): c1=%d c2=%d", name, addr, ch1Err, ch2Err);
+        const char *macTail = strlen(lastAddr) >= 17 ? (lastAddr + 9) : lastAddr;
+        setBtStatus("F %s 1:%d 2:%d", macTail, ch1Err, ch2Err);
+        DMESG("BT: failed to connect to '%s' (%s): c1=%d c2=%d", name, lastAddr, ch1Err, ch2Err);
         return;
     }
 
