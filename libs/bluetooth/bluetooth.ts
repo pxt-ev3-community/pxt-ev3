@@ -17,6 +17,7 @@ const enum MailboxDataType {
 //% color="#0082DB"
 //% icon="\uf293"
 //% weight=75
+//% help=bluetooth
 //% groups='["Connection", "Send", "Receive", "Mailbox"]'
 namespace bluetooth {
 
@@ -27,6 +28,7 @@ namespace bluetooth {
     //% blockId=bt_set_enabled
     //% block="set bluetooth $enabled"
     //% shim=bluetooth::setEnabled
+    //% help=bluetooth/set-enabled
     //% enabled.shadow="toggleOnOff"
     //% enabled.defl=true
     //% weight=105
@@ -42,6 +44,7 @@ namespace bluetooth {
     //% blockId=bt_connect_to_brick
     //% block="connect to brick $brickName"
     //% shim=bluetooth::connectToBrick
+    //% help=bluetooth/connect-to-brick
     //% weight=100
     //% group="Connection"
     //% brickName.defl="EV3"
@@ -56,6 +59,7 @@ namespace bluetooth {
     //% blockId=bt_is_connected
     //% block="bluetooth connected to $brickName"
     //% shim=bluetooth::isConnected
+    //% help=bluetooth/is-connected
     //% weight=90
     //% group="Connection"
     //% brickName.defl="EV3"
@@ -70,6 +74,7 @@ namespace bluetooth {
     //% blockId=bt_disconnect
     //% block="disconnect from brick $brickName"
     //% shim=bluetooth::disconnectBrick
+    //% help=bluetooth/disconnect-brick
     //% weight=80
     //% group="Connection"
     //% brickName.defl="EV3"
@@ -83,6 +88,7 @@ namespace bluetooth {
     //% blockId=bt_status
     //% block="bluetooth status"
     //% shim=bluetooth::status
+    //% help=bluetooth/status
     //% weight=75
     //% group="Connection"
     export function status(): string {
@@ -97,6 +103,7 @@ namespace bluetooth {
     //% blockId=bt_send_text
     //% block="send text $value to mailbox $mailbox"
     //% shim=bluetooth::sendTextMessage
+    //% help=bluetooth/send-text-message
     //% mailbox.defl="mailbox1"
     //% weight=100
     //% group="Send"
@@ -113,6 +120,7 @@ namespace bluetooth {
     //% blockId=bt_send_number
     //% block="send number $value to mailbox $mailbox"
     //% shim=bluetooth::sendNumberMessage
+    //% help=bluetooth/send-number-message
     //% weight=90
     //% group="Send"
     //% value.defl=0
@@ -129,6 +137,7 @@ namespace bluetooth {
     //% blockId=bt_send_logic
     //% block="send logic $value to mailbox $mailbox"
     //% shim=bluetooth::sendLogicMessage
+    //% help=bluetooth/send-logic-message
     //% weight=80
     //% group="Send"
     //% mailbox.defl="mailbox1"
@@ -143,6 +152,7 @@ namespace bluetooth {
      */
     //% blockId=bt_on_text_received
     //% block="on text received $receivedText in mailbox $mailbox"
+    //% help=bluetooth/on-text-received
     //% weight=100
     //% group="Receive"
     //% draggableParameters="reporter"
@@ -163,6 +173,7 @@ namespace bluetooth {
      */
     //% blockId=bt_on_number_received
     //% block="on number received $receivedNumber in mailbox $mailbox"
+    //% help=bluetooth/on-number-received
     //% weight=90
     //% group="Receive"
     //% draggableParameters="reporter"
@@ -183,6 +194,7 @@ namespace bluetooth {
      */
     //% blockId=bt_on_logic_received
     //% block="on logic received $receivedLogic in mailbox $mailbox"
+    //% help=bluetooth/on-logic-received
     //% weight=80
     //% group="Receive"
     //% draggableParameters="reporter"
@@ -203,6 +215,7 @@ namespace bluetooth {
     //% blockId=bt_read_text
     //% block="read text from mailbox $mailbox"
     //% shim=bluetooth::readTextMessage
+    //% help=bluetooth/read-text-message
     //% weight=70
     //% group="Mailbox"
     //% mailbox.defl="mailbox1"
@@ -217,6 +230,7 @@ namespace bluetooth {
     //% blockId=bt_read_number
     //% block="read number from mailbox $mailbox"
     //% shim=bluetooth::readNumberMessage
+    //% help=bluetooth/read-number-message
     //% weight=60
     //% group="Mailbox"
     //% mailbox.defl="mailbox1"
@@ -231,6 +245,7 @@ namespace bluetooth {
     //% blockId=bt_read_logic
     //% block="read logic from mailbox $mailbox"
     //% shim=bluetooth::readLogicMessage
+    //% help=bluetooth/read-logic-message
     //% weight=50
     //% group="Mailbox"
     //% mailbox.defl="mailbox1"
