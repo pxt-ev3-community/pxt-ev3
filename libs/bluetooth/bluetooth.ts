@@ -131,7 +131,7 @@ namespace bluetooth {
     //% blockId=bt_debug_status
     //% block="bluetooth debug status"
     //% shim=bluetooth::debugStatus
-    //% blockHidden=1
+    //% blockHidden=true
     //% group="Connection"
     //% help=bluetooth/debug-status
     export function debugStatus(): string {
@@ -300,7 +300,7 @@ namespace bluetooth {
      * Internal: register a mailbox receive handler; returns the pxt event source id.
      */
     //% shim=bluetooth::_registerMailboxHandler
-    //% blockHidden=1
+    //% blockHidden=true
     export function _registerMailboxHandler(mailbox: string, dataType: number): number {
         return -1;
     }
