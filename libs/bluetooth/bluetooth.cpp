@@ -57,19 +57,21 @@
 #define MBOX_TYPE_LOGIC 2
 
 // BlueZ HCI socket ioctl constants and structs (Linux net/bluetooth/hci_sock.h & hci.h)
-#define EV3_BTPROTO_HCI   1
-#define EV3_HCIDEVUP      _IOW('H', 201, int)
-#define EV3_HCIDEVDOWN    _IOW('H', 202, int)
+#define EV3_BTPROTO_HCI 1
+#define EV3_HCIDEVUP _IOW('H', 201, int)
+#define EV3_HCIDEVDOWN _IOW('H', 202, int)
 #define EV3_HCIGETDEVINFO _IOR('H', 211, int)
-#define EV3_HCISETSCAN    _IOW('H', 221, int)
-#define EV3_HCI_UP_BIT    0
+#define EV3_HCISETSCAN _IOW('H', 221, int)
+#define EV3_HCI_UP_BIT 0
 #define EV3_HCI_PSCAN_BIT 3
 #define EV3_HCI_ISCAN_BIT 4
-#define EV3_SCAN_INQUIRY  0x01
-#define EV3_SCAN_PAGE     0x02
-#define EV3_HCI_MAX_NAME_LENGTH      248
-#define EV3_HCI_OP_WRITE_LOCAL_NAME  0x0c13
+#define EV3_SCAN_INQUIRY 0x01
+#define EV3_SCAN_PAGE 0x02
+#define EV3_HCI_MAX_NAME_LENGTH 248
+#define EV3_HCI_OP_WRITE_LOCAL_NAME 0x0c13
 #define EV3_HCI_OP_WRITE_SCAN_ENABLE 0x0c1a
+
+#define MAX_MAILBOX_SLOTS 16 // Mailbox receive slot
 
 // sockaddr_rc — mirrors BlueZ struct sockaddr_rc
 struct BtBdAddr { 
@@ -131,8 +133,6 @@ struct BtConnection {
     uint8_t rxBuf[4096];
     int rxLen;
 };
-
-#define MAX_MAILBOX_SLOTS 16 // Mailbox receive slot
 
 struct MailboxSlot {
     char name[BT_MAX_MAILBOX_NAME];
