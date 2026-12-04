@@ -38,5 +38,5 @@ forever(function () {
 [bluetooth connected to](/reference/bluetooth/is-connected)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

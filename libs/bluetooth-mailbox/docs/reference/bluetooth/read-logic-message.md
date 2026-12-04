@@ -39,5 +39,5 @@ forever(function () {
 [read number](/reference/bluetooth/read-number-message)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

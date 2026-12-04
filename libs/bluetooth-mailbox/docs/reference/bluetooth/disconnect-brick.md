@@ -28,5 +28,5 @@ bluetooth.disconnectBrick("EV3")
 [set bluetooth](/reference/bluetooth/set-enabled)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

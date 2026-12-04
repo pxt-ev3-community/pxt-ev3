@@ -32,5 +32,5 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 [send logic](/reference/bluetooth/send-logic-message)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

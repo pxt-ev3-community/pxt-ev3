@@ -33,5 +33,5 @@ forever(function () {
 [send logic](/reference/bluetooth/send-logic-message)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

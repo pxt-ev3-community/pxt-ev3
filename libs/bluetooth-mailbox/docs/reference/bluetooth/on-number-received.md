@@ -31,5 +31,5 @@ bluetooth.onNumberReceived("speed", function (receivedNumber) {
 [on logic received](/reference/bluetooth/on-logic-received)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

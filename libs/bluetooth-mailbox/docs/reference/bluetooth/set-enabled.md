@@ -34,5 +34,5 @@ brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
 [disconnect from brick](/reference/bluetooth/disconnect-brick)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

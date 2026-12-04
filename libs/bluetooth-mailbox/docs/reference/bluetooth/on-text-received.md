@@ -32,5 +32,5 @@ bluetooth.onTextReceived("command", function (receivedText) {
 [on logic received](/reference/bluetooth/on-logic-received)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

@@ -35,5 +35,5 @@ bluetooth.onLogicReceived("active", function (receivedLogic) {
 [on number received](/reference/bluetooth/on-number-received)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

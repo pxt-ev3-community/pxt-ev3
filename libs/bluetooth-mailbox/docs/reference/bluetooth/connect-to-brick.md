@@ -31,5 +31,5 @@ if (bluetooth.status() == BluetoothStatus.Connected) {
 [set bluetooth](/reference/bluetooth/set-enabled)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

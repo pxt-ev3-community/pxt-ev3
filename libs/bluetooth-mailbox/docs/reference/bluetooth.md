@@ -50,5 +50,5 @@ This package communicates **only between MakeCode/BrickCode programs** (using RF
 [read logic](/reference/bluetooth/read-logic-message)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

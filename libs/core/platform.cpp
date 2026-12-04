@@ -337,7 +337,7 @@ static int findRfcommSocket() {
         if (getsockopt(fd, SOL_SOCKET, SO_TYPE, &type, &typeLen) < 0) continue;
         if (type != SOCK_STREAM) continue;
 
-        // Skip listening sockets (e.g. from libs/bluetooth server) — only match an already connected socket.
+        // Skip listening sockets (e.g. from libs/bluetooth-mailbox server) — only match an already connected socket.
         int listening = 0;
         socklen_t listenLen = sizeof(listening);
         if (getsockopt(fd, SOL_SOCKET, SO_ACCEPTCONN, &listening, &listenLen) == 0 && listening) continue;

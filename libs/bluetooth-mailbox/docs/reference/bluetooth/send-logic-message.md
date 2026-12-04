@@ -35,5 +35,5 @@ sensors.touch1.onEvent(ButtonEvent.Released, function () {
 [send number](/reference/bluetooth/send-number-message)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

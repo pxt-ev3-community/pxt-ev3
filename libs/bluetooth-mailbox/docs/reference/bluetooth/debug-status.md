@@ -31,5 +31,5 @@ forever(function () {
 [connect to brick](/reference/bluetooth/connect-to-brick)
 
 ```package
-bluetooth
+bluetooth-mailbox
 ```

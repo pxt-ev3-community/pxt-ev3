@@ -22,7 +22,7 @@
         "libs/ev3",
         "libs/storage",
         "libs/broadcast",
-        "libs/bluetooth"
+        "libs/bluetooth-mailbox"
     ],
     "simulator": {
         "autoRun": true,
