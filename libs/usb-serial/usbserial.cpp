@@ -10,6 +10,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
+#include <sys/sysmacros.h>
 #include <sys/types.h>
 #include <unistd.h>
 
@@ -101,6 +102,8 @@ enum UsbChipType {
 
 struct UsbCandidate {
     char path[128];
+    bool useMknod;
+    unsigned int minorNum;
     uint16_t vid;
     uint16_t pid;
     UsbChipType chip;
@@ -369,10 +372,98 @@ static bool probeDeviceNode(const char *path, UsbCandidate &out) {
     if (n <= 0) return false;
 
     if (parseDescriptors(desc, n, out)) {
+        out.useMknod = false;
+        out.minorNum = 0;
         strncpy(out.path, path, sizeof(out.path) - 1);
         out.path[sizeof(out.path) - 1] = 0;
         return true;
     }
+    return false;
+}
+
+static int openMknodDevice(unsigned int minorNum) {
+    static const char *const tmpNodes[] = {
+        "/mnt/ramdisk/.usbserial_dev",
+        "/tmp/.usbserial_dev",
+        "/dev/.usbserial_dev"
+    };
+    dev_t devId = makedev(189, minorNum);
+    for (int i = 0; i < 3; i++) {
+        const char *node = tmpNodes[i];
+        ::unlink(node);
+        if (mknod(node, S_IFCHR | 0600, devId) == 0) {
+            int fd = open(node, O_RDWR);
+            int savedErr = errno;
+            ::unlink(node);
+            if (fd >= 0) return fd;
+            errno = savedErr;
+        }
+    }
+    return -1;
+}
+
+static bool readSysfsInt(const char *devDir, const char *attr, int &valOut) {
+    char p[192];
+    snprintf(p, sizeof(p), "%s/%s", devDir, attr);
+    FILE *f = fopen(p, "r");
+    if (!f) return false;
+    int v = 0;
+    bool ok = (fscanf(f, "%d", &v) == 1);
+    fclose(f);
+    if (ok) valOut = v;
+    return ok;
+}
+
+static int readSysfsFile(const char *devDir, const char *attr, uint8_t *buf, int bufSize) {
+    char p[192];
+    snprintf(p, sizeof(p), "%s/%s", devDir, attr);
+    int fd = open(p, O_RDONLY);
+    if (fd < 0) return -1;
+    int n = read(fd, buf, bufSize);
+    close(fd);
+    return n;
+}
+
+static bool scanSysfsDevices(UsbCandidate &out, bool &foundSysfs) {
+    DIR *dir = opendir("/sys/bus/usb/devices");
+    if (!dir) return false;
+    foundSysfs = true;
+
+    struct dirent *ent;
+    while ((ent = readdir(dir)) != NULL) {
+        if (ent->d_name[0] == '.') continue;
+        // Skip interface entries like "1-1:1.0"
+        if (strchr(ent->d_name, ':') != NULL) continue;
+
+        char devDir[160];
+        snprintf(devDir, sizeof(devDir), "/sys/bus/usb/devices/%s", ent->d_name);
+
+        int busnum = 0, devnum = 0;
+        if (!readSysfsInt(devDir, "busnum", busnum) || !readSysfsInt(devDir, "devnum", devnum)) {
+            continue;
+        }
+        if (busnum < 1 || devnum < 1) continue;
+        unsigned int minorNum = (unsigned int)(((busnum - 1) * 128) + (devnum - 1));
+
+        uint8_t desc[2048];
+        int n = readSysfsFile(devDir, "descriptors", desc, sizeof(desc));
+        if (n <= 0) {
+            int fd = openMknodDevice(minorNum);
+            if (fd >= 0) {
+                n = read(fd, desc, sizeof(desc));
+                close(fd);
+            }
+        }
+
+        if (n > 0 && parseDescriptors(desc, n, out)) {
+            out.useMknod = true;
+            out.minorNum = minorNum;
+            snprintf(out.path, sizeof(out.path), "sysfs:%s(%d:%d)", ent->d_name, busnum, devnum);
+            closedir(dir);
+            return true;
+        }
+    }
+    closedir(dir);
     return false;
 }
 
@@ -432,6 +523,7 @@ static bool findUsbSerialDevice(UsbCandidate &out, bool &usbfsPresent) {
         usbfsPresent = true;
         return true;
     }
+    if (scanSysfsDevices(out, usbfsPresent)) return true;
     return false;
 }
 
@@ -671,7 +763,7 @@ bool connect(int baudRate) {
         return false;
     }
 
-    int fd = open(cand.path, O_RDWR);
+    int fd = cand.useMknod ? openMknodDevice(cand.minorNum) : open(cand.path, O_RDWR);
     if (fd < 0) {
         setInfo(USB_STATUS_ERROR, "open %s errno=%d", cand.path, errno);
         pthread_mutex_unlock(&usbMutex);
