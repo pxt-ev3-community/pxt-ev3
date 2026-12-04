@@ -14,7 +14,16 @@ bluetooth.onTextReceived("mailbox1", function (receivedText) {
 ## Setup
 
 1. Pair the bricks first in the EV3 menu (**Settings → Bluetooth → Search**).
-2. The initiator brick calls ``||bluetooth:connect to brick||``, while the receiving brick waits for an incoming connection and listens with ``||bluetooth:on text received||``, ``||bluetooth:on number received||``, or ``||bluetooth:on logic received||``.
+2. Start a MakeCode/BrickCode program on the receiving brick so it listens with ``||bluetooth:on text received||``, ``||bluetooth:on number received||``, or ``||bluetooth:on logic received||``.
+3. The initiator brick calls ``||bluetooth:connect to brick||``.
+
+### ~ hint
+
+#### Compatibility
+
+This package communicates **only between MakeCode/BrickCode programs** (using RFCOMM channel 2). It cannot exchange messages with EV3-G or other programs using standard RFCOMM channel 1, and ``||bluetooth:connect to brick||`` will fail if no MakeCode/BrickCode program is running on the target brick.
+
+### ~
 
 ## Limits
 

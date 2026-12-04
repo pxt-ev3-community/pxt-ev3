@@ -6,7 +6,7 @@ Send a boolean (`true` or `false`) value to a named mailbox on all connected @bo
 bluetooth.sendLogicMessage("mailbox1", true)
 ```
 
-Logic values are encoded as a single byte (`1` for `true`, `0` for `false`), compatible with standard EV3-G logic mailboxes.
+Logic values are encoded as a single byte (`1` for `true`, `0` for `false`) in the EV3 `WRITEMAILBOX` packet format over the MakeCode/BrickCode RFCOMM channel (channel 2, not compatible with EV3-G programs).
 
 ## Parameters
 

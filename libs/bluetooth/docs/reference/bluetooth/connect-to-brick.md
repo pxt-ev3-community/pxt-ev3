@@ -6,7 +6,7 @@ Connect to another paired @boardname@ brick by its Bluetooth name.
 bluetooth.connectToBrick("EV3")
 ```
 
-The target brick must already be paired with this brick in the EV3 Bluetooth menu. Up to `7` simultaneous brick connections are supported.
+The target brick must already be paired with this brick in the EV3 Bluetooth menu and must be **running a MakeCode/BrickCode program** with Bluetooth enabled. Communication uses RFCOMM channel 2, so this block cannot connect to EV3-G or other programs on channel 1. Up to `7` simultaneous brick connections are supported.
 
 ## Parameters
 

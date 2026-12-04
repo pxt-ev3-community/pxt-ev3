@@ -6,7 +6,7 @@ Send a numeric value to a named mailbox on all connected @boardname@ bricks.
 bluetooth.sendNumberMessage("mailbox1", 0)
 ```
 
-Numbers are encoded as 32-bit IEEE 754 floating-point values, compatible with standard EV3-G numeric mailboxes.
+Numbers are encoded as 32-bit IEEE 754 floating-point values in the EV3 `WRITEMAILBOX` packet format over the MakeCode/BrickCode RFCOMM channel (channel 2, not compatible with EV3-G programs).
 
 ## Parameters
 

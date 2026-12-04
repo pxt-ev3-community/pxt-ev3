@@ -718,64 +718,6 @@ static void collectScanAddrs(const char *brickName, BtAddrList &list) {
     pclose(scan);
 }
 
-// Check if LMS2012 already opened an RFCOMM socket
-static void checkInheritedSockets() {
-    DIR *dir = opendir("/proc/self/fd");
-    if (!dir) return;
-
-    struct dirent *ent;
-    while ((ent = readdir(dir)) != NULL) {
-        if (ent->d_name[0] == '.') continue;
-        int fd = atoi(ent->d_name);
-        if (fd < 3) continue;
-
-        int type = 0;
-        socklen_t typeLen = sizeof(type);
-        if (getsockopt(fd, SOL_SOCKET, SO_TYPE, &type, &typeLen) < 0) continue;
-        if (type != SOCK_STREAM) continue;
-
-        SockAddrRc peerAddr;
-        socklen_t peerLen = sizeof(peerAddr);
-        if (getpeername(fd, (struct sockaddr *)&peerAddr, &peerLen) < 0) continue;
-        if (peerAddr.rc_family != EV3_AF_BLUETOOTH) continue;
-
-        char macStr[18];
-        snprintf(macStr, sizeof(macStr), "%02X:%02X:%02X:%02X:%02X:%02X",
-            peerAddr.rc_bdaddr.b[5], peerAddr.rc_bdaddr.b[4],
-            peerAddr.rc_bdaddr.b[3], peerAddr.rc_bdaddr.b[2],
-            peerAddr.rc_bdaddr.b[1], peerAddr.rc_bdaddr.b[0]);
-
-        char remoteName[VM_BRICK_NAME_SIZE] = {};
-        if (!findNameByAddr(macStr, remoteName) || remoteName[0] == 0) {
-            strncpy(remoteName, macStr, sizeof(remoteName) - 1);
-        }
-
-        pthread_mutex_lock(&btMutex);
-        bool exists = false;
-        for (int i = 0; i < btConnCount; i++) {
-            if (btConns[i].active && btConns[i].fd == fd) { 
-                exists = true;
-                break;
-            }
-        }
-        if (!exists && btConnCount < BT_MAX_CONNECTIONS) {
-            struct timeval tv_sock = { 2, 0 };
-            setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv_sock, sizeof(tv_sock));
-            setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv_sock, sizeof(tv_sock));
-            int slot = btConnCount++;
-            btConns[slot].fd = fd;
-            btConns[slot].active = true;
-            btConns[slot].rxLen = 0;
-            strncpy(btConns[slot].brickName, remoteName, VM_BRICK_NAME_SIZE - 1);
-            btConns[slot].brickName[VM_BRICK_NAME_SIZE - 1] = 0;
-            setBtStatus("Inherited: %s (fd %d)", remoteName, fd);
-            DMESG("BT: registered inherited socket slot %d: '%s' (fd %d)", slot, remoteName, fd);
-        }
-        pthread_mutex_unlock(&btMutex);
-    }
-    closedir(dir);
-}
-
 // RFCOMM Server Thread
 static void *btServerThread(void *) {
     DMESG("BT: server thread starting");
@@ -1188,8 +1130,7 @@ static void initBluetooth() {
         if (!hciSetPower(true, err)) {
             DMESG("BT: hciSetPower(true) on init failed errno=%d", err);
         }
-        checkInheritedSockets();
-        ensureBtServer(false);
+        ensureBtServer(true);
         ensureRxThread();
     }
     pthread_mutex_unlock(&btInitMutex);
@@ -1282,79 +1223,66 @@ static void broadcastMailbox(const char *mailbox, const uint8_t *payload, int pa
     }
 }
 
-static int tryConnectAddr(const char *name, const char *addr, int &ch1Err, int &ch2Err) {
+static int tryConnectAddr(const char *name, const char *addr, int &chErr) {
     BtBdAddr remoteBd;
     if (!parseBtAddr(addr, remoteBd)) return -1;
 
-    // Try MakeCode server (Channel 2) first so background lms2012 on Channel 1 cannot intercept it,
-    // then fall back to Channel 1 (EV3-G / lms2012 bricks).
-    const uint8_t channels[] = { BT_RFCOMM_CHANNEL_2, BT_RFCOMM_CHANNEL_1 };
-    ch1Err = 0;
-    ch2Err = 0;
-
-    for (size_t c = 0; c < sizeof(channels) / sizeof(channels[0]); c++) {
-        uint8_t ch = channels[c];
-        int *errPtr = (ch == BT_RFCOMM_CHANNEL_1) ? &ch1Err : &ch2Err;
-        int fd = socket(EV3_AF_BLUETOOTH, SOCK_STREAM, EV3_BTPROTO_RFCOMM);
-        if (fd < 0) {
-            *errPtr = errno;
-            DMESG("BT: socket() errno=%d", errno);
-            continue;
-        }
-
-        SockAddrRc remote;
-        memset(&remote, 0, sizeof(remote));
-        remote.rc_family = EV3_AF_BLUETOOTH;
-        remote.rc_channel = ch;
-        memcpy(&remote.rc_bdaddr, &remoteBd, sizeof(remoteBd));
-
-        DMESG("BT: attempting connect to '%s' (%s) ch %d...", name, addr, ch);
-
-        int flags = fcntl(fd, F_GETFL, 0);
-        fcntl(fd, F_SETFL, flags | O_NONBLOCK);
-
-        int res = connect(fd, (struct sockaddr *)&remote, sizeof(remote));
-        if (res == 0 || errno == EINPROGRESS) {
-            if (res != 0) {
-                fd_set wfds;
-                FD_ZERO(&wfds);
-                FD_SET(fd, &wfds);
-                struct timeval tv = { 6, 0 }; // 6 second timeout (> 5.12s HCI Page Timeout)
-                int sel = select(fd + 1, NULL, &wfds, NULL, &tv);
-                if (sel > 0) {
-                    int so_error = 0;
-                    socklen_t len = sizeof(so_error);
-                    getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_error, &len);
-                    *errPtr = so_error;
-                } else {
-                    *errPtr = ETIMEDOUT;
-                }
-            } else {
-                *errPtr = 0;
-            }
-
-            if (*errPtr == 0) {
-                fcntl(fd, F_SETFL, flags);
-                struct timeval tv_sock = { 2, 0 };
-                setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv_sock, sizeof(tv_sock));
-                setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv_sock, sizeof(tv_sock));
-                DMESG("BT: connected to '%s' (%s) on ch %d", name, addr, ch);
-                return fd;
-            }
-            DMESG("BT: connect on ch %d failed err=%d", ch, *errPtr);
-        } else {
-            *errPtr = errno;
-            DMESG("BT: connect on ch %d failed errno=%d", ch, errno);
-        }
-
-        close(fd);
-
-        // If Layer-1/2 paging timed out (host unreachable), skip trying another channel on the same dead MAC
-        if (ch == BT_RFCOMM_CHANNEL_2 && (*errPtr == EHOSTDOWN || *errPtr == ENETDOWN)) {
-            ch1Err = *errPtr;
-            break;
-        }
+    // Connect only to the MakeCode/BrickCode RFCOMM server (Channel 2) so we never
+    // connect to background lms2012 on Channel 1 when no program is running on the peer brick.
+    chErr = 0;
+    int fd = socket(EV3_AF_BLUETOOTH, SOCK_STREAM, EV3_BTPROTO_RFCOMM);
+    if (fd < 0) {
+        chErr = errno;
+        DMESG("BT: socket() errno=%d", errno);
+        return -1;
     }
+
+    SockAddrRc remote;
+    memset(&remote, 0, sizeof(remote));
+    remote.rc_family = EV3_AF_BLUETOOTH;
+    remote.rc_channel = BT_RFCOMM_CHANNEL_2;
+    memcpy(&remote.rc_bdaddr, &remoteBd, sizeof(remoteBd));
+
+    DMESG("BT: attempting connect to '%s' (%s) ch %d...", name, addr, BT_RFCOMM_CHANNEL_2);
+
+    int flags = fcntl(fd, F_GETFL, 0);
+    fcntl(fd, F_SETFL, flags | O_NONBLOCK);
+
+    int res = connect(fd, (struct sockaddr *)&remote, sizeof(remote));
+    if (res == 0 || errno == EINPROGRESS) {
+        if (res != 0) {
+            fd_set wfds;
+            FD_ZERO(&wfds);
+            FD_SET(fd, &wfds);
+            struct timeval tv = { 6, 0 }; // 6 second timeout (> 5.12s HCI Page Timeout)
+            int sel = select(fd + 1, NULL, &wfds, NULL, &tv);
+            if (sel > 0) {
+                int so_error = 0;
+                socklen_t len = sizeof(so_error);
+                getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_error, &len);
+                chErr = so_error;
+            } else {
+                chErr = ETIMEDOUT;
+            }
+        } else {
+            chErr = 0;
+        }
+
+        if (chErr == 0) {
+            fcntl(fd, F_SETFL, flags);
+            struct timeval tv_sock = { 2, 0 };
+            setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv_sock, sizeof(tv_sock));
+            setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv_sock, sizeof(tv_sock));
+            DMESG("BT: connected to '%s' (%s) on ch %d", name, addr, BT_RFCOMM_CHANNEL_2);
+            return fd;
+        }
+        DMESG("BT: connect on ch %d failed err=%d", BT_RFCOMM_CHANNEL_2, chErr);
+    } else {
+        chErr = errno;
+        DMESG("BT: connect on ch %d failed errno=%d", BT_RFCOMM_CHANNEL_2, errno);
+    }
+
+    close(fd);
     return -1;
 }
 
@@ -1432,6 +1360,9 @@ void setEnabled(bool enabled) {
                 DMESG("BT: enabled");
             }
         } else {
+            pthread_mutex_lock(&btStatusMutex);
+            btLastError = false;
+            pthread_mutex_unlock(&btStatusMutex);
             hciEnsureScanEnabled();
             ensureBtServer(true);
             ensureRxThread();
@@ -1510,7 +1441,7 @@ void connectToBrick(String brickName) {
 
     BtAddrList tried = {};
     int connectedFd = -1;
-    int ch1Err = 0, ch2Err = 0;
+    int ch2Err = 0;
     char lastAddr[18] = {};
 
     BtBdAddr directBd;
@@ -1518,7 +1449,7 @@ void connectToBrick(String brickName) {
         strncpy(lastAddr, name, 17);
         lastAddr[17] = 0;
         addUniqueAddr(tried, lastAddr);
-        connectedFd = tryConnectAddr(name, lastAddr, ch1Err, ch2Err);
+        connectedFd = tryConnectAddr(name, lastAddr, ch2Err);
     } else {
         BtAddrList candidates = {};
         collectCachedAddrs(name, candidates);
@@ -1526,7 +1457,7 @@ void connectToBrick(String brickName) {
             strncpy(lastAddr, candidates.addrs[i], 17);
             lastAddr[17] = 0;
             addUniqueAddr(tried, lastAddr);
-            connectedFd = tryConnectAddr(name, lastAddr, ch1Err, ch2Err);
+            connectedFd = tryConnectAddr(name, lastAddr, ch2Err);
         }
 
         if (connectedFd < 0) {
@@ -1537,7 +1468,7 @@ void connectToBrick(String brickName) {
                 strncpy(lastAddr, scanCandidates.addrs[i], 17);
                 lastAddr[17] = 0;
                 addUniqueAddr(tried, lastAddr);
-                connectedFd = tryConnectAddr(name, lastAddr, ch1Err, ch2Err);
+                connectedFd = tryConnectAddr(name, lastAddr, ch2Err);
             }
         }
     }
@@ -1552,8 +1483,8 @@ void connectToBrick(String brickName) {
 
     if (connectedFd < 0) {
         const char *macTail = strlen(lastAddr) >= 17 ? (lastAddr + 9) : lastAddr;
-        setBtErrStatus("F %s 1:%d 2:%d", macTail, ch1Err, ch2Err);
-        DMESG("BT: failed to connect to '%s' (%s): c1=%d c2=%d", name, lastAddr, ch1Err, ch2Err);
+        setBtErrStatus("F %s ch2:%d", macTail, ch2Err);
+        DMESG("BT: failed to connect to '%s' (%s): ch2=%d", name, lastAddr, ch2Err);
         return;
     }
 
@@ -1610,6 +1541,7 @@ bool isConnected(String brickName) {
 void disconnectBrick(String brickName) {
     if (!brickName) return;
     const char *name = brickName->getUTF8Data();
+    bool disconnected = false;
     pthread_mutex_lock(&btMutex);
     for (int i = 0; i < btConnCount; i++) {
         if (btConns[i].active && strcasecmp(btConns[i].brickName, name) == 0) {
@@ -1617,11 +1549,15 @@ void disconnectBrick(String brickName) {
             btConns[i].fd = -1;
             btConns[i].active = false;
             btConns[i].rxLen = 0;
+            disconnected = true;
             DMESG("BT: disconnected from '%s'", name);
             break;
         }
     }
     pthread_mutex_unlock(&btMutex);
+    if (disconnected) {
+        setBtStatus("ready");
+    }
 }
 
 //%
