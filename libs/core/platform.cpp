@@ -337,13 +337,29 @@ static int findRfcommSocket() {
         if (getsockopt(fd, SOL_SOCKET, SO_TYPE, &type, &typeLen) < 0) continue;
         if (type != SOCK_STREAM) continue;
 
-        struct sockaddr addr;
-        socklen_t addrLen = sizeof(addr);
+        // Skip listening sockets (e.g. from libs/bluetooth server) — only match an already connected socket.
+        int listening = 0;
+        socklen_t listenLen = sizeof(listening);
+        if (getsockopt(fd, SOL_SOCKET, SO_ACCEPTCONN, &listening, &listenLen) == 0 && listening) continue;
 
-        if (getpeername(fd, &addr, &addrLen) < 0) continue;
-        if (addr.sa_family != EV3_AF_BLUETOOTH) continue;
+        uint8_t addrBuf[16] = {};
+        struct sockaddr *addr = (struct sockaddr *)addrBuf;
+        socklen_t addrLen = sizeof(addrBuf);
 
-        DMESG("RFCOMM socket found fd=%d family=%d type=%d", fd, addr.sa_family, type);
+        if (getpeername(fd, addr, &addrLen) < 0) continue;
+        if (addr->sa_family != EV3_AF_BLUETOOTH) continue;
+
+        // On EV3's Linux 2.6.33 BlueZ RFCOMM, getpeername() may succeed on unconnected sockets with an all-zero bdaddr (bytes 2..7).
+        bool hasPeerBdaddr = false;
+        for (int i = 2; i < 8; i++) {
+            if (addrBuf[i] != 0) {
+                hasPeerBdaddr = true;
+                break;
+            }
+        }
+        if (!hasPeerBdaddr) continue;
+
+        DMESG("RFCOMM socket found fd=%d family=%d type=%d", fd, addr->sa_family, type);
 
         closedir(dir);
         return fd;
