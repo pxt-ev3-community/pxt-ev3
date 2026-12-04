@@ -1,0 +1,20 @@
+{
+    "name": "usb-serial",
+    "description": "USB Host Serial (CDC ACM & USB-UART) for cameras and microcontrollers - beta",
+    "files": [
+        "README.md",
+        "usbserial.cpp",
+        "enums.d.ts",
+        "shims.d.ts",
+        "usbserial.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "weight": 74,
+    "searchOnly": false,
+    "public": true,
+    "dependencies": {
+        "core": "file:../core"
+    }
+}
