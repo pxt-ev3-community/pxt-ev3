@@ -142,7 +142,15 @@ static int rxHead = 0; // write index
 static int rxTail = 0; // read index
 static int rxCount = 0;
 
-static int lineEventSrc = -1;
+#define MAX_DELIM_HANDLERS 16
+
+struct DelimHandler {
+    uint8_t ch;
+    int eventSrc;
+};
+
+static DelimHandler delimHandlers[MAX_DELIM_HANDLERS];
+static int delimHandlerCount = 0;
 
 static void setInfo(int status, const char *fmt, ...) {
     currentStatus = status;
@@ -171,11 +179,11 @@ static bool isKnownVendorChip(uint16_t vid, uint16_t pid, UsbChipType &chipOut) 
 
 static const char *chipName(UsbChipType chip) {
     switch (chip) {
-    case CHIP_CDC_ACM: return "CDC-ACM";
-    case CHIP_CP210X: return "CP210x";
-    case CHIP_CH340: return "CH340";
-    case CHIP_FTDI: return "FTDI";
-    default: return "Unknown";
+        case CHIP_CDC_ACM: return "CDC-ACM";
+        case CHIP_CP210X: return "CP210x";
+        case CHIP_CH340: return "CH340";
+        case CHIP_FTDI: return "FTDI";
+        default: return "Unknown";
     }
 }
 
@@ -610,14 +618,12 @@ static bool configureLineLocked(uint32_t baud) {
     return false;
 }
 
-static void pushRxBytes(const uint8_t *data, int len, bool &sawNewline) {
-    sawNewline = false;
+static void pushRxBytes(const uint8_t *data, int len, int *eventsOut, int &eventCountOut, int maxEvents) {
     if (len <= 0) return;
 
     pthread_mutex_lock(&rxMutex);
     for (int i = 0; i < len; i++) {
         uint8_t b = data[i];
-        if (b == '\n') sawNewline = true;
         if (rxCount == RX_RING_SIZE) {
             // Drop oldest byte to preserve newest telemetry
             rxTail = (rxTail + 1) % RX_RING_SIZE;
@@ -626,12 +632,19 @@ static void pushRxBytes(const uint8_t *data, int len, bool &sawNewline) {
         rxRing[rxHead] = b;
         rxHead = (rxHead + 1) % RX_RING_SIZE;
         rxCount++;
+
+        for (int j = 0; j < delimHandlerCount; j++) {
+            if (delimHandlers[j].ch == b && eventCountOut < maxEvents) {
+                eventsOut[eventCountOut++] = delimHandlers[j].eventSrc;
+            }
+        }
     }
     pthread_mutex_unlock(&rxMutex);
 }
 
 static void *rxThreadProc(void *) {
     uint8_t buf[512];
+    int eventsToRaise[64];
     int errStreak = 0;
 
     while (rxThreadRunning) {
@@ -648,7 +661,7 @@ static void *rxThreadProc(void *) {
 
         if (n > 0) {
             errStreak = 0;
-            bool sawNl = false;
+            int numEvents = 0;
             if (chip == CHIP_FTDI) {
                 // FTDI prepends 2 modem status bytes to each 64-byte packet
                 int off = 0;
@@ -656,18 +669,16 @@ static void *rxThreadProc(void *) {
                     int pktLen = n - off;
                     if (pktLen > 64) pktLen = 64;
                     if (pktLen > 2) {
-                        bool nl = false;
-                        pushRxBytes(buf + off + 2, pktLen - 2, nl);
-                        if (nl) sawNl = true;
+                        pushRxBytes(buf + off + 2, pktLen - 2, eventsToRaise, numEvents, 64);
                     }
                     off += pktLen;
                 }
             } else {
-                pushRxBytes(buf, n, sawNl);
+                pushRxBytes(buf, n, eventsToRaise, numEvents, 64);
             }
 
-            if (sawNl && lineEventSrc > 0) {
-                pxt::raiseEvent(lineEventSrc, 1);
+            for (int k = 0; k < numEvents; k++) {
+                pxt::raiseEvent(eventsToRaise[k], 1);
             }
         } else if (n < 0) {
             int e = errno;
@@ -947,29 +958,67 @@ String readString() {
 }
 
 //%
-Buffer readBuffer() {
+Buffer readBuffer(int length) {
     uint8_t tmp[RX_RING_SIZE];
     int n = 0;
 
     pthread_mutex_lock(&rxMutex);
-    n = rxCount;
+    n = (length <= 0 || length > rxCount) ? rxCount : length;
     for (int i = 0; i < n; i++) {
         tmp[i] = rxRing[(rxTail + i) % RX_RING_SIZE];
     }
-    rxTail = 0;
-    rxHead = 0;
-    rxCount = 0;
+    rxTail = (rxTail + n) % RX_RING_SIZE;
+    rxCount -= n;
+    if (rxCount == 0) {
+        rxTail = 0;
+        rxHead = 0;
+    }
     pthread_mutex_unlock(&rxMutex);
 
     return mkBuffer(tmp, n);
 }
 
 //%
-int _registerLineHandler() {
-    if (lineEventSrc < 0) {
-        lineEventSrc = pxt::allocateNotifyEvent();
+int _registerDelimiterHandler(String delimiter) {
+    uint8_t ch = '\n';
+    if (delimiter && delimiter->getUTF8Size() > 0) {
+        ch = (uint8_t)delimiter->getUTF8Data()[0];
     }
-    return lineEventSrc;
+
+    pthread_mutex_lock(&rxMutex);
+    for (int i = 0; i < delimHandlerCount; i++) {
+        if (delimHandlers[i].ch == ch) {
+            int src = delimHandlers[i].eventSrc;
+            pthread_mutex_unlock(&rxMutex);
+            return src;
+        }
+    }
+    if (delimHandlerCount >= MAX_DELIM_HANDLERS) {
+        pthread_mutex_unlock(&rxMutex);
+        return -1;
+    }
+    pthread_mutex_unlock(&rxMutex);
+
+    int newSrc = pxt::allocateNotifyEvent();
+
+    pthread_mutex_lock(&rxMutex);
+    // Re-check after reacquiring lock
+    for (int i = 0; i < delimHandlerCount; i++) {
+        if (delimHandlers[i].ch == ch) {
+            int src = delimHandlers[i].eventSrc;
+            pthread_mutex_unlock(&rxMutex);
+            return src;
+        }
+    }
+    if (delimHandlerCount < MAX_DELIM_HANDLERS) {
+        delimHandlers[delimHandlerCount].ch = ch;
+        delimHandlers[delimHandlerCount].eventSrc = newSrc;
+        delimHandlerCount++;
+        pthread_mutex_unlock(&rxMutex);
+        return newSrc;
+    }
+    pthread_mutex_unlock(&rxMutex);
+    return -1;
 }
 
 static void writeBytes(const uint8_t *data, int len) {

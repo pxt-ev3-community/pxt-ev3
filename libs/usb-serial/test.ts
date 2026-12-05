@@ -4,11 +4,18 @@ control.assert(usbSerial.statusValue(UsbSerialStatus.Searching) == UsbSerialStat
 control.assert(usbSerial.statusValue(UsbSerialStatus.Connected) == UsbSerialStatus.Connected, 3)
 control.assert(usbSerial.statusValue(UsbSerialStatus.Error) == UsbSerialStatus.Error, 4)
 
+control.assert(usbSerial.delimiters(UsbSerialDelimiters.NewLine) == "\n", 5)
+control.assert(usbSerial.delimiters(UsbSerialDelimiters.Comma) == ",", 6)
+
 let lastLine = ""
+
+usbSerial.onDataReceived(usbSerial.delimiters(UsbSerialDelimiters.NewLine), function () {
+    lastLine = usbSerial.readLine()
+    console.log(lastLine)
+})
 
 usbSerial.onLineReceived(function (line) {
     lastLine = line
-    console.log(line)
 })
 
 let connected = usbSerial.connect(UsbSerialBaudRate.Baud115200)
@@ -16,13 +23,17 @@ let st = usbSerial.status()
 let info = usbSerial.deviceInfo()
 let avail = usbSerial.available()
 let polled = usbSerial.readLine()
-let rawUntil = usbSerial.readUntil(",")
+let rawUntil = usbSerial.readUntil(usbSerial.delimiters(UsbSerialDelimiters.Comma))
 let rawStr = usbSerial.readString()
-let rawBuf = usbSerial.readBuffer()
+let rawBufAll = usbSerial.readBuffer()
+let rawBufN = usbSerial.readBuffer(8)
 
 usbSerial.setBaudRate(UsbSerialBaudRate.Baud9600)
 usbSerial.writeLine("hello")
+usbSerial.writeNumber(42)
+usbSerial.writeValue("x", 123)
 usbSerial.writeString("raw")
+usbSerial.writeNumbers([1, 2, 3])
 usbSerial.writeBuffer(control.createBuffer(4))
 usbSerial.clearBuffer()
 usbSerial.disconnect()

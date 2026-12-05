@@ -16,27 +16,211 @@ const enum UsbSerialStatus {
  * Common baud rates for USB Serial devices.
  */
 const enum UsbSerialBaudRate {
-    //% block="9600"
-    Baud9600 = 9600,
-    //% block="19200"
-    Baud19200 = 19200,
-    //% block="38400"
-    Baud38400 = 38400,
+    //% block="115200"
+    Baud115200 = 115200,
     //% block="57600"
     Baud57600 = 57600,
-    //% block="115200"
-    Baud115200 = 115200
+    //% block="38400"
+    Baud38400 = 38400,
+    //% block="19200"
+    Baud19200 = 19200,
+    //% block="9600"
+    Baud9600 = 9600
+}
+
+/**
+ * Standard delimiters for reading and receiving USB Serial data.
+ */
+const enum UsbSerialDelimiters {
+    //% block="new line (\\n)"
+    NewLine = 10,
+    //% block=","
+    Comma = 44,
+    //% block="$"
+    Dollar = 36,
+    //% block=":"
+    Colon = 58,
+    //% block="."
+    Fullstop = 46,
+    //% block="#"
+    Hash = 35,
+    //% block="carriage return (\\r)"
+    CarriageReturn = 13,
+    //% block="space"
+    Space = 32,
+    //% block="tab (\\t)"
+    Tab = 9,
+    //% block="|"
+    Pipe = 124,
+    //% block=";"
+    SemiColon = 59
 }
 
 /**
  * USB Host Serial communication for cameras (e.g. OpenMV) and USB-UART devices.
  */
-//% color="#00695C"
+//% color="#671F81"
+//% block="USB Serial"
 //% icon="\uf287"
-//% weight=10
+//% weight=15
 //% advanced=true
-//% groups='["Connection", "Receive", "Send"]'
+//% blockGap=8
+//% groups='["Write", "Read", "Connection", "Configuration"]'
 namespace usbSerial {
+
+    // ── Write ──────────────────────────────────────────────────────────
+
+    /**
+     * Write a line of text followed by a newline character to the connected USB Serial device.
+     * @param text text to send, eg: ""
+     */
+    //% blockId=usb_serial_write_line
+    //% block="USB serial write line $text"
+    //% weight=90
+    //% blockGap=8
+    //% group="Write"
+    export function writeLine(text: string): void {
+        writeString(text + "\n");
+    }
+
+    /**
+     * Write a number to the connected USB Serial device.
+     * @param value number to write, eg: 0
+     */
+    //% blockId=usb_serial_write_number
+    //% block="USB serial write number $value"
+    //% weight=89
+    //% blockGap=8
+    //% group="Write"
+    export function writeNumber(value: number): void {
+        writeString(value.toString());
+    }
+
+    /**
+     * Write a name:value pair as a line of text to the connected USB Serial device.
+     * @param name name of the value stream, eg: "x"
+     * @param value number to write, eg: 0
+     */
+    //% blockId=usb_serial_write_value
+    //% block="USB serial write value $name|= $value"
+    //% weight=88
+    //% blockGap=8
+    //% group="Write"
+    //% name.defl="x"
+    export function writeValue(name: string, value: number): void {
+        if (name) {
+            writeString(name + ":");
+        }
+        writeLine(value.toString());
+    }
+
+    /**
+     * Write text to the connected USB Serial device.
+     * @param text text to send, eg: ""
+     */
+    //% blockId=usb_serial_write_string
+    //% block="USB serial write string $text"
+    //% shim=usbSerial::writeString
+    //% weight=87
+    //% blockGap=8
+    //% group="Write"
+    export function writeString(text: string): void {
+        return;
+    }
+
+    /**
+     * Write an array of numbers as a comma-separated line to the connected USB Serial device.
+     * @param values array of numbers to write, eg: [0, 1]
+     */
+    //% blockId=usb_serial_write_numbers
+    //% block="USB serial write numbers $values"
+    //% weight=86
+    //% group="Write"
+    //% inlineInputMode=inline
+    export function writeNumbers(values: number[]): void {
+        if (!values || values.length === 0) return;
+        let out = "";
+        for (let i = 0; i < values.length; i++) {
+            if (i > 0) out += ",";
+            out += values[i].toString();
+        }
+        writeLine(out);
+    }
+
+    // ── Read ───────────────────────────────────────────────────────────
+
+    /**
+     * Read one newline-terminated line from USB Serial without blocking (returns empty string if no complete line yet).
+     */
+    //% blockId=usb_serial_read_line
+    //% block="USB serial read line"
+    //% weight=70
+    //% blockGap=8
+    //% group="Read"
+    export function readLine(): string {
+        return readUntil("\n");
+    }
+
+    /**
+     * Read text from USB Serial up to the specified delimiter without blocking (returns empty string if delimiter not received yet).
+     * @param delimiter delimiter character
+     */
+    //% blockId=usb_serial_read_until
+    //% block="USB serial read until $delimiter"
+    //% shim=usbSerial::readUntil
+    //% weight=69
+    //% group="Read"
+    //% delimiter.shadow=usb_serial_delimiter_conv
+    export function readUntil(delimiter: string): string {
+        return "";
+    }
+
+    //% shim=usbSerial::_registerDelimiterHandler
+    function _registerDelimiterHandler(delimiter: string): number {
+        return -1;
+    }
+
+    /**
+     * Run code when data ending with the specified delimiter is received over USB Serial.
+     * @param delimiter delimiter character
+     * @param handler code to run when the delimiter arrives
+     */
+    //% blockId=usb_serial_on_data_received
+    //% block="USB serial on data received $delimiter"
+    //% weight=68
+    //% group="Read"
+    //% delimiter.shadow=usb_serial_delimiter_conv
+    export function onDataReceived(delimiter: string, handler: () => void): void {
+        const evSrc = _registerDelimiterHandler(delimiter);
+        if (evSrc < 0) return;
+        control.onEvent(evSrc, 1, handler);
+    }
+
+    /**
+     * Read and remove all currently buffered bytes from USB Serial as text.
+     */
+    //% blockId=usb_serial_read_string
+    //% block="USB serial read string"
+    //% shim=usbSerial::readString
+    //% weight=67
+    //% group="Read"
+    export function readString(): string {
+        return "";
+    }
+
+    /**
+     * Return the corresponding delimiter string.
+     * @param del standard delimiter
+     */
+    //% blockId="usb_serial_delimiter_conv"
+    //% block="%del"
+    //% weight=1
+    //% blockHidden=true
+    export function delimiters(del: UsbSerialDelimiters): string {
+        return String.fromCharCode(del as number);
+    }
+
+    // ── Connection ─────────────────────────────────────────────────────
 
     /**
      * Scan the EV3 USB-A Host port and connect to a USB Serial device (CDC ACM, CP210x, CH340, or FTDI).
@@ -45,7 +229,8 @@ namespace usbSerial {
     //% blockId=usb_serial_connect
     //% block="connect USB serial at $baudRate baud"
     //% shim=usbSerial::connect
-    //% weight=100
+    //% weight=50
+    //% blockGap=8
     //% group="Connection"
     //% baudRate.defl=UsbSerialBaudRate.Baud115200
     export function connect(baudRate: UsbSerialBaudRate = UsbSerialBaudRate.Baud115200): boolean {
@@ -58,7 +243,8 @@ namespace usbSerial {
     //% blockId=usb_serial_disconnect
     //% block="disconnect USB serial"
     //% shim=usbSerial::disconnect
-    //% weight=90
+    //% weight=49
+    //% blockGap=8
     //% group="Connection"
     export function disconnect(): void {
         return;
@@ -70,10 +256,96 @@ namespace usbSerial {
     //% blockId=usb_serial_is_connected
     //% block="USB serial connected"
     //% shim=usbSerial::isConnected
-    //% weight=85
+    //% weight=48
     //% group="Connection"
     export function isConnected(): boolean {
         return false;
+    }
+
+    // ── More subcategory ───────────────────────────────────────────────
+
+    /**
+     * Write raw bytes to the connected USB Serial device.
+     * @param buf byte buffer to send
+     */
+    //% blockId=usb_serial_write_buffer
+    //% block="USB serial write buffer $buf"
+    //% shim=usbSerial::writeBuffer
+    //% weight=90
+    //% blockGap=8
+    //% subcategory="more"
+    //% group="Write"
+    export function writeBuffer(buf: Buffer): void {
+        return;
+    }
+
+    /**
+     * Read bytes from the USB Serial receive buffer as a Buffer (0 reads all available bytes).
+     * @param length max number of bytes to read (0 for all), eg: 0
+     */
+    //% blockId=usb_serial_read_buffer
+    //% block="USB serial read buffer $length"
+    //% shim=usbSerial::readBuffer
+    //% weight=85
+    //% blockGap=8
+    //% subcategory="more"
+    //% group="Read"
+    //% length.defl=0
+    export function readBuffer(length: number = 0): Buffer {
+        return control.createBuffer(0);
+    }
+
+    /**
+     * Returns the number of unread bytes in the USB Serial receive buffer.
+     */
+    //% blockId=usb_serial_available
+    //% block="USB serial bytes available"
+    //% shim=usbSerial::available
+    //% weight=80
+    //% blockGap=8
+    //% subcategory="more"
+    //% group="Read"
+    export function available(): number {
+        return 0;
+    }
+
+    /**
+     * Discard all unread bytes in the USB Serial receive buffer.
+     */
+    //% blockId=usb_serial_clear_buffer
+    //% block="clear USB serial buffer"
+    //% shim=usbSerial::clearBuffer
+    //% weight=75
+    //% blockGap=8
+    //% subcategory="more"
+    //% group="Read"
+    export function clearBuffer(): void {
+        return;
+    }
+
+    //% shim=usbSerial::_hasLine
+    function _hasLine(): boolean {
+        return false;
+    }
+
+    /**
+     * Run code whenever a newline-terminated line arrives over USB Serial.
+     * @param handler code to run with the received line
+     */
+    //% blockId=usb_serial_on_line_received
+    //% block="on USB serial line received $line"
+    //% weight=70
+    //% subcategory="more"
+    //% group="Read"
+    //% draggableParameters=reporter
+    export function onLineReceived(handler: (line: string) => void): void {
+        const evSrc = _registerDelimiterHandler("\n");
+        if (evSrc < 0) return;
+        control.onEvent(evSrc, 1, () => {
+            while (_hasLine()) {
+                handler(readLine());
+            }
+        });
     }
 
     /**
@@ -81,10 +353,12 @@ namespace usbSerial {
      * @param baudRate serial baud rate, eg: UsbSerialBaudRate.Baud115200
      */
     //% blockId=usb_serial_set_baud
-    //% block="set USB serial baud rate to $baudRate"
+    //% block="USB serial set baud rate $baudRate"
     //% shim=usbSerial::setBaudRate
-    //% weight=80
-    //% group="Connection"
+    //% weight=50
+    //% blockGap=8
+    //% subcategory="more"
+    //% group="Configuration"
     //% baudRate.defl=UsbSerialBaudRate.Baud115200
     export function setBaudRate(baudRate: UsbSerialBaudRate): void {
         return;
@@ -96,8 +370,10 @@ namespace usbSerial {
     //% blockId=usb_serial_status
     //% block="USB serial status"
     //% shim=usbSerial::status
-    //% weight=75
-    //% group="Connection"
+    //% weight=45
+    //% blockGap=8
+    //% subcategory="more"
+    //% group="Configuration"
     export function status(): UsbSerialStatus {
         return UsbSerialStatus.Disconnected;
     }
@@ -109,8 +385,10 @@ namespace usbSerial {
     //% blockId=usb_serial_status_value
     //% block="USB serial status $status"
     //% shim=TD_ID
-    //% weight=74
-    //% group="Connection"
+    //% weight=44
+    //% blockGap=8
+    //% subcategory="more"
+    //% group="Configuration"
     export function statusValue(status: UsbSerialStatus): UsbSerialStatus {
         return status;
     }
@@ -121,151 +399,10 @@ namespace usbSerial {
     //% blockId=usb_serial_device_info
     //% block="USB serial device info"
     //% shim=usbSerial::deviceInfo
-    //% weight=70
-    //% group="Connection"
+    //% weight=40
+    //% subcategory="more"
+    //% group="Configuration"
     export function deviceInfo(): string {
         return "";
-    }
-
-    /**
-     * Returns the number of unread bytes in the USB Serial receive buffer.
-     */
-    //% blockId=usb_serial_available
-    //% block="USB serial bytes available"
-    //% shim=usbSerial::available
-    //% weight=100
-    //% group="Receive"
-    export function available(): number {
-        return 0;
-    }
-
-    /**
-     * Read one newline-terminated line from USB Serial without blocking (returns empty string if no complete line yet).
-     */
-    //% blockId=usb_serial_read_line
-    //% block="USB serial read line"
-    //% weight=95
-    //% group="Receive"
-    export function readLine(): string {
-        return readUntil("\n");
-    }
-
-    /**
-     * Read text from USB Serial up to the specified single-character delimiter without blocking (returns empty string if delimiter not received yet).
-     * @param delimiter delimiter character, eg: ","
-     */
-    //% blockId=usb_serial_read_until
-    //% block="USB serial read until $delimiter"
-    //% shim=usbSerial::readUntil
-    //% weight=90
-    //% group="Receive"
-    //% delimiter.defl=","
-    export function readUntil(delimiter: string): string {
-        return "";
-    }
-
-    /**
-     * Read and remove all currently buffered bytes from USB Serial as text.
-     */
-    //% blockId=usb_serial_read_string
-    //% block="USB serial read string"
-    //% shim=usbSerial::readString
-    //% weight=85
-    //% group="Receive"
-    export function readString(): string {
-        return "";
-    }
-
-    /**
-     * Read and remove all currently buffered bytes from USB Serial as a Buffer.
-     */
-    //% blockId=usb_serial_read_buffer
-    //% block="USB serial read buffer"
-    //% shim=usbSerial::readBuffer
-    //% weight=80
-    //% group="Receive"
-    export function readBuffer(): Buffer {
-        return control.createBuffer(0);
-    }
-
-    /**
-     * Discard all unread bytes in the USB Serial receive buffer.
-     */
-    //% blockId=usb_serial_clear_buffer
-    //% block="clear USB serial buffer"
-    //% shim=usbSerial::clearBuffer
-    //% weight=75
-    //% group="Receive"
-    export function clearBuffer(): void {
-        return;
-    }
-
-    //% shim=usbSerial::_hasLine
-    function _hasLine(): boolean {
-        return false;
-    }
-
-    //% shim=usbSerial::_registerLineHandler
-    function _registerLineHandler(): number {
-        return -1;
-    }
-
-    /**
-     * Run code whenever a newline-terminated line arrives over USB Serial.
-     * @param handler code to run with the received line
-     */
-    //% blockId=usb_serial_on_line_received
-    //% block="on USB serial line received $line"
-    //% weight=98
-    //% group="Receive"
-    //% draggableParameters=reporter
-    export function onLineReceived(handler: (line: string) => void): void {
-        const evSrc = _registerLineHandler();
-        if (evSrc < 0) return;
-        control.onEvent(evSrc, 1, () => {
-            while (_hasLine()) {
-                handler(readLine());
-            }
-        });
-    }
-
-    /**
-     * Write text to the connected USB Serial device.
-     * @param text text to send, eg: "ping"
-     */
-    //% blockId=usb_serial_write_string
-    //% block="USB serial write string $text"
-    //% shim=usbSerial::writeString
-    //% weight=100
-    //% group="Send"
-    //% text.defl="ping"
-    export function writeString(text: string): void {
-        return;
-    }
-
-    /**
-     * Write a line of text followed by a newline character to the connected USB Serial device.
-     * @param text text to send, eg: "ping"
-     */
-    //% blockId=usb_serial_write_line
-    //% block="USB serial write line $text"
-    //% weight=95
-    //% group="Send"
-    //% text.defl="ping"
-    export function writeLine(text: string): void {
-        writeString(text + "\n");
-    }
-
-    /**
-     * Write raw bytes to the connected USB Serial device.
-     * @param buf byte buffer to send
-     */
-    //% blockId=usb_serial_write_buffer
-    //% block="USB serial write buffer $buf"
-    //% shim=usbSerial::writeBuffer
-    //% weight=85
-    //% group="Send"
-    export function writeBuffer(buf: Buffer): void {
-        return;
     }
 }
