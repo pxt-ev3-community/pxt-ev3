@@ -6,7 +6,6 @@
 #include <pthread.h>
 #include <stdarg.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
@@ -92,13 +91,13 @@ struct UsbDevFsIoctl {
 #define USB_STATUS_CONNECTED 2
 #define USB_STATUS_ERROR 3
 
-enum UsbChipType {
-    CHIP_NONE = 0,
-    CHIP_CDC_ACM = 1,
-    CHIP_CP210X = 2,
-    CHIP_CH340 = 3,
-    CHIP_FTDI = 4
-};
+// Internal chip/protocol identifiers (kept out of enum so PXT does not export them to enums.d.ts)
+typedef int UsbChipType;
+#define CHIP_NONE 0
+#define CHIP_CDC_ACM 1
+#define CHIP_CP210X 2
+#define CHIP_CH340 3
+#define CHIP_FTDI 4
 
 struct UsbCandidate {
     char path[128];
@@ -112,7 +111,6 @@ struct UsbCandidate {
     uint8_t epIn;
     uint8_t epOut;
     uint16_t epInMaxPkt;
-    uint16_t epOutMaxPkt;
 };
 
 #define RX_RING_SIZE 8192
@@ -127,7 +125,6 @@ static int activeDataIf = -1;
 static uint8_t activeEpIn = 0;
 static uint8_t activeEpOut = 0;
 static uint16_t activeEpInMaxPkt = 64;
-static uint16_t activeEpOutMaxPkt = 64;
 static uint32_t activeBaud = 115200;
 
 static volatile int currentStatus = USB_STATUS_DISCONNECTED;
@@ -281,11 +278,11 @@ static bool parseDescriptors(const uint8_t *buf, int len, UsbCandidate &out) {
     int cdcUnionDataIf = -1;
     int cdcDataIf = -1;
     uint8_t cdcEpIn = 0, cdcEpOut = 0;
-    uint16_t cdcInMax = 64, cdcOutMax = 64;
+    uint16_t cdcInMax = 64;
 
     int vendIf = -1;
     uint8_t vendEpIn = 0, vendEpOut = 0;
-    uint16_t vendInMax = 64, vendOutMax = 64;
+    uint16_t vendInMax = 64;
 
     int curIf = -1;
     int curAlt = 0;
@@ -336,13 +333,13 @@ static bool parseDescriptors(const uint8_t *buf, int len, UsbCandidate &out) {
                     if (epAddr & USB_EP_DIR_IN) {
                         if (!cdcEpIn) { cdcEpIn = epAddr; cdcInMax = maxPkt; }
                     } else {
-                        if (!cdcEpOut) { cdcEpOut = epAddr; cdcOutMax = maxPkt; }
+                        if (!cdcEpOut) { cdcEpOut = epAddr; }
                     }
                 } else if (isVendor && curIf == vendIf) {
                     if (epAddr & USB_EP_DIR_IN) {
                         if (!vendEpIn) { vendEpIn = epAddr; vendInMax = maxPkt; }
                     } else {
-                        if (!vendEpOut) { vendEpOut = epAddr; vendOutMax = maxPkt; }
+                        if (!vendEpOut) { vendEpOut = epAddr; }
                     }
                 }
             }
@@ -361,7 +358,6 @@ static bool parseDescriptors(const uint8_t *buf, int len, UsbCandidate &out) {
         out.epIn = cdcEpIn;
         out.epOut = cdcEpOut;
         out.epInMaxPkt = cdcInMax;
-        out.epOutMaxPkt = cdcOutMax;
         return true;
     }
 
@@ -372,7 +368,6 @@ static bool parseDescriptors(const uint8_t *buf, int len, UsbCandidate &out) {
         out.epIn = vendEpIn;
         out.epOut = vendEpOut;
         out.epInMaxPkt = vendInMax;
-        out.epOutMaxPkt = vendOutMax;
         return true;
     }
 
@@ -807,7 +802,6 @@ static void tryConnectOnceLocked() {
     activeEpIn = cand.epIn;
     activeEpOut = cand.epOut;
     activeEpInMaxPkt = cand.epInMaxPkt;
-    activeEpOutMaxPkt = cand.epOutMaxPkt;
 
     if (!configureLineLocked(activeBaud)) {
         int e = errno;
@@ -925,7 +919,12 @@ int status() {
 //%
 String deviceInfo() {
     ensureStarted();
-    return mkString(lastInfo, -1);
+    char infoCopy[sizeof(lastInfo)];
+    pthread_mutex_lock(&usbMutex);
+    strncpy(infoCopy, lastInfo, sizeof(infoCopy) - 1);
+    infoCopy[sizeof(infoCopy) - 1] = 0;
+    pthread_mutex_unlock(&usbMutex);
+    return mkString(infoCopy, -1);
 }
 
 // Return the number of unread bytes currently buffered in rxRing.
@@ -1100,15 +1099,12 @@ static void writeBytes(const uint8_t *data, int len) {
     pthread_mutex_lock(&usbMutex);
     int fd = usbFd;
     uint8_t ep = activeEpOut;
-    uint16_t maxPkt = activeEpOutMaxPkt;
     if (fd >= 0 && ep) {
         int off = 0;
         while (off < len) {
             int chunk = len - off;
-            if (chunk > (int)maxPkt && maxPkt >= 64) {
-                // Keep chunks reasonable for OHCI
-                if (chunk > 512) chunk = 512;
-            }
+            // Keep chunks reasonable for OHCI
+            if (chunk > 512) chunk = 512;
             int rc = bulkTransfer(fd, ep, (void *)(data + off), (unsigned int)chunk, 1000);
             if (rc < 0) {
                 DMESG("USB-SERIAL: write failed errno=%d", errno);
