@@ -154,6 +154,7 @@ struct DelimHandler {
 static DelimHandler delimHandlers[MAX_DELIM_HANDLERS];
 static int delimHandlerCount = 0;
 
+// Update driver connection status and diagnostic string (for deviceInfo and DMESG).
 static void setInfo(int status, const char *fmt, ...) {
     currentStatus = status;
     va_list args;
@@ -163,6 +164,7 @@ static void setInfo(int status, const char *fmt, ...) {
     DMESG("USB-SERIAL: %s", lastInfo);
 }
 
+// Match known USB-UART bridge VID/PID pairs (CP210x, CH340/CH341, FTDI).
 static bool isKnownVendorChip(uint16_t vid, uint16_t pid, UsbChipType &chipOut) {
     if (vid == 0x10C4 && (pid == 0xEA60 || pid == 0xEA61 || pid == 0xEA70 || pid == 0xEA71)) {
         chipOut = CHIP_CP210X;
@@ -179,6 +181,7 @@ static bool isKnownVendorChip(uint16_t vid, uint16_t pid, UsbChipType &chipOut) 
     return false;
 }
 
+// Return short human-readable chip/protocol label for diagnostics.
 static const char *chipName(UsbChipType chip) {
     switch (chip) {
         case CHIP_CDC_ACM: return "CDC-ACM";
@@ -189,6 +192,7 @@ static const char *chipName(UsbChipType chip) {
     }
 }
 
+// Execute a synchronous USB control transfer (EP0) via usbfs ioctl.
 static int ctrlTransfer(int fd, uint8_t reqType, uint8_t req, uint16_t val, uint16_t idx, void *data, uint16_t len, uint32_t timeoutMs = 1000) {
     UsbDevFsCtrlTransfer ctrl = {};
     ctrl.bRequestType = reqType;
@@ -201,6 +205,7 @@ static int ctrlTransfer(int fd, uint8_t reqType, uint8_t req, uint16_t val, uint
     return ioctl(fd, EV3_USBDEVFS_CONTROL, &ctrl);
 }
 
+// Execute a synchronous USB Bulk IN/OUT transfer, clearing endpoint stall on EPIPE.
 static int bulkTransfer(int fd, uint8_t ep, void *data, unsigned int len, unsigned int timeoutMs) {
     UsbDevFsBulkTransfer bulk = {};
     bulk.ep = ep;
@@ -216,6 +221,7 @@ static int bulkTransfer(int fd, uint8_t ep, void *data, unsigned int len, unsign
     return rc;
 }
 
+// Detach any bound kernel driver on ifNum and claim the interface for userspace I/O.
 static bool claimInterface(int fd, int ifNum) {
     if (ifNum < 0) return false;
 
@@ -238,6 +244,7 @@ static bool claimInterface(int fd, int ifNum) {
     return true;
 }
 
+// Release previously claimed control and data interfaces (caller must hold usbMutex).
 static void releaseInterfacesLocked() {
     if (usbFd < 0) return;
     if (activeDataIf >= 0) {
@@ -372,6 +379,7 @@ static bool parseDescriptors(const uint8_t *buf, int len, UsbCandidate &out) {
     return false;
 }
 
+// Open a usbfs device node directly and check if its descriptors match a supported serial device.
 static bool probeDeviceNode(const char *path, UsbCandidate &out) {
     int fd = open(path, O_RDWR);
     if (fd < 0) return false;
@@ -391,6 +399,7 @@ static bool probeDeviceNode(const char *path, UsbCandidate &out) {
     return false;
 }
 
+// Create a temporary char device node (USB major 189) when /dev/bus/usb and usbfs are absent, open it, and immediately unlink the path.
 static int openMknodDevice(unsigned int minorNum) {
     static const char *const tmpNodes[] = {
         "/mnt/ramdisk/.usbserial_dev",
@@ -412,6 +421,7 @@ static int openMknodDevice(unsigned int minorNum) {
     return -1;
 }
 
+// Read a decimal integer attribute (e.g. busnum, devnum) from a sysfs USB device directory.
 static bool readSysfsInt(const char *devDir, const char *attr, int &valOut) {
     char p[192];
     snprintf(p, sizeof(p), "%s/%s", devDir, attr);
@@ -424,6 +434,7 @@ static bool readSysfsInt(const char *devDir, const char *attr, int &valOut) {
     return ok;
 }
 
+// Read a binary sysfs attribute (e.g. descriptors) into buf; returns bytes read or -1.
 static int readSysfsFile(const char *devDir, const char *attr, uint8_t *buf, int bufSize) {
     char p[192];
     snprintf(p, sizeof(p), "%s/%s", devDir, attr);
@@ -434,6 +445,7 @@ static int readSysfsFile(const char *devDir, const char *attr, uint8_t *buf, int
     return n;
 }
 
+// Fallback scanner for /sys/bus/usb/devices when neither /dev/bus/usb nor /proc/bus/usb exists.
 static bool scanSysfsDevices(UsbCandidate &out, bool &foundSysfs) {
     DIR *dir = opendir("/sys/bus/usb/devices");
     if (!dir) return false;
@@ -477,6 +489,7 @@ static bool scanSysfsDevices(UsbCandidate &out, bool &foundSysfs) {
     return false;
 }
 
+// Recursively scan /dev/bus/usb or /proc/bus/usb bus/device directories.
 static bool scanBusTree(const char *root, UsbCandidate &out, bool &foundAnyBusDir) {
     DIR *busDir = opendir(root);
     if (!busDir) return false;
@@ -508,6 +521,7 @@ static bool scanBusTree(const char *root, UsbCandidate &out, bool &foundAnyBusDi
     return false;
 }
 
+// Scan legacy flat /dev/usbdevB.D device nodes.
 static bool scanFlatUsbDevs(UsbCandidate &out) {
     DIR *dir = opendir("/dev");
     if (!dir) return false;
@@ -525,6 +539,7 @@ static bool scanFlatUsbDevs(UsbCandidate &out) {
     return false;
 }
 
+// Locate the first supported USB Serial device across usbfs, devtmpfs, or sysfs.
 static bool findUsbSerialDevice(UsbCandidate &out, bool &usbfsPresent) {
     usbfsPresent = false;
     if (scanBusTree("/dev/bus/usb", out, usbfsPresent)) return true;
@@ -537,6 +552,7 @@ static bool findUsbSerialDevice(UsbCandidate &out, bool &usbfsPresent) {
     return false;
 }
 
+// Encode a 32-bit unsigned integer in little-endian byte order.
 static void packU32LE(uint8_t *dst, uint32_t v) {
     dst[0] = (uint8_t)(v & 0xFF);
     dst[1] = (uint8_t)((v >> 8) & 0xFF);
@@ -544,6 +560,7 @@ static void packU32LE(uint8_t *dst, uint32_t v) {
     dst[3] = (uint8_t)((v >> 24) & 0xFF);
 }
 
+// Initialize baud rate, 8N1 framing, and DTR/RTS handshake lines for the active chip type.
 static bool configureLineLocked(uint32_t baud) {
     if (usbFd < 0) return false;
     if (baud < 300) baud = 300;
@@ -620,6 +637,7 @@ static bool configureLineLocked(uint32_t baud) {
     return false;
 }
 
+// Append incoming RX bytes to the ring buffer and record any triggered delimiter event sources.
 static void pushRxBytes(const uint8_t *data, int len, int *eventsOut, int &eventCountOut, int maxEvents) {
     if (len <= 0) return;
 
@@ -644,6 +662,7 @@ static void pushRxBytes(const uint8_t *data, int len, int *eventsOut, int &event
     pthread_mutex_unlock(&rxMutex);
 }
 
+// Background Bulk IN reader thread: buffers incoming bytes, raises delimiter events, and handles unplug.
 static void *rxThreadProc(void *) {
     uint8_t buf[512];
     int eventsToRaise[64];
@@ -720,6 +739,7 @@ static void *rxThreadProc(void *) {
     return NULL;
 }
 
+// Signal the reader thread to exit and wait for it to finish (temporarily releasing usbMutex).
 static void stopReaderLocked() {
     rxThreadRunning = false;
     if (!rxThreadJoined) {
@@ -731,6 +751,7 @@ static void stopReaderLocked() {
     }
 }
 
+// Stop reader thread, release claimed interfaces, and close the USB device file descriptor.
 static void disconnectLocked() {
     stopReaderLocked();
     if (usbFd >= 0) {
@@ -745,6 +766,7 @@ static void disconnectLocked() {
     activeEpOut = 0;
 }
 
+// Perform a single connection attempt: scan USB, claim interfaces, configure serial, and launch rxThreadProc.
 static void tryConnectOnceLocked() {
     if (usbFd >= 0 && rxThreadRunning) return;
 
@@ -814,6 +836,7 @@ static void tryConnectOnceLocked() {
     setInfo(USB_STATUS_CONNECTED, "%s %04x:%04x %s", chipName(cand.chip), cand.vid, cand.pid, cand.path);
 }
 
+// Background hot-plug supervisor thread: retries connection every 500 ms when enabled and disconnected.
 static void *managerThreadProc(void *) {
     while (true) {
         pxt::sleep_core_us(500000);
@@ -827,6 +850,7 @@ static void *managerThreadProc(void *) {
     return NULL;
 }
 
+// Launch the detached hot-plug manager thread once.
 static void startManagerThreadLocked() {
     if (!managerStarted) {
         managerStarted = true;
@@ -837,6 +861,7 @@ static void startManagerThreadLocked() {
     }
 }
 
+// Lazy-start USB connection and background hot-plug thread on first API use (unless paused by disconnect).
 static void ensureStarted() {
     pthread_mutex_lock(&usbMutex);
     if (!managerStarted && autoConnectEnabled) {
@@ -850,6 +875,7 @@ static void ensureStarted() {
 
 namespace usbSerial {
 
+// Set baud rate, enable auto-reconnect, and connect immediately (or update baud if already open).
 //%
 void connect(int baudRate) {
     pthread_mutex_lock(&usbMutex);
@@ -868,6 +894,7 @@ void connect(int baudRate) {
     pthread_mutex_unlock(&usbMutex);
 }
 
+// Pause background auto-reconnect and close the active USB Serial device.
 //%
 void disconnect() {
     pthread_mutex_lock(&usbMutex);
@@ -877,6 +904,7 @@ void disconnect() {
     pthread_mutex_unlock(&usbMutex);
 }
 
+// Return true when a USB Serial device is open and active.
 //%
 bool isConnected() {
     ensureStarted();
@@ -886,18 +914,21 @@ bool isConnected() {
     return ok;
 }
 
+// Return the current UsbSerialStatus code.
 //%
 int status() {
     ensureStarted();
     return currentStatus;
 }
 
+// Return diagnostic status or VID:PID and device path of the last connection attempt.
 //%
 String deviceInfo() {
     ensureStarted();
     return mkString(lastInfo, -1);
 }
 
+// Return the number of unread bytes currently buffered in rxRing.
 //%
 int available() {
     ensureStarted();
@@ -907,6 +938,7 @@ int available() {
     return n;
 }
 
+// Discard all unread bytes in the RX ring buffer.
 //%
 void clearBuffer() {
     pthread_mutex_lock(&rxMutex);
@@ -916,6 +948,7 @@ void clearBuffer() {
     pthread_mutex_unlock(&rxMutex);
 }
 
+// Return true if at least one newline-terminated line is waiting in rxRing.
 //%
 bool _hasLine() {
     pthread_mutex_lock(&rxMutex);
@@ -930,6 +963,7 @@ bool _hasLine() {
     return found;
 }
 
+// Non-blocking read up to the first occurrence of delimiter (strips trailing \r for \n).
 //%
 String readUntil(String delimiter) {
     ensureStarted();
@@ -970,6 +1004,7 @@ String readUntil(String delimiter) {
     return mkString(tmp, outLen);
 }
 
+// Read and consume all buffered bytes as a string.
 //%
 String readString() {
     ensureStarted();
@@ -989,6 +1024,7 @@ String readString() {
     return mkString(tmp, n);
 }
 
+// Read and consume up to length bytes from rxRing as a Buffer (0 reads all available).
 //%
 Buffer readBuffer(int length) {
     ensureStarted();
@@ -1011,6 +1047,7 @@ Buffer readBuffer(int length) {
     return mkBuffer(tmp, n);
 }
 
+// Allocate or reuse a PXT event source ID triggered when delimiter byte arrives.
 //%
 int _registerDelimiterHandler(String delimiter) {
     ensureStarted();
@@ -1055,6 +1092,7 @@ int _registerDelimiterHandler(String delimiter) {
     return -1;
 }
 
+// Send raw bytes over the active Bulk OUT endpoint in chunks up to 512 bytes.
 static void writeBytes(const uint8_t *data, int len) {
     if (!data || len <= 0) return;
     ensureStarted();
@@ -1082,6 +1120,7 @@ static void writeBytes(const uint8_t *data, int len) {
     pthread_mutex_unlock(&usbMutex);
 }
 
+// Send a UTF-8 string to the connected USB Serial device.
 //%
 void writeString(String text) {
     if (!text) return;
@@ -1090,6 +1129,7 @@ void writeString(String text) {
     writeBytes((const uint8_t *)text->getUTF8Data(), len);
 }
 
+// Send raw bytes from a Buffer to the connected USB Serial device.
 //%
 void writeBuffer(Buffer buf) {
     if (!buf) return;
