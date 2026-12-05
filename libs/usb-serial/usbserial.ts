@@ -57,7 +57,7 @@ const enum UsbSerialDelimiters {
 }
 
 /**
- * USB Host Serial communication for cameras (e.g. OpenMV) and USB-UART devices.
+ * USB Host Serial communication for external USB CDC ACM and USB-UART devices.
  */
 //% color="#671F81"
 //% block="USB Serial"
@@ -65,6 +65,7 @@ const enum UsbSerialDelimiters {
 //% weight=15
 //% advanced=true
 //% blockGap=8
+//% help=usb-serial
 //% groups='["Write", "Read", "Configuration"]'
 namespace usbSerial {
 
@@ -79,6 +80,7 @@ namespace usbSerial {
     //% weight=90
     //% blockGap=8
     //% group="Write"
+    //% help=usb-serial/write-line
     export function writeLine(text: string): void {
         writeString(text + "\n");
     }
@@ -92,6 +94,7 @@ namespace usbSerial {
     //% weight=89
     //% blockGap=8
     //% group="Write"
+    //% help=usb-serial/write-number
     export function writeNumber(value: number): void {
         writeString(value.toString());
     }
@@ -107,6 +110,7 @@ namespace usbSerial {
     //% blockGap=8
     //% group="Write"
     //% name.defl="x"
+    //% help=usb-serial/write-value
     export function writeValue(name: string, value: number): void {
         if (name) {
             writeString(name + ":");
@@ -124,6 +128,7 @@ namespace usbSerial {
     //% weight=87
     //% blockGap=8
     //% group="Write"
+    //% help=usb-serial/write-string
     export function writeString(text: string): void {
         return;
     }
@@ -137,6 +142,7 @@ namespace usbSerial {
     //% weight=86
     //% group="Write"
     //% inlineInputMode=inline
+    //% help=usb-serial/write-numbers
     export function writeNumbers(values: number[]): void {
         if (!values || values.length === 0) return;
         let out = "";
@@ -157,6 +163,7 @@ namespace usbSerial {
     //% weight=70
     //% blockGap=8
     //% group="Read"
+    //% help=usb-serial/read-line
     export function readLine(): string {
         return readUntil("\n");
     }
@@ -171,6 +178,7 @@ namespace usbSerial {
     //% weight=69
     //% group="Read"
     //% delimiter.shadow=usb_serial_delimiter_conv
+    //% help=usb-serial/read-until
     export function readUntil(delimiter: string): string {
         return "";
     }
@@ -190,6 +198,7 @@ namespace usbSerial {
     //% weight=68
     //% group="Read"
     //% delimiter.shadow=usb_serial_delimiter_conv
+    //% help=usb-serial/on-data-received
     export function onDataReceived(delimiter: string, handler: () => void): void {
         const evSrc = _registerDelimiterHandler(delimiter);
         if (evSrc < 0) return;
@@ -204,6 +213,7 @@ namespace usbSerial {
     //% shim=usbSerial::readString
     //% weight=67
     //% group="Read"
+    //% help=usb-serial/read-string
     export function readString(): string {
         return "";
     }
@@ -233,6 +243,7 @@ namespace usbSerial {
     //% blockGap=8
     //% group="Configuration"
     //% baudRate.defl=UsbSerialBaudRate.Baud115200
+    //% help=usb-serial/connect
     export function connect(baudRate: UsbSerialBaudRate = UsbSerialBaudRate.Baud115200): void {
         return;
     }
@@ -245,6 +256,7 @@ namespace usbSerial {
     //% shim=usbSerial::isConnected
     //% weight=48
     //% group="Configuration"
+    //% help=usb-serial/is-connected
     export function isConnected(): boolean {
         return false;
     }
@@ -262,6 +274,7 @@ namespace usbSerial {
     //% blockGap=8
     //% subcategory="more"
     //% group="Write"
+    //% help=usb-serial/write-buffer
     export function writeBuffer(buf: Buffer): void {
         return;
     }
@@ -278,6 +291,7 @@ namespace usbSerial {
     //% subcategory="more"
     //% group="Read"
     //% length.defl=0
+    //% help=usb-serial/read-buffer
     export function readBuffer(length: number = 0): Buffer {
         return control.createBuffer(0);
     }
@@ -292,6 +306,7 @@ namespace usbSerial {
     //% blockGap=8
     //% subcategory="more"
     //% group="Read"
+    //% help=usb-serial/available
     export function available(): number {
         return 0;
     }
@@ -306,6 +321,7 @@ namespace usbSerial {
     //% blockGap=8
     //% subcategory="more"
     //% group="Read"
+    //% help=usb-serial/clear-buffer
     export function clearBuffer(): void {
         return;
     }
@@ -325,6 +341,7 @@ namespace usbSerial {
     //% subcategory="more"
     //% group="Read"
     //% draggableParameters=reporter
+    //% help=usb-serial/on-line-received
     export function onLineReceived(handler: (line: string) => void): void {
         const evSrc = _registerDelimiterHandler("\n");
         if (evSrc < 0) return;
@@ -345,6 +362,7 @@ namespace usbSerial {
     //% blockGap=8
     //% subcategory="more"
     //% group="Configuration"
+    //% help=usb-serial/disconnect
     export function disconnect(): void {
         return;
     }
@@ -359,6 +377,7 @@ namespace usbSerial {
     //% blockGap=8
     //% subcategory="more"
     //% group="Configuration"
+    //% help=usb-serial/status
     export function status(): UsbSerialStatus {
         return UsbSerialStatus.Disconnected;
     }
@@ -374,6 +393,7 @@ namespace usbSerial {
     //% blockGap=8
     //% subcategory="more"
     //% group="Configuration"
+    //% help=usb-serial/status
     export function statusValue(status: UsbSerialStatus): UsbSerialStatus {
         return status;
     }
@@ -387,6 +407,7 @@ namespace usbSerial {
     //% weight=40
     //% subcategory="more"
     //% group="Configuration"
+    //% help=usb-serial/device-info
     export function deviceInfo(): string {
         return "";
     }
