@@ -9,6 +9,8 @@ control.assert(usbSerial.delimiters(UsbSerialDelimiters.Comma) == ",", 6)
 
 let lastLine = ""
 
+usbSerial.connect(UsbSerialBaudRate.Baud115200)
+
 usbSerial.onDataReceived(usbSerial.delimiters(UsbSerialDelimiters.NewLine), function () {
     lastLine = usbSerial.readLine()
     console.log(lastLine)
@@ -18,7 +20,7 @@ usbSerial.onLineReceived(function (line) {
     lastLine = line
 })
 
-let connected = usbSerial.connect(UsbSerialBaudRate.Baud115200)
+let connected = usbSerial.isConnected()
 let st = usbSerial.status()
 let info = usbSerial.deviceInfo()
 let avail = usbSerial.available()
@@ -28,7 +30,6 @@ let rawStr = usbSerial.readString()
 let rawBufAll = usbSerial.readBuffer()
 let rawBufN = usbSerial.readBuffer(8)
 
-usbSerial.setBaudRate(UsbSerialBaudRate.Baud9600)
 usbSerial.writeLine("hello")
 usbSerial.writeNumber(42)
 usbSerial.writeValue("x", 123)

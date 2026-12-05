@@ -65,7 +65,7 @@ const enum UsbSerialDelimiters {
 //% weight=15
 //% advanced=true
 //% blockGap=8
-//% groups='["Write", "Read", "Connection", "Configuration"]'
+//% groups='["Write", "Read", "Configuration"]'
 namespace usbSerial {
 
     // ── Write ──────────────────────────────────────────────────────────
@@ -220,10 +220,10 @@ namespace usbSerial {
         return String.fromCharCode(del as number);
     }
 
-    // ── Connection ─────────────────────────────────────────────────────
+    // ── Configuration ──────────────────────────────────────────────────
 
     /**
-     * Scan the EV3 USB-A Host port and connect to a USB Serial device (CDC ACM, CP210x, CH340, or FTDI).
+     * Connect to a USB Serial device on the EV3 USB-A Host port at the given baud rate.
      * @param baudRate serial baud rate, eg: UsbSerialBaudRate.Baud115200
      */
     //% blockId=usb_serial_connect
@@ -231,22 +231,9 @@ namespace usbSerial {
     //% shim=usbSerial::connect
     //% weight=50
     //% blockGap=8
-    //% group="Connection"
+    //% group="Configuration"
     //% baudRate.defl=UsbSerialBaudRate.Baud115200
-    export function connect(baudRate: UsbSerialBaudRate = UsbSerialBaudRate.Baud115200): boolean {
-        return false;
-    }
-
-    /**
-     * Disconnect from the currently open USB Serial device.
-     */
-    //% blockId=usb_serial_disconnect
-    //% block="disconnect USB serial"
-    //% shim=usbSerial::disconnect
-    //% weight=49
-    //% blockGap=8
-    //% group="Connection"
-    export function disconnect(): void {
+    export function connect(baudRate: UsbSerialBaudRate = UsbSerialBaudRate.Baud115200): void {
         return;
     }
 
@@ -257,7 +244,7 @@ namespace usbSerial {
     //% block="USB serial connected"
     //% shim=usbSerial::isConnected
     //% weight=48
-    //% group="Connection"
+    //% group="Configuration"
     export function isConnected(): boolean {
         return false;
     }
@@ -349,18 +336,16 @@ namespace usbSerial {
     }
 
     /**
-     * Change the serial baud rate for the current or next USB Serial connection.
-     * @param baudRate serial baud rate, eg: UsbSerialBaudRate.Baud115200
+     * Disconnect from the currently open USB Serial device and pause auto-reconnect.
      */
-    //% blockId=usb_serial_set_baud
-    //% block="USB serial set baud rate $baudRate"
-    //% shim=usbSerial::setBaudRate
+    //% blockId=usb_serial_disconnect
+    //% block="disconnect USB serial"
+    //% shim=usbSerial::disconnect
     //% weight=50
     //% blockGap=8
     //% subcategory="more"
     //% group="Configuration"
-    //% baudRate.defl=UsbSerialBaudRate.Baud115200
-    export function setBaudRate(baudRate: UsbSerialBaudRate): void {
+    export function disconnect(): void {
         return;
     }
 

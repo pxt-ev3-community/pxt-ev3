@@ -136,6 +136,8 @@ static char lastInfo[192] = "disconnected";
 static volatile bool rxThreadRunning = false;
 static bool rxThreadJoined = true;
 static pthread_t rxThreadId;
+static bool managerStarted = false;
+static volatile bool autoConnectEnabled = true;
 
 static uint8_t rxRing[RX_RING_SIZE];
 static int rxHead = 0; // write index
@@ -743,21 +745,8 @@ static void disconnectLocked() {
     activeEpOut = 0;
 }
 
-} // namespace
-
-namespace usbSerial {
-
-//%
-bool connect(int baudRate) {
-    if (baudRate > 0) {
-        activeBaud = (uint32_t)baudRate;
-    }
-
-    pthread_mutex_lock(&usbMutex);
-    if (usbFd >= 0 && rxThreadRunning) {
-        pthread_mutex_unlock(&usbMutex);
-        return true;
-    }
+static void tryConnectOnceLocked() {
+    if (usbFd >= 0 && rxThreadRunning) return;
 
     disconnectLocked();
     setInfo(USB_STATUS_SEARCHING, "scanning usb");
@@ -770,15 +759,13 @@ bool connect(int baudRate) {
         } else {
             setInfo(USB_STATUS_DISCONNECTED, "no usb serial device");
         }
-        pthread_mutex_unlock(&usbMutex);
-        return false;
+        return;
     }
 
     int fd = cand.useMknod ? openMknodDevice(cand.minorNum) : open(cand.path, O_RDWR);
     if (fd < 0) {
         setInfo(USB_STATUS_ERROR, "open %s errno=%d", cand.path, errno);
-        pthread_mutex_unlock(&usbMutex);
-        return false;
+        return;
     }
 
     if (cand.ctrlIf != cand.dataIf) {
@@ -788,8 +775,7 @@ bool connect(int baudRate) {
         int e = errno;
         close(fd);
         setInfo(USB_STATUS_ERROR, "claim if%d errno=%d", cand.dataIf, e);
-        pthread_mutex_unlock(&usbMutex);
-        return false;
+        return;
     }
 
     usbFd = fd;
@@ -805,8 +791,7 @@ bool connect(int baudRate) {
         int e = errno;
         disconnectLocked();
         setInfo(USB_STATUS_ERROR, "init %s errno=%d", chipName(cand.chip), e);
-        pthread_mutex_unlock(&usbMutex);
-        return false;
+        return;
     }
 
     pthread_mutex_lock(&rxMutex);
@@ -823,18 +808,70 @@ bool connect(int baudRate) {
         rxThreadJoined = true;
         disconnectLocked();
         setInfo(USB_STATUS_ERROR, "rx thread failed");
-        pthread_mutex_unlock(&usbMutex);
-        return false;
+        return;
     }
 
     setInfo(USB_STATUS_CONNECTED, "%s %04x:%04x %s", chipName(cand.chip), cand.vid, cand.pid, cand.path);
+}
+
+static void *managerThreadProc(void *) {
+    while (true) {
+        pxt::sleep_core_us(500000);
+        if (!autoConnectEnabled) continue;
+        pthread_mutex_lock(&usbMutex);
+        if (autoConnectEnabled && (usbFd < 0 || !rxThreadRunning)) {
+            tryConnectOnceLocked();
+        }
+        pthread_mutex_unlock(&usbMutex);
+    }
+    return NULL;
+}
+
+static void startManagerThreadLocked() {
+    if (!managerStarted) {
+        managerStarted = true;
+        pthread_t tid;
+        if (pthread_create(&tid, NULL, managerThreadProc, NULL) == 0) {
+            pthread_detach(tid);
+        }
+    }
+}
+
+static void ensureStarted() {
+    pthread_mutex_lock(&usbMutex);
+    if (!managerStarted && autoConnectEnabled) {
+        tryConnectOnceLocked();
+        startManagerThreadLocked();
+    }
     pthread_mutex_unlock(&usbMutex);
-    return true;
+}
+
+} // namespace
+
+namespace usbSerial {
+
+//%
+void connect(int baudRate) {
+    pthread_mutex_lock(&usbMutex);
+    autoConnectEnabled = true;
+    if (baudRate > 0) {
+        activeBaud = (uint32_t)baudRate;
+    }
+    if (usbFd >= 0 && rxThreadRunning) {
+        if (baudRate > 0) {
+            configureLineLocked(activeBaud);
+        }
+    } else {
+        tryConnectOnceLocked();
+    }
+    startManagerThreadLocked();
+    pthread_mutex_unlock(&usbMutex);
 }
 
 //%
 void disconnect() {
     pthread_mutex_lock(&usbMutex);
+    autoConnectEnabled = false;
     disconnectLocked();
     setInfo(USB_STATUS_DISCONNECTED, "disconnected");
     pthread_mutex_unlock(&usbMutex);
@@ -842,6 +879,7 @@ void disconnect() {
 
 //%
 bool isConnected() {
+    ensureStarted();
     pthread_mutex_lock(&usbMutex);
     bool ok = (usbFd >= 0 && currentStatus == USB_STATUS_CONNECTED);
     pthread_mutex_unlock(&usbMutex);
@@ -849,28 +887,20 @@ bool isConnected() {
 }
 
 //%
-void setBaudRate(int baudRate) {
-    if (baudRate <= 0) return;
-    pthread_mutex_lock(&usbMutex);
-    activeBaud = (uint32_t)baudRate;
-    if (usbFd >= 0) {
-        configureLineLocked(activeBaud);
-    }
-    pthread_mutex_unlock(&usbMutex);
-}
-
-//%
 int status() {
+    ensureStarted();
     return currentStatus;
 }
 
 //%
 String deviceInfo() {
+    ensureStarted();
     return mkString(lastInfo, -1);
 }
 
 //%
 int available() {
+    ensureStarted();
     pthread_mutex_lock(&rxMutex);
     int n = rxCount;
     pthread_mutex_unlock(&rxMutex);
@@ -902,6 +932,7 @@ bool _hasLine() {
 
 //%
 String readUntil(String delimiter) {
+    ensureStarted();
     char delim = '\n';
     if (delimiter && delimiter->getUTF8Size() > 0) {
         delim = delimiter->getUTF8Data()[0];
@@ -941,6 +972,7 @@ String readUntil(String delimiter) {
 
 //%
 String readString() {
+    ensureStarted();
     char tmp[RX_RING_SIZE];
     int n = 0;
 
@@ -959,6 +991,7 @@ String readString() {
 
 //%
 Buffer readBuffer(int length) {
+    ensureStarted();
     uint8_t tmp[RX_RING_SIZE];
     int n = 0;
 
@@ -980,6 +1013,7 @@ Buffer readBuffer(int length) {
 
 //%
 int _registerDelimiterHandler(String delimiter) {
+    ensureStarted();
     uint8_t ch = '\n';
     if (delimiter && delimiter->getUTF8Size() > 0) {
         ch = (uint8_t)delimiter->getUTF8Data()[0];
@@ -1023,6 +1057,7 @@ int _registerDelimiterHandler(String delimiter) {
 
 static void writeBytes(const uint8_t *data, int len) {
     if (!data || len <= 0) return;
+    ensureStarted();
 
     pthread_mutex_lock(&usbMutex);
     int fd = usbFd;
