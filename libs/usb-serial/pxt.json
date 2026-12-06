@@ -11,8 +11,6 @@
     "files": [
         "README.md",
         "usbserial.cpp",
-        "enums.d.ts",
-        "shims.d.ts",
         "usbserial.ts"
     ]
 }
