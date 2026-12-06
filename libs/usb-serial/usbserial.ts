@@ -59,17 +59,15 @@ const enum UsbSerialDelimiters {
 /**
  * USB Host Serial communication for external USB CDC ACM and USB-UART devices.
  */
-//% color="#671F81"
 //% block="USB Serial"
+//% color="#671F81"
 //% icon="\uf287"
 //% weight=15
 //% advanced=true
 //% blockGap=8
-//% help=usb-serial
 //% groups='["Write", "Read", "Configuration"]'
+//% help=usb-serial
 namespace usbSerial {
-
-    // ── Write ──────────────────────────────────────────────────────────
 
     /**
      * Write a line of text followed by a newline character to the connected USB Serial device.
@@ -153,8 +151,6 @@ namespace usbSerial {
         writeLine(out);
     }
 
-    // ── Read ───────────────────────────────────────────────────────────
-
     /**
      * Read one newline-terminated line from USB Serial without blocking (returns empty string if no complete line yet).
      */
@@ -230,8 +226,6 @@ namespace usbSerial {
         return String.fromCharCode(del as number);
     }
 
-    // ── Configuration ──────────────────────────────────────────────────
-
     /**
      * Connect to a USB Serial device on the EV3 USB-A Host port at the given baud rate.
      * @param baudRate serial baud rate, eg: UsbSerialBaudRate.Baud115200
@@ -260,8 +254,6 @@ namespace usbSerial {
     export function isConnected(): boolean {
         return false;
     }
-
-    // ── More subcategory ───────────────────────────────────────────────
 
     /**
      * Write raw bytes to the connected USB Serial device.
