@@ -87,6 +87,34 @@ function normalizeCardUrl(url) {
     return basePrefix + "/docs" + p + suffix;
 }
 
+function rewriteCodecardJson(body, onlyLinkCards) {
+    if (!onlyLinkCards) {
+        return body.replace(
+            /("url"\s*:\s*")([^"]*)(")/g,
+            (m, pre, url, post) => pre + normalizeCardUrl(url) + post
+        );
+    }
+    try {
+        const parsed = JSON.parse(body);
+        const cards = Array.isArray(parsed) ? parsed : [parsed];
+        let changed = false;
+        for (const card of cards) {
+            if (card && typeof card.url === "string" && (!card.cardType || card.cardType === "link")) {
+                const nextUrl = normalizeCardUrl(card.url);
+                if (nextUrl !== card.url) {
+                    card.url = nextUrl;
+                    changed = true;
+                }
+            }
+        }
+        return changed ? JSON.stringify(Array.isArray(parsed) ? cards : cards[0], null, 4) + "\n" : body;
+    } catch (e) {
+        return body;
+    }
+}
+
+const galleryIndexMd = new Set(["projects.md", "tutorials.md", "SUMMARY.md"]);
+
 function walk(dir) {
     if (!fs.existsSync(dir)) return;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -97,10 +125,16 @@ function walk(dir) {
             const content = fs.readFileSync(fullPath, "utf8");
             const updated = content.replace(
                 /(<code\s+class="lang-codecard">)([\s\S]*?)(<\/code>)/g,
-                (full, open, body, close) => open + body.replace(
-                    /("url"\s*:\s*")([^"]*)(")/g,
-                    (m, pre, url, post) => pre + normalizeCardUrl(url) + post
-                ) + close
+                (full, open, body, close) => open + rewriteCodecardJson(body, false) + close
+            );
+            if (updated !== content) {
+                fs.writeFileSync(fullPath, updated, "utf8");
+            }
+        } else if (entry.name.endsWith(".md") && !galleryIndexMd.has(entry.name)) {
+            const content = fs.readFileSync(fullPath, "utf8");
+            const updated = content.replace(
+                /(```codecard\r?\n)([\s\S]*?)(```)/g,
+                (full, open, body, close) => open + rewriteCodecardJson(body, true) + close
             );
             if (updated !== content) {
                 fs.writeFileSync(fullPath, updated, "utf8");
