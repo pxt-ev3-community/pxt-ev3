@@ -22,5 +22,6 @@ control.runInParallel(function(){});
 [motors](/reference/motors),
 [music](/reference/music),
 [images](/reference/images),
+[bluetooth](/reference/bluetooth),
 [control](/reference/control),
 [console](/reference/console)
