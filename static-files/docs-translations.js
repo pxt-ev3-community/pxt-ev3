@@ -22,7 +22,7 @@
             }
 
             var match = typeof url === "string" ? url.match(/(?:^|\/)docs\/(.+?)\.md\?lang=([\w-]+)$/) : null;
-            if (match && !url.includes("cdn.makecode.com") && match[2] !== "en") {
+            if (match && !url.includes("cdn.makecode.com") && match[2] !== "en" && navigator.onLine !== false) {
                 var docPath = match[1];
                 var lang = match[2];
                 var cdnUrl = "https://cdn.makecode.com/api/md/ev3/" + docPath + "?targetVersion=1.4.41&lang=" + lang;

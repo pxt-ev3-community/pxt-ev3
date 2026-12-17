@@ -11,7 +11,8 @@
         "github-tutorials.js",
         "docs-translations.js",
         "beta-theme.js",
-        "github-login.js"
+        "github-login.js",
+        "pwa-offline.js"
     ];
 
     for (var i = 0; i < scripts.length; i++) {
