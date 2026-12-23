@@ -1,0 +1,17 @@
+{
+    "name": "nxt-ultrasonic-sensor",
+    "description": "LEGO® MINDSTORMS® NXT Ultrasonic Sensor support - beta",
+    "public": true,
+    "weight": 66,
+    "searchOnly": false,
+    "dependencies": {
+        "core": "file:../core"
+    },
+    "files": [
+        "README.md",
+        "ultrasonic.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ]
+}
