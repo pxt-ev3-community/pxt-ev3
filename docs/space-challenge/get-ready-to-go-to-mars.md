@@ -7,7 +7,7 @@ What would a crew need to live on Mars? Pick one job a robot could do before the
 ![A rover exploring the surface of Mars](/static/space-challenge/get-ready-to-go-to-mars/rover.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/get-ready-to-go-to-mars/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=b1a81de20421a6a5af96b3df8bf181c5&source=embed&photo%5fid=55818985&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -56,7 +56,7 @@ Start inside the base and leave it before doing the task. Keep hands off the rob
 In ``||basic:on start||``, add ``||brick:show string||`` and type **Ready**. Add ``||brick:pause until enter pressed||`` below it. The robot will wait while you line up its wheels.
 
 ```blocks
-brick.showString("Ready", 1)
+brick.printString("Ready", 1)
 brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 ```
 
@@ -65,19 +65,19 @@ brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 Add ``||motors:set brake||`` for **B+C** and switch it on. Add ``||motors:steer motors||`` with turn ratio **0** and speed **30%**. Expand **(+)** and choose **1 rotation**.
 
 ```blocks
-brick.showString("Ready", 1)
+brick.printString("Ready", 1)
 brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 motors.largeBC.setBrake(true)
 motors.largeBC.steer(0, 30, 1, MoveUnit.Rotations)
 ```
 
 
-## Step 12: Check your full program
+## Step 12 - Check your full program
 
 Compare your blocks with the complete program below.
 
 ```blocks
-brick.showString("Ready", 1)
+brick.printString("Ready", 1)
 brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 motors.largeBC.setBrake(true)
 motors.largeBC.steer(0, 30, 1, MoveUnit.Rotations)

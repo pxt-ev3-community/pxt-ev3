@@ -7,7 +7,7 @@ What could three Martian rocks tell us about the planet's past? Work out how to 
 ![The robot lining up its raised collector with a white-topped rock sample](/static/space-challenge/return-the-rock-samples/mission.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/return-the-rock-samples/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -76,7 +76,7 @@ motors.mediumA.run(20, 100, MoveUnit.Degrees)
 ```
 
 
-## Step 10: Check your full program
+## Step 10 - Check your full program
 
 Compare your blocks with the complete program below.
 

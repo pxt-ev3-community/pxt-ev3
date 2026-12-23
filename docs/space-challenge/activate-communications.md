@@ -7,7 +7,7 @@ How can a Mars crew point a dish toward Earth? Drive to the Communications Stati
 ![The robot approaching the red beam on the Communications Station](/static/space-challenge/activate-communications/mission.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/activate-communications/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=60a1f54afccf16173594619aa89c5e2e&source=embed&photo%5fid=12545952&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -29,7 +29,7 @@ Reset the [Communications Station](https://education.lego.com/v3/assets/blt293ee
 Put ``||brick:show value||`` in ``||basic:on start||``. Read ``||sensors:color sensor light||`` in reflected mode. **Download** and restart over the light and dark parts of the route. Choose a number between the readings. The example uses **50**.
 
 ```blocks
-brick.showValue("Light", sensors.color3.light(LightIntensityMode.Reflected), 1)
+brick.printValue("Light", sensors.color3.light(LightIntensityMode.Reflected), 1)
 ```
 
 ## Step 6 - Leave the base
@@ -89,7 +89,7 @@ motors.largeBC.steer(-10, -33, 3.7, MoveUnit.Rotations)
 ```
 
 
-## Step 11: Check your full program
+## Step 11 - Check your full program
 
 Compare your blocks with the complete program below.
 

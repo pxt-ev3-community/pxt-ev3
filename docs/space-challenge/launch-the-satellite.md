@@ -7,7 +7,7 @@ A satellite could relay messages between Earth and a crew on Mars. Your launch t
 ![The satellite resting on the white target outline](/static/space-challenge/launch-the-satellite/mission.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/launch-the-satellite/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=df3d47243eed77c517ae98da91cce6cf&source=embed&photo%5fid=12545987&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -69,7 +69,7 @@ motors.mediumA.run(20, 80, MoveUnit.Degrees)
 ```
 
 
-## Step 10: Check your full program
+## Step 10 - Check your full program
 
 Compare your blocks with the complete program below.
 

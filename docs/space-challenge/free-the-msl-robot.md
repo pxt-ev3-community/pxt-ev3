@@ -7,7 +7,7 @@ The Mars Science Laboratory (MSL) rover is stuck on a crater rim. Can you pull i
 ![The collector reaching over the MSL rover at the crater rim](/static/space-challenge/free-the-msl-robot/mission.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/free-the-msl-robot/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=4fed6a3902cfd1ca4fa8a116839b4237&source=embed&photo%5fid=12545986&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -72,7 +72,7 @@ motors.largeB.run(-30, 60, MoveUnit.Degrees)
 ```
 
 
-## Step 10: Check your full program
+## Step 10 - Check your full program
 
 Compare your blocks with the complete program below.
 

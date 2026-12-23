@@ -7,7 +7,7 @@ This is the final mission. Finish your other attempts before launching. Follow t
 ![The launcher arm over the button behind the rocket on Earth](/static/space-challenge/initiate-launch/mission.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/initiate-launch/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=64e6d8bd83398f4b0bf3e68058186966&source=embed&photo%5fid=12545992&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -29,7 +29,7 @@ Reset the [Rocket and Launcher](https://education.lego.com/v3/assets/blt293eea58
 Drag ``||brick:show value||`` into ``||basic:on start||``. Read reflected light on **3**. **Download** and restart over the dark mat, then over Earth. Choose a threshold above the dark reading and below the Earth reading. Try **20** first.
 
 ```blocks
-brick.showValue("Earth", sensors.color3.light(LightIntensityMode.Reflected), 1)
+brick.printValue("Earth", sensors.color3.light(LightIntensityMode.Reflected), 1)
 ```
 
 ## Step 6 - Turn out of base
@@ -82,7 +82,7 @@ motors.mediumA.run(-100, 600, MoveUnit.Degrees)
 ```
 
 
-## Step 11: Check your full program
+## Step 11 - Check your full program
 
 Compare your blocks with the complete program below.
 

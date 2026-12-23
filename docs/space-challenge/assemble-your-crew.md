@@ -7,7 +7,7 @@ The lunar base has two astronauts. How could a robot tell them apart? Read the m
 ![The crew attachment pointing toward two astronauts and their light and dark tiles](/static/space-challenge/assemble-your-crew/mission.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/assemble-your-crew/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -29,7 +29,7 @@ Reset the [Flight Crew](https://education.lego.com/v3/assets/blt293eea581807678a
 In ``||basic:on start||``, ``||brick:show value||`` for reflected light on **1**. **Download** and restart over each tile. Choose a midpoint (try **20**). Here, the brighter tile marks the commander.
 
 ```blocks
-brick.showValue("Tile", sensors.color1.light(LightIntensityMode.Reflected), 1)
+brick.printValue("Tile", sensors.color1.light(LightIntensityMode.Reflected), 1)
 ```
 
 ## Step 6 - Point at the Moon
@@ -81,7 +81,7 @@ if (sensors.color1.light(LightIntensityMode.Reflected) > 20) {
     motors.largeB.run(-30, 570, MoveUnit.Degrees)
     motors.mediumA.run(-20, 45, MoveUnit.Degrees)
 } else {
-    brick.showString("Other side", 1)
+    brick.printString("Other side", 1)
 }
 ```
 
@@ -102,7 +102,7 @@ motors.mediumA.run(-20, 45, MoveUnit.Degrees)
 ```
 
 
-## Step 11: Check your full program
+## Step 11 - Check your full program
 
 Compare your blocks with the complete program below.
 

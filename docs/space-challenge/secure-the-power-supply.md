@@ -7,7 +7,7 @@ The Mars Outpost needs electricity. How could a rover unfold a solar array witho
 ![The robot turning the handle under the extended blue solar array](/static/space-challenge/secure-the-power-supply/mission.jpg)
 
 
-## Watch the lesson video @unplugged
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the lesson video](/static/space-challenge/secure-the-power-supply/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=145d05aa30d0a11cfc41fb76f5b84df0&source=embed&photo%5fid=12545995&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -29,7 +29,7 @@ Fold the [Solar Panel](https://education.lego.com/v3/assets/blt293eea581807678a/
 In ``||basic:on start||``, ``||brick:show value||`` for reflected light on **3**. **Download** and restart to find the black/white midpoint (**50**) and the reading when aligned on the gradient (**65**).
 
 ```blocks
-brick.showValue("Light", sensors.color3.light(LightIntensityMode.Reflected), 1)
+brick.printValue("Light", sensors.color3.light(LightIntensityMode.Reflected), 1)
 ```
 
 ## Step 6 - Cross the starting stripe
@@ -106,7 +106,7 @@ motors.largeBC.steer(10, -30, 4, MoveUnit.Rotations)
 ```
 
 
-## Step 12: Check your full program
+## Step 12 - Check your full program
 
 Compare your blocks with the complete program below.
 
