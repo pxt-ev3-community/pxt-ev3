@@ -2,23 +2,23 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Move a robot at least 30 cm without wheels driving it. The legacy page is separate from the official 14-lesson DEP sequence.
+Move a robot at least 30 cm without wheels driving it. Use at least one motor. How could a walking or crawling mechanism push against the floor?
 
 ![Make it move without wheels banner](/static/lessons/make-it-move/make-it-move-without-wheels.png)
 
-**Official metadata:** not available. This preserved legacy lesson has no official LEGO Education source.
+**Duration:** unspecified · **Level:** unspecified · **Grades (ages):** unspecified for this legacy BrickCode activity.
 
-## Step 2 - Watch the lesson video @unplugged
+## Step 2 - Explore the Toddle Bot @unplugged
 
-The original legacy activity did not provide a lesson video, so this step has no video link.
+[![Toddle Bot](/static/lessons/make-it-move/toddle-bot.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/toddle%20bot-3dcad146d7f5deac4753f93e9dcc0739.pdf)
+
+Open the picture to see the LEGO building instructions. Trace how motor D moves the legs. Which parts touch the floor in each half turn?
 
 ## Step 3 - Build the system
 
-Keep the original Toddle Bot mechanism and the existing [Toddle Bot building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/toddle%20bot-3dcad146d7f5deac4753f93e9dcc0739.pdf). The program uses Large motor D and Enter; do not substitute wheels as the locomotion mechanism.
+Build the walking mechanism using the [Toddle Bot building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/toddle%20bot-3dcad146d7f5deac4753f93e9dcc0739.pdf). The program uses Large motor D and Enter; do not substitute wheels as the locomotion mechanism.
 
 **Connections:** Keep the saved Toddle Bot connection: Large motor **D** and the EV3 center button. The old LEGO archive describes a separate Walker Bot; it is not this saved model.
-
-[![Toddle Bot](/static/lessons/make-it-move/toddle-bot.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/toddle%20bot-3dcad146d7f5deac4753f93e9dcc0739.pdf)
 
 ## Step 4 - Program the behavior
 
@@ -63,6 +63,6 @@ Trace the movement from motor D through the mechanism to the floor. Does the rob
 
 ## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move Without Wheels*.
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Move Without Wheels](https://le-www-live-s.legocdn.com/ev3/dep/1.0/MakeItMove_WithoutWheels.pdf#page=28).
 
-[Archived LEGO EV3 Design Engineering Projects PDF, page 28](https://le-www-live-s.legocdn.com/ev3/dep/1.0/MakeItMove_WithoutWheels.pdf#page=28). The archived PDF describes a Walker Bot; this page preserves the separate Toddle Bot example from upstream BrickCode.
+The archived challenge uses a Walker Bot. This version keeps the Toddle Bot model and motor D program from the original BrickCode activity.
