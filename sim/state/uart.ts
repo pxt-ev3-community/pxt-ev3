@@ -131,12 +131,9 @@ namespace pxsim {
                         }
                         case IO.UART_CLEAR_CHANGED: {
                             //console.log("IO.UART_CLEAR_CHANGED")
-                            for (let port = 0; port < DAL.NUM_INPUTS; port++) {
-                                const connection = buf.data[DevConOff.Connection + port]; // CONN_NONE, CONN_INPUT_UART
-                                const type = buf.data[DevConOff.Type + port];
-                                const mode = buf.data[DevConOff.Mode + port];
-                                const node = ev3board().getInputNodes()[port];
-                                if (node) node.setMode(mode);
+                            const port = buf.data[UartCtlOff.Port];
+                            if (port >= 0 && port < DAL.NUM_INPUTS) {
+                                data[UartOff.Status + port] &= ~UartStatus.UART_PORT_CHANGED;
                             }
                             return 2;
                         }
