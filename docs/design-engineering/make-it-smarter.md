@@ -4,6 +4,8 @@
 
 Design a robotic creature that senses a nearby threat and responds by moving. Decide how it should wander, how close an object must be, and how you will know it has escaped.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Watch the lesson video @unplugged
 
 The video below is embedded on the official LEGO Education lesson page for this challenge.

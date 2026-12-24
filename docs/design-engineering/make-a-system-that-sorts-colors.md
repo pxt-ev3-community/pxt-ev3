@@ -4,6 +4,8 @@
 
 Design a system that identifies at least three LEGO element colors and sorts them to separate locations. Use the distance sensor to place each color in its own bin.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the official LEGO Education video](/static/lessons/design-engineering/make-a-system-that-sorts-colors.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857972&showDescriptions=0&source=embed&token=76c227cc29ae2dcc3d7e6a302a3e71dc)

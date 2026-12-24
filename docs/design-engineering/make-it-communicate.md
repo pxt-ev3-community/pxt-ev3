@@ -6,6 +6,8 @@ Design a system that follows a path and communicates its position at least twice
 
 ![EV3 brick and LEGO elements](/static/lessons/make-it-communicate/ev3-plus-parts.jpg)
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Watch the lesson video @unplugged
 
 The official LEGO system chapter includes a Track Rover example. This video is from that official system lesson page.

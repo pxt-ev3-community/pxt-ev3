@@ -6,6 +6,8 @@ Move a robot at least 30 cm without wheels driving it. The legacy page is separa
 
 ![Make it move without wheels banner](/static/lessons/make-it-move/make-it-move-without-wheels.png)
 
+**Official metadata:** not available. This preserved legacy lesson has no official LEGO Education source.
+
 ## Step 2 - Watch the lesson video @unplugged
 
 The original legacy activity did not provide a lesson video, so this step has no video link.

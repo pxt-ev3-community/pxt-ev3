@@ -4,6 +4,8 @@
 
 Design a system that draws a pattern accurately and repeats the task. Test whether it can return to the same start, draw the same lines and spaces, and avoid marking the final return.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the official LEGO Education video](/static/lessons/design-engineering/make-a-system-that-manufactures.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857953&showDescriptions=0&source=embed&token=3b94869494fcdf0b030c80f5e940a3b5)
