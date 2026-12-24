@@ -20,7 +20,7 @@ Build the Robot Educator Driving Base with the official [EV3 Rem Driving Base in
 
 ## Step 4 - Record a button press
 
-Press and release Left. Check that the display shows command 1.
+Use ``||brick:pause until button left pressed||`` and a second block set to **released**. Press and release Left, then check command 1 with ``||brick:show number||``.
 
 ```blocks
 brick.buttonLeft.pauseUntil(ButtonEvent.Pressed)
@@ -30,7 +30,7 @@ brick.printNumber(1, 1)
 
 ## Step 5 - Test one turn
 
-Replace the previous test. Mark the starting direction. Run a single left turn on a clear floor and measure the angle.
+Replace the previous test. Mark the starting direction. Use ``||motors:set brake||`` and ``||motors:steer motors||`` to run a single left turn on a clear floor and measure the angle.
 
 ```blocks
 motors.largeBC.setBrake(true)
@@ -39,7 +39,7 @@ motors.largeBC.steer(-96, 50, 1, MoveUnit.Rotations)
 
 ## Step 6 - EV3 Lab — Record one action
 
-Replace the test blocks. Try one version at a time. Press and release a direction. A straight command turns the wheels twice. For turns, Lab steering of ±48 maps to ±96 in BrickCode.
+Replace the test blocks. Try one version at a time. Use ``||brick:button is pressed||`` in ``||logic:if then else||`` to identify the direction. Press and release a direction. A straight command turns the wheels twice. For turns, Lab steering of ±48 maps to ±96 in BrickCode.
 
 ```blocks
 function direction() {
@@ -90,7 +90,7 @@ music.playSoundEffectUntilDone(sounds.communicationGameOver)
 
 ## Step 7 - EV3 Lab — Record five actions
 
-Save five directions in order. Each straight command now turns the wheels once.
+Save five directions in order with ``||arrays:add value to end||``. Each straight command now turns the wheels once.
 
 ```blocks
 function direction() {
@@ -147,7 +147,7 @@ music.playSoundEffectUntilDone(sounds.communicationGameOver)
 
 ## Step 8 - EV3 Lab — SatNav My Block, three actions
 
-Call satNav with 3 to record and replay three directions.
+Call the ``||functions:satNav||`` function with 3 to record and replay three directions.
 
 ```blocks
 function direction() {
@@ -208,7 +208,7 @@ satNav(3)
 
 ## Step 9 - MicroPython — One action
 
-The MicroPython adaptations use time instead of wheel rotations. Try a one-second turn or a three-second straight run. Measure the result before adjusting the speed.
+The MicroPython adaptations use time instead of wheel rotations. In ``||motors:steer motors||``, expand **(+)** and select milliseconds. Try a one-second turn or a three-second straight run. Measure the result before adjusting the speed.
 
 ```blocks
 function direction() {
@@ -258,7 +258,7 @@ pause(2000)
 
 ## Step 10 - MicroPython — Five actions
 
-Record five directions and replay them using timed movements.
+Record five directions in the array with ``||arrays:add value to end||`` and replay them using timed movements.
 
 ```blocks
 function direction() {

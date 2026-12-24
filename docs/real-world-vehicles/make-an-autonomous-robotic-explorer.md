@@ -22,7 +22,7 @@ See the LEGO building ideas for the [motor and wheel](https://le-www-live-s.lego
 
 ## Step 4 - Identify the surfaces
 
-Pass each marker under S3. Write down the readings for the line, background and three markers.
+Use ``||sensors:color sensor color||`` with ``||brick:show number||`` in a ``||loops:forever||`` loop. Pass each marker under S3. Write down the readings for the line, background and three markers.
 
 ```blocks
 forever(function () {
@@ -33,7 +33,7 @@ forever(function () {
 
 ## Step 5 - Report one station
 
-Replace the previous test. Move the blue marker under S3. Check the display before adding the drive logic.
+Replace the previous test. Add ``||loops:pause until||`` with ``||sensors:is color sensor detected||`` on S3 set to blue. Move the blue marker under S3 and check ``||brick:show string||`` before adding the drive logic.
 
 ```blocks
 pauseUntil(() => sensors.color3.isColorDetected(ColorSensorColor.Blue))
@@ -42,7 +42,7 @@ brick.printString("BLUE STATION", 1)
 
 ## Step 6 - Explorer — report two stations
 
-Replace the test blocks. This **adapted educational example** is a BrickCode solution to an open LEGO challenge. It follows the left edge and reports each station once on the display. It stops at red or after 45 seconds.
+Replace the test blocks. This **adapted educational example** is a BrickCode solution to an open LEGO challenge. It follows the left edge and reports each station once on the display. Use ``||logic:if then else||`` to select the action for each surface, and ``||control:timer 1 reset||`` before starting the timer-limited run. It stops at red or after 45 seconds.
 
 ```blocks
 let blueReported = false

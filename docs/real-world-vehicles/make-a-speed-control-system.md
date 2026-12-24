@@ -20,7 +20,7 @@ Build the Robot Educator Driving Base with the official [EV3 Touch Sensor Drivin
 
 ## Step 4 - Test one button
 
-Press and release S1 once. The display should increase by 10 only when you release it.
+Use ``||sensors:on touch||`` on S1 with the event set to **released**. Press and release S1 once. Check that ``||brick:show number||`` displays an increase of 10 only on release.
 
 ```blocks
 let speed = 0
@@ -32,7 +32,7 @@ sensors.touch1.onEvent(ButtonEvent.Released, function () {
 
 ## Step 5 - Check the drive
 
-Replace the previous test. Raise the wheels. Check that both turn forward for half a second and stop.
+Replace the previous test. Raise the wheels. Add ``||motors:set brake||`` and ``||motors:steer motors||``, then check that both wheels turn forward for half a second and stop.
 
 ```blocks
 motors.largeBC.setBrake(true)
@@ -41,7 +41,7 @@ motors.largeBC.steer(0, 20, 500, MoveUnit.MilliSeconds)
 
 ## Step 6 - EV3 Lab — Increase Speed with Variable
 
-Replace the test blocks. Choose one version at a time. Start at zero with the wheels raised. Each release of S1 adds 10 percentage points. This adapts the Lab Bumped event to `ButtonEvent.Released`. Stop the program to halt this version.
+Replace the test blocks. Choose one version at a time. Start at zero with the wheels raised. Use ``||variables:change speed by||`` so each release of S1 adds 10 percentage points. This adapts the Lab Bumped event to `ButtonEvent.Released`. Stop the program to halt this version.
 
 ```blocks
 let speed = 0
@@ -62,7 +62,7 @@ forever(function () {
 
 ## Step 7 - EV3 Lab — Increase and Decrease Speed with Variable
 
-Add S2 to subtract 10. Return the request to zero to stop. Negative values reverse the drive.
+Add a second ``||sensors:on touch||`` event for S2, set it to **released**, and subtract 10 from the speed. Return the request to zero to stop. Negative values reverse the drive.
 
 ```blocks
 let speed = 0
@@ -87,7 +87,7 @@ forever(function () {
 
 ## Step 8 - EV3 Lab — Increase and Decrease Speed with Variable and Display
 
-Separate the two actions into functions and display the requested percentage.
+Separate the two actions into ``||functions:accelerate||`` and ``||functions:decelerate||`` functions, and display the requested percentage with ``||brick:show number||``.
 
 ```blocks
 let speed = 0
@@ -126,7 +126,7 @@ forever(function () {
 
 For a 56 mm wheel, start with `fullSpeedMmPerSecond` set to 489. Calibrate it on your base. The motor command is limited to ±100% even if the requested speed keeps increasing.
 
-Hold S1 to add 10 mm/s every 200 ms. Stop the program to halt this one-button version.
+Check ``||sensors:touch is pressed||`` in ``||loops:forever||``. Hold S1 to add 10 mm/s every 200 ms. Stop the program to halt this one-button version.
 
 ```blocks
 let speed = 0
@@ -148,7 +148,7 @@ forever(function () {
 
 ## Step 10 - MicroPython — Increase and Decrease Speed
 
-Sample both buttons every 200 ms. Holding both should leave the request unchanged.
+Sample both buttons with ``||sensors:touch is pressed||`` and use ``||loops:pause||`` for 200 ms. Holding both should leave the request unchanged.
 
 ```blocks
 let speed = 0
@@ -173,7 +173,7 @@ forever(function () {
 
 ## Step 11 - MicroPython — Increase and Decrease Speed with Display
 
-Show the requested speed in mm/s and compare it with the measured distance divided by elapsed time.
+Use ``||brick:show number||`` to display the requested speed in mm/s, and compare it with the measured distance divided by elapsed time.
 
 ```blocks
 let speed = 0
