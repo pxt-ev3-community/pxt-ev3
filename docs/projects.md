@@ -53,6 +53,11 @@
         "imageUrl": "/static/lessons/make-it-move-without-wheels.png"
     },
     {
+        "name": "Engineering Lab",
+        "url": "/engineering-lab",
+        "imageUrl": "https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt50e1b6fd91082ec5/5ec7b9ab6b79b57b4beae33c/mcr-uv-engineering-lab-cover.jpg?auto=webp&fit=bounds&format=jpeg&locale=en-us&quality=90&width=1800"
+    },
+    {
         "name": "Coding Activities",
         "url": "/coding-activities",
         "imageUrl": "/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg"
@@ -77,6 +82,6 @@
 [Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
+[Engineering Lab](/engineering-lab),
 [Coding Activities](/coding-activities),
 [Maker](/maker)
-

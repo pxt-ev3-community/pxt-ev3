@@ -49,6 +49,14 @@
     * [Make It Smarter and Faster](/design-engineering/make-it-smarter)
     * [Make a System that Communicates](/design-engineering/make-it-communicate)
 
+* [Engineering Lab](/engineering-lab)
+    * [Trial and Error](/engineering-lab/trial-and-error)
+    * [First Gear](/engineering-lab/first-gear)
+    * [Shifting Gears](/engineering-lab/shifting-gears)
+    * [Sliding Down a Slope](/engineering-lab/sliding-down-a-slope)
+    * [Free Falling](/engineering-lab/free-falling)
+    * [Drive Up a Slope](/engineering-lab/drive-up-a-slope)
+
 * [Maker](/maker)
     * [Make a Sound Machine](/maker/sound-machine)
     * [Make a Puppet](/maker/puppet)
