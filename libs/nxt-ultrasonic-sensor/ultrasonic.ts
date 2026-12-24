@@ -5,18 +5,14 @@ enum NXTUltrasonicUnit {
     Inches = 1
 }
 
-enum NXTUltrasonicMode {
-    //% block="continuous"
-    Continuous = 0x02,
-    //% block="single-shot"
-    SingleShot = 0x01,
-    //% block="event capture"
-    EventCapture = 0x03,
-    //% block="off"
-    Off = 0x00
-}
-
 namespace sensors {
+
+    const enum NXTUltrasonicMode {
+        Continuous = 0x02,
+        SingleShot = 0x01,
+        EventCapture = 0x03,
+        Off = 0x00
+    }
 
     const NXT_ULTRASONIC_ADDRESS = 0x01; // 7-bit I2C address (8-bit address is 0x02)
     const REG_COMMAND = 0x41; // Command / measurement mode register
@@ -229,24 +225,9 @@ namespace sensors {
         }
 
         /**
-         * Sets measurement mode: off (0x00), single-shot (0x01), continuous (0x02), or event capture (0x03).
-         * @param mode the measurement mode, eg: NXTUltrasonicMode.Continuous
+         * Updates the internal measurement mode and applies it to the sensor.
          */
-        //% blockId=nxtUltrasonicSetMode
-        //% block="**nxt ultrasonic** $this|set mode $mode"
-        //% blockHidden=true
-        //% blockNamespace=sensors
-        //% weight=87
-        //% blockGap=8
-        //% subcategory=NXT
-        //% group="Ultrasonic Sensor"
-        //% parts=nxt-ultrasonic-sensor
-        //% mode.defl=NXTUltrasonicMode.Continuous
-        //% this.fieldEditor="images"
-        //% this.fieldOptions.columns=4
-        //% this.fieldOptions.width=300
-        //% help=sensors/nxt-ultrasonic-sensor/set-mode
-        setMode(mode: NXTUltrasonicMode) {
+        private setMode(mode: NXTUltrasonicMode) {
             this.measurementMode = mode & 0xFF;
             this.applyMeasurementMode();
         }

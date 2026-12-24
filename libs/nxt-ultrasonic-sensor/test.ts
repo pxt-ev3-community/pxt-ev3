@@ -1,5 +1,4 @@
 sensors.nxtUltrasonic1.reset();
-sensors.nxtUltrasonic1.setMode(NXTUltrasonicMode.Continuous);
 
 let cm = sensors.nxtUltrasonic1.distance(NXTUltrasonicUnit.Centimeters);
 let inches = sensors.nxtUltrasonic1.distance(NXTUltrasonicUnit.Inches);

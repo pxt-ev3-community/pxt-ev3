@@ -31,7 +31,6 @@ forever(function () {
 
 [single-shot](/reference/sensors/nxt-ultrasonic-sensor/single-shot),
 [ultrasonic detected](/reference/sensors/nxt-ultrasonic-sensor/presence),
-[set mode](/reference/sensors/nxt-ultrasonic-sensor/set-mode),
 [turn off](/reference/sensors/nxt-ultrasonic-sensor/turn-off),
 [reset](/reference/sensors/nxt-ultrasonic-sensor/reset)
 
