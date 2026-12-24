@@ -6,13 +6,11 @@ Design and build a robotic explorer that follows a path and communicates its pos
 
 **Duration:** 120+ min. · **Level:** Intermediate · **Grades:** 9–12 (ages 14–18)
 
-## Step 2 - Official lesson overview @unplugged
+## Step 2 - Official lesson overview
+
+[Open the official lesson](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-an-autonomous-robotics-explorer/). Where could you mount a sensor so it can follow the edge of a line?
 
 [![Open the illustrated LEGO Education lesson](/static/real-world-vehicles/make-an-autonomous-robotic-explorer/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-an-autonomous-robotics-explorer/)
-
-[Open the official lesson](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-an-autonomous-robotics-explorer/)
-
-Where could you mount a sensor so it can follow the edge of a line?
 
 ## Step 3 - Build and mark a route
 
