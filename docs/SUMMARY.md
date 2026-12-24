@@ -49,16 +49,16 @@
     * [Make It Smarter and Faster](/design-engineering/make-it-smarter)
     * [Make a System that Communicates](/design-engineering/make-it-communicate)
 
+* [Maker](/maker)
+    * [Make a Sound Machine](/maker/sound-machine)
+    * [Make a Puppet](/maker/puppet)
+    * [Make a Security Gadget](/maker/security-gadget)
+
 * [Computer Integrated Manufacturing](/cim)
     * [Make a CNC Drawing Machine](/cim/make-a-cnc-drawing-machine)
     * [Make a Factory Conveyor](/cim/make-a-factory-conveyor)
     * [Make a Pick and Place Robot](/cim/make-a-pick-and-place-robot)
     * [Make a Sorting Machine](/cim/make-a-sorting-machine)
-
-* [Maker](/maker)
-    * [Make a Sound Machine](/maker/sound-machine)
-    * [Make a Puppet](/maker/puppet)
-    * [Make a Security Gadget](/maker/security-gadget)
 
 * [FLL / City Shaper](/tutorials/city-shaper)
     * [Crane Mission / Robot 1](/tutorials/city-shaper/robot-1)
