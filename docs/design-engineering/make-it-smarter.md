@@ -2,43 +2,114 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Build a creature that senses an obstacle and steers away. Adjust the response turn to make the creature clear the object. Sketch the mechanism, define a measurable success condition, and record each trial.
-
-![EV3 mission](/static/lessons/design-engineering/sensing.jpg)
+Design a robotic creature that senses a nearby threat and responds by moving. Decide how it should wander, how close an object must be, and how you will know it has escaped.
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/sensing.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19855913&showDescriptions=0&source=embed&token=65a44c75821b65e40c95b6e68b523cb8)
+The video below is embedded on the official LEGO Education lesson page for this challenge.
 
-[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19855913&showDescriptions=0&source=embed&token=65a44c75821b65e40c95b6e68b523cb8)
+[![Open the official Insect lesson video](/static/lessons/make-it-smarter/insect-bot.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857960&showDescriptions=0&source=embed&token=74bab756dab29eb872f0a49f84a5bddc)
+
+[Open the official Insect lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857960&showDescriptions=0&source=embed&token=74bab756dab29eb872f0a49f84a5bddc)
 
 ## Step 3 - Build the system
 
-Build a stable frame and the mechanism for this challenge. Refer to the [official LEGO building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/ultrasonic%20sensor-a56156c72e8946ed4c58c5e69f3520d3.pdf). Connect drive motors to **B+C**, a sensor to port **3** when used, and an attachment motor to **A**. Keep cables clear of moving parts.
+Build the Insect with an EV3 frame, Leg 2, and four Leg 3 assemblies. Mirror the legs on the opposite corners. Connect the leg motors to A and D, point Ultrasonic 4 forward, and connect Touch 1 for the separate archived EV3 Lab behavior.
+
+![EV3 and LEGO bricks from the original lesson](/static/lessons/make-it-smarter/bricks.png)
+
+**Connections:** Use Large motors **A and D**, Ultrasonic sensor on **input 4**, and Touch sensor on **input 1**. The saved BrickCode sample below uses the ultrasonic event only; the archived EV3 Lab version also uses Touch 1.
 
 ## Step 4 - Program the behavior
 
-Start with the complete sample. Adjust the values to match your build. Change one value at a time and note what happened.
+The saved BrickCode sample waits for an object-detected event on Ultrasonic 4, runs A and D in opposite directions for 1.5 seconds, reverses for 1.5 seconds, stops, and chirps. The archived EV3 Lab variant is separate: it wanders until distance is under 15 cm, then approaches until Touch 1 is pressed and plays the insect chirp.
 
-## Step 5 - Check your full program
-
-Compare your blocks with this complete program before downloading.
+### Stage 1 - Watch distance on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
 
 ```blocks
-let drive = motors.largeBC
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 forever(function () {
-    if (sensors.ultrasonic4.distance() < 20) {
-        drive.steer(100, 30, 180, MoveUnit.Degrees)
-        drive.steer(0, 35, 360, MoveUnit.Degrees)
-    } else {
-        drive.steer(0, 35)
-    }
+    brick.printValue("cm", sensors.ultrasonic4.distance(), 1)
+    pause(100)
 })
 ```
 
-## Step 6 - Download and test
+### Stage 2 - On a raised stand, check the first A/D wandering movement and confirm the two motor signs.
 
-Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
+```blocks
+let drive = motors.largeAD
+drive.setBrake(true)
+drive.tank(50, -50, 3000, MoveUnit.MilliSeconds)
+pause(250)
+```
 
-### Source: Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter and Faster*.
+### Archived LEGO EV3 Lab solution
+
+This is the archived EV3 Lab behavior and uses the ports listed above. It is a separate version from the saved BrickCode example.
+
+```blocks
+let drive = motors.largeAD
+let threat = false
+
+function waitWhileClear(milliseconds: number) {
+    control.timer1.reset()
+    while (!threat && control.timer1.millis() < milliseconds) {
+        threat = sensors.ultrasonic4.distance() < 15
+        pause(20)
+    }
+}
+
+drive.setBrake(true)
+brick.setStatusLight(StatusLight.Green)
+threat = sensors.ultrasonic4.distance() < 15
+while (!threat) {
+    drive.tank(50, -50)
+    waitWhileClear(3000)
+    drive.stop()
+    waitWhileClear(250)
+    if (!threat) {
+        drive.tank(-50, 50)
+        waitWhileClear(3000)
+        drive.stop()
+        waitWhileClear(250)
+    }
+}
+brick.setStatusLight(StatusLight.OrangePulse)
+drive.tank(100, 100)
+pauseUntil(() => sensors.touch1.isPressed())
+drive.stop()
+music.setVolume(100)
+music.playSoundEffectUntilDone(sounds.animalsInsectChirp)
+```
+
+## Step 5 - Check your full program
+
+Compare the block connections and parameters with this complete program before downloading.
+
+```blocks
+forever(function () {
+    brick.setStatusLight(StatusLight.Green)
+    sensors.ultrasonic4.pauseUntil(UltrasonicSensorEvent.ObjectDetected)
+    motors.largeAD.tank(50, -50)
+    pause(1500)
+    motors.largeAD.tank(-50, 50)
+    pause(1500)
+    motors.stopAll()
+    music.playSoundEffectUntilDone(sounds.animalsInsectChirp)
+})
+```
+
+## Step 7 - Download and test
+
+Place the insect on a clear test area. Start the program, then bring a safe object in front of input 4. Record whether it detects the object, performs both pivot phases, chirps, and stops. Keep the test area clear of hands and loose cables. If the sensor does not react, confirm port 4 and check that the sensor faces forward.
+
+## Step 8 - Review and improve
+
+Describe one part of the design that worked and one change you made. Does the insect respond clearly when an object is detected? Try a different leg arrangement, threshold distance, or pivot duration. Explain the change in a short video, a deconstruction photo guide, or a commented program image.
+
+### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter and Faster*.
+
+Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-faster/
+
+Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt4149837a699b0c80/5ec7efd1bdc37e61dc296f36/and-faster.ev3?locale=en-us).

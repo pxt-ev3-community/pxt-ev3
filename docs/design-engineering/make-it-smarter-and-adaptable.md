@@ -2,44 +2,70 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Compare reflected light over dark and bright surfaces. Choose a threshold between the readings and change behavior at it. Sketch the mechanism, define a measurable success condition, and record each trial.
-
-![EV3 mission](/static/lessons/design-engineering/sensing.jpg)
+Build a creature that adapts to light and dark. Use the Flower's jaw to make a visible behavior change above and below the 67% ambient-light threshold, with Touch 1 as the interaction.
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/sensing.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19855913&showDescriptions=0&source=embed&token=65a44c75821b65e40c95b6e68b523cb8)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-smarter-and-adaptable.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857956&showDescriptions=0&source=embed&token=fc956f552fe2cf64cd1cacf32526d55d)
 
-[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19855913&showDescriptions=0&source=embed&token=65a44c75821b65e40c95b6e68b523cb8)
+[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857956&showDescriptions=0&source=embed&token=fc956f552fe2cf64cd1cacf32526d55d)
 
 ## Step 3 - Build the system
 
-Build a stable frame and the mechanism for this challenge. Refer to the [official LEGO building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20sensor_v1-16a7231bdc187cd88a8da120c68f58d5.pdf). Connect drive motors to **B+C**, a sensor to port **3** when used, and an attachment motor to **A**. Keep cables clear of moving parts.
+Build the Flower jaw on Medium motor A. Mount Color 3 so it measures ambient light around the model. Mount Touch 1 where a brief press can trigger the jaw; keep the jaws clear of a hard stop.
+
+**Connections:** Use Medium motor **A** for the jaw, Color sensor **input 3** in ambient-light mode, and Touch sensor **input 1** for a bump.
 
 ## Step 4 - Program the behavior
 
-Start with the complete sample. Adjust the values to match your build. Change one value at a time and note what happened.
+Flower opens when ambient light exceeds 67%, waits for Touch 1, closes quickly, opens again, then waits until light is at or below 67% and closes slowly. Each movement uses motor A with braking; this is a one-shot sequence.
+
+### Stage 1 - Measure ambient light on Color 3 without switching to reflected-light mode.
+
+```blocks
+forever(function () {
+    brick.printValue("ambient", sensors.color3.light(LightIntensityMode.Ambient), 1)
+    pause(200)
+})
+```
+
+### Stage 2 - Test opening above the light threshold, then check the close movement with a short Touch 1 bump.
+
+```blocks
+let jaw = motors.mediumA
+pauseUntil(() => sensors.color3.light(LightIntensityMode.Ambient) > 67)
+jaw.run(-10, 120, MoveUnit.Degrees)
+pause(250)
+sensors.touch1.pauseUntil(ButtonEvent.Bumped)
+jaw.run(50, 130, MoveUnit.Degrees)
+```
 
 ## Step 5 - Check your full program
 
-Compare your blocks with this complete program before downloading.
+Compare the block connections and parameters with this complete program before downloading.
 
 ```blocks
-let drive = motors.largeBC
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
-forever(function () {
-    if (sensors.color3.light(LightIntensityMode.Reflected) < 25) {
-        drive.steer(0, 20)
-        brick.setStatusLight(StatusLight.Red)
-    } else {
-        drive.steer(0, 45)
-        brick.setStatusLight(StatusLight.Green)
-    }
-})
+let jaw = motors.mediumA
+jaw.setBrake(true)
+pauseUntil(() => sensors.color3.light(LightIntensityMode.Ambient) > 67)
+jaw.run(-10, 120, MoveUnit.Degrees)
+pause(250)
+sensors.touch1.pauseUntil(ButtonEvent.Bumped)
+jaw.run(50, 130, MoveUnit.Degrees)
+pause(1000)
+jaw.run(-10, 120, MoveUnit.Degrees)
+pauseUntil(() => sensors.color3.light(LightIntensityMode.Ambient) <= 67)
+jaw.run(5, 130, MoveUnit.Degrees)
 ```
 
 ## Step 6 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source: Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter and Adaptable*.
+### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter and Adaptable*.
+
+Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-adaptable/
+
+Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt5e491e3cd2b7ac3d/5ec7f02fab6c6a270bffe87f/and-adaptable.ev3?locale=en-us).

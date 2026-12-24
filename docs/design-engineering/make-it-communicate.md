@@ -2,45 +2,136 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Build a path with two colored checkpoints. Stop and report position at each checkpoint before continuing. Sketch the mechanism, define a measurable success condition, and record each trial.
+Design a system that follows a path and communicates its position at least twice. Add green and red checkpoints that report where the Track Rover is.
 
-![EV3 mission](/static/lessons/design-engineering/systems.jpg)
+![EV3 brick and LEGO elements](/static/lessons/make-it-communicate/ev3-plus-parts.jpg)
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/systems.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19202908&showDescriptions=0&source=embed&token=18979b33fc6d247c52e6cb36e079ab77)
+The official LEGO system chapter includes a Track Rover example. This video is from that official system lesson page.
 
-[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19202908&showDescriptions=0&source=embed&token=18979b33fc6d247c52e6cb36e079ab77)
+[![Open the official Track Rover lesson video](/static/lessons/make-it-communicate/ev3-track-rover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857954&showDescriptions=0&source=embed&token=79c99735f906403a4dd7f2909935983d)
+
+[Open the Track Rover lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857954&showDescriptions=0&source=embed&token=79c99735f906403a4dd7f2909935983d)
 
 ## Step 3 - Build the system
 
-Build a stable frame and the mechanism for this challenge. Refer to the [official LEGO building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/tracks-32d7554813af3f25cf5012d54a4bad2b.pdf). Connect drive motors to **B+C**, a sensor to port **3** when used, and an attachment motor to **A**. Keep cables clear of moving parts.
+Build the Track Rover with EV3 frames, two mirrored track assemblies, and Color Sensor 2 aimed at the path. Connect the tracks to B and C and mount the sensor on input 3. Preserve the original [Track Rover assembly guide](https://le-www-live-s.legocdn.com/sc/media/lessons/mindstorms-ev3/ev3-dep/building%20instructions/track-rover-bi-6aadb1b053df0c58a0dea108b5ce0eea.pdf).
+
+[![EV3 frames](/static/lessons/make-it-communicate/ev3-frames.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/ev3%20frames-5054ee378e624fb4cb31158d2fc8e5cf.pdf)
+
+[![Tracks](/static/lessons/make-it-communicate/ev3-tracks.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/tracks-32d7554813af3f25cf5012d54a4bad2b.pdf)
+
+[![Color Sensor 2](/static/lessons/make-it-communicate/ev3-color-sensor2.jpg)](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20sensor_v2-e7fd54b6fa3cdfe36f414c1d2510f9cb.pdf)
+
+![Original Track Rover model](/static/lessons/make-it-communicate/ev3-track-rover2.jpg)
+
+**Connections:** Use Large motors **B and C** for the tracks and Color sensor **input 3** to follow a line and detect green and red markers.
 
 ## Step 4 - Program the behavior
 
-Start with the complete sample. Adjust the values to match your build. Change one value at a time and note what happened.
+The Track Rover follows a path: white drives C at −100% while B stops; black and other colors drive B at −100% while C stops. At green or red it stops, plays the matching sound, waits one second, then drives until the sensor sees white or no color. The saved upstream BrickCode sample is retained as a distinct variant.
 
-## Step 5 - Check your full program
+### Stage 1 - Check Color 3 readings on black, white, green, and red before moving.
 
-Compare your blocks with this complete program before downloading.
+```blocks
+forever(function () {
+    brick.printValue("color", sensors.color3.color(), 1)
+    pause(150)
+})
+```
+
+### Stage 2 - Test edge following slowly with white and non-white responses before adding marker sounds.
+
+```blocks
+let leftTrack = motors.largeB
+let rightTrack = motors.largeC
+forever(function () {
+    if (sensors.color3.color() == ColorSensorColor.White) {
+        rightTrack.run(-100)
+        leftTrack.stop()
+    } else {
+        leftTrack.run(-100)
+        rightTrack.stop()
+    }
+    pause(20)
+})
+```
+
+### Archived LEGO EV3 Lab solution
+
+This is the archived EV3 Lab behavior and uses the ports listed above. It is a separate version from the saved BrickCode example.
 
 ```blocks
 let drive = motors.largeBC
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
-while (sensors.color3.color() != ColorSensorColor.Green) {
-    drive.steer(0, 25)
-}
-drive.stop()
-brick.printString("Checkpoint 1", 1)
-while (sensors.color3.color() != ColorSensorColor.Red) {
-    drive.steer(0, 25)
-}
-drive.stop()
-brick.printString("Checkpoint 2", 2)
+let leftTrack = motors.largeB
+let rightTrack = motors.largeC
+drive.setBrake(true)
+leftTrack.setBrake(true)
+rightTrack.setBrake(true)
+music.setVolume(100)
+
+forever(function () {
+    let color = sensors.color3.color()
+    while (color != ColorSensorColor.Green && color != ColorSensorColor.Red) {
+        if (color == ColorSensorColor.White) {
+            rightTrack.run(-100)
+            leftTrack.stop()
+        } else {
+            leftTrack.run(-100)
+            rightTrack.stop()
+        }
+        pause(20)
+        color = sensors.color3.color()
+    }
+    drive.stop()
+    if (color == ColorSensorColor.Green) {
+        music.playSoundEffectUntilDone(sounds.colorsGreen)
+    } else {
+        music.playSoundEffectUntilDone(sounds.colorsRed)
+    }
+    pause(1000)
+    drive.run(-100)
+    pauseUntil(() => sensors.color3.color() == ColorSensorColor.None || sensors.color3.color() == ColorSensorColor.White)
+})
 ```
 
-## Step 6 - Download and test
+## Step 5 - Check your full program
 
-Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
+Compare the block connections and parameters with this complete program before downloading.
 
-### Source: Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a System That Communicates*.
+```blocks
+forever(function () {
+    if (sensors.color3.color() == ColorSensorColor.Black) {
+        motors.largeB.run(-50)
+        motors.largeC.run(0)
+    } else if (sensors.color3.color() == ColorSensorColor.White) {
+        motors.largeC.run(-50)
+        motors.largeB.run(0)
+    } else if (sensors.color3.color() == ColorSensorColor.Green) {
+        motors.stopAll()
+        music.playSoundEffectUntilDone(sounds.colorsGreen)
+        motors.largeBC.run(-50)
+    } else if (sensors.color3.color() == ColorSensorColor.Red) {
+        motors.stopAll()
+        music.playSoundEffectUntilDone(sounds.colorsRed)
+        motors.largeBC.run(-50)
+    }
+})
+```
+
+## Step 7 - Download and test
+
+Put the rover on the path, click **Download**, and start the program on the EV3 Brick. Check that it follows the route and reports green and red once each. If it misses a checkpoint, lower the speed or make the color mark wider. If it turns away from the line, reverse the relevant motor direction.
+
+## Step 8 - Review and communicate
+
+Describe what each subsystem does: movement, sensing, and reporting. Record the finished rover and explain how the program communicates its position. Make a photo guide by removing the model in reverse order or share a commented image of the blocks.
+
+### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a System That Communicates*.
+
+Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-communicates/
+
+Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltad2e0bfc8d8afc2e/5ec7f34d8f512b0f851f6d6d/that-communicates.ev3?locale=en-us).

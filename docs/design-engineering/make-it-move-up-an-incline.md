@@ -2,39 +2,57 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Test traction and gearing on a ramp. Record the steepest slope the robot can climb from the same start mark. Sketch the mechanism, define a measurable success condition, and record each trial.
-
-![EV3 mission](/static/lessons/design-engineering/movement.jpg)
+Find the steepest incline the Gear Bot can climb repeatably. Change one coding or gearing choice at a time and record the greatest successful angle.
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/movement.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793282&showDescriptions=0&source=embed&token=5e5ed2ad1e17e8eb13b9a11c57398dc5)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-move-up-an-incline.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857959&showDescriptions=0&source=embed&token=208975f69cf2d06f07f958f56b856dcb)
 
-[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793282&showDescriptions=0&source=embed&token=5e5ed2ad1e17e8eb13b9a11c57398dc5)
+[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857959&showDescriptions=0&source=embed&token=208975f69cf2d06f07f958f56b856dcb)
 
 ## Step 3 - Build the system
 
-Build a stable frame and the mechanism for this challenge. Refer to the [official LEGO building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/tracks-32d7554813af3f25cf5012d54a4bad2b.pdf). Connect drive motors to **B+C**, a sensor to port **3** when used, and an attachment motor to **A**. Keep cables clear of moving parts.
+Build the Gear Bot with Large motors on B and C. Check that positive drive runs forward on level ground before testing a ramp. The geared drive is about 3:1 by input and output rotation.
+
+**Connections:** Use Large motors **B and C** as the paired drive; no sensors are used.
 
 ## Step 4 - Program the behavior
 
-Start with the complete sample. Adjust the values to match your build. Change one value at a time and note what happened.
+Gear Bot drives B+C straight at +100% for 13 rotations with braking. Although the lesson text mentions seconds, the archived EV3 Lab program specifies rotations.
 
-## Step 5 - Check your full program
-
-Compare your blocks with this complete program before downloading.
+### Stage 1 - Check the forward direction with one slow rotation on level ground.
 
 ```blocks
 let drive = motors.largeBC
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+drive.run(35, 1, MoveUnit.Rotations)
+```
+
+### Stage 2 - Add braking and compare a short climb with level movement before increasing the speed.
+
+```blocks
+let drive = motors.largeBC
 drive.setBrake(true)
-drive.steer(0, 45, 720, MoveUnit.Degrees)
-drive.stop()
-brick.printString("Climb complete", 1)
+drive.run(60, 2, MoveUnit.Rotations)
+```
+
+## Step 5 - Check your full program
+
+Compare the block connections and parameters with this complete program before downloading.
+
+```blocks
+let drive = motors.largeBC
+drive.setBrake(true)
+drive.run(100, 13, MoveUnit.Rotations)
 ```
 
 ## Step 6 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source: Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move Up An Incline*.
+### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move Up An Incline*.
+
+Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-up-an-incline/
+
+Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltbb1838cfd9d21cb4/5ec7eef57c56c17cfc08a76a/up-an-incline.ev3?locale=en-us).

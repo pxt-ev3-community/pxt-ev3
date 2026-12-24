@@ -2,41 +2,88 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Transfer a ball through a quarter-turn. Build a scoop or paddle and adjust the route between two marked stations. Sketch the mechanism, define a measurable success condition, and record each trial.
-
-![EV3 mission](/static/lessons/design-engineering/systems.jpg)
+Design a system that moves a ball 90° from one location to another. Make the conveyor wait for a ball, choose a route, and return ready for the next one.
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/systems.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19202908&showDescriptions=0&source=embed&token=18979b33fc6d247c52e6cb36e079ab77)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-a-system-that-moves-a-ball.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19188452&showDescriptions=0&source=embed&token=e1acf84d6113cd4a1be95178442f0509)
 
-[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19202908&showDescriptions=0&source=embed&token=18979b33fc6d247c52e6cb36e079ab77)
+[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19188452&showDescriptions=0&source=embed&token=e1acf84d6113cd4a1be95178442f0509)
 
 ## Step 3 - Build the system
 
-Build a stable frame and the mechanism for this challenge. Refer to the [official LEGO building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/ev3%20frames-5054ee378e624fb4cb31158d2fc8e5cf.pdf). Connect drive motors to **B+C**, a sensor to port **3** when used, and an attachment motor to **A**. Keep cables clear of moving parts.
+Build the Ball Conveyor with a motorized conveyor on A and a 20° gate on D. Position Color 3 at the entry tile and Touch 4 where the ball reaches the conveyor end. Arrange the path so the gate directs the ball 90° between locations.
+
+**Connections:** Use Large motor **A** for the conveyor, Medium motor **D** for the gate, Color sensor **input 3** for the entry tile, and Touch sensor **input 4** for ball arrival.
 
 ## Step 4 - Program the behavior
 
-Start with the complete sample. Adjust the values to match your build. Change one value at a time and note what happened.
+Ball Conveyor waits for reflected light ≥3%, moves the conveyor A by 450°, and waits for Touch 4. A random route selects a green, orange, or red result. Gate D shifts 20° in opposite orders for two routes; the third route plays a ratchet. The conveyor returns after each cycle.
+
+### Stage 1 - Read reflected light on Color 3 to distinguish an empty entry from a ball tile.
+
+```blocks
+forever(function () {
+    brick.printValue("reflect", sensors.color3.light(LightIntensityMode.Reflected), 1)
+    pause(200)
+})
+```
+
+### Stage 2 - Test the 450° conveyor movement and return, then confirm Touch 4 marks the ball's arrival.
+
+```blocks
+let conveyor = motors.largeA
+conveyor.setBrake(true)
+conveyor.run(-30, 450, MoveUnit.Degrees)
+pauseUntil(() => sensors.touch4.isPressed())
+conveyor.run(30, 450, MoveUnit.Degrees)
+```
 
 ## Step 5 - Check your full program
 
-Compare your blocks with this complete program before downloading.
+Compare the block connections and parameters with this complete program before downloading.
 
 ```blocks
-let drive = motors.largeBC
-let arm = motors.mediumA
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
-arm.run(35, 180, MoveUnit.Degrees)
-drive.steer(0, 25, 360, MoveUnit.Degrees)
-arm.run(-35, 180, MoveUnit.Degrees)
-drive.stop()
-brick.printString("Ball moved", 1)
+let conveyor = motors.largeA
+let gate = motors.mediumD
+conveyor.setBrake(true)
+gate.setBrake(true)
+music.setVolume(100)
+forever(function () {
+    conveyor.clearCounts()
+    gate.clearCounts()
+    pauseUntil(() => sensors.color3.light(LightIntensityMode.Reflected) >= 3)
+    pause(500)
+    conveyor.run(-30, 450, MoveUnit.Degrees)
+    pauseUntil(() => sensors.touch4.isPressed())
+    let route = randint(-1, 1)
+    if (route == 1) {
+        brick.setStatusLight(StatusLight.Green)
+        gate.run(-30, 20, MoveUnit.Degrees)
+        pause(1000)
+        gate.run(30, 20, MoveUnit.Degrees)
+    } else if (route == 0) {
+        brick.setStatusLight(StatusLight.Orange)
+        gate.run(30, 20, MoveUnit.Degrees)
+        pause(1000)
+        gate.run(-30, 20, MoveUnit.Degrees)
+    } else {
+        brick.setStatusLight(StatusLight.Red)
+        music.playSoundEffectUntilDone(sounds.mechanicalRatchet)
+        pause(1000)
+    }
+    conveyor.run(30, 450, MoveUnit.Degrees)
+})
 ```
 
 ## Step 6 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source: Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a System That Moves a Ball*.
+### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a System That Moves a Ball*.
+
+Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-moves-a-ball/
+
+Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt222a12a5cdcc5d63/5ec7f1485a704c3e9ae13442/that-moves-a-ball.ev3?locale=en-us).

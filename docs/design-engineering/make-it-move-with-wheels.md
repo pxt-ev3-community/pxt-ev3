@@ -2,39 +2,61 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Drive a measured distance. Mark a one-meter test lane and use wheel rotation to estimate travel. Sketch the mechanism, define a measurable success condition, and record each trial.
-
-![EV3 mission](/static/lessons/design-engineering/movement.jpg)
+Build the Bevel Bot to travel about 100 cm. Measure its actual path and compare it with the fixed `100 CM` display. Tune the gear relationship or drive value only after recording a baseline.
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/movement.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793282&showDescriptions=0&source=embed&token=5e5ed2ad1e17e8eb13b9a11c57398dc5)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-move-with-wheels.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793399&showDescriptions=0&source=embed&token=5a8519914e29fed4001c1cd81fa34b96)
 
-[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793282&showDescriptions=0&source=embed&token=5e5ed2ad1e17e8eb13b9a11c57398dc5)
+[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793399&showDescriptions=0&source=embed&token=5a8519914e29fed4001c1cd81fa34b96)
 
 ## Step 3 - Build the system
 
-Build a stable frame and the mechanism for this challenge. Refer to the [official LEGO building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/ev3%20frames-5054ee378e624fb4cb31158d2fc8e5cf.pdf). Connect drive motors to **B+C**, a sensor to port **3** when used, and an attachment motor to **A**. Keep cables clear of moving parts.
+Build and check the Bevel Bot with its medium motor on A. Keep the large wheels free to roll as supports. Mark a one-metre lane so the display can be compared with the measured result.
+
+**Connections:** Use the **Medium motor on A** for the Bevel Bot. Its large wheels are supports, not driven wheels. The archived sample uses a 20:12 gear relationship, so about 10.6 wheel turns become 17.7 motor turns.
 
 ## Step 4 - Program the behavior
 
-Start with the complete sample. Adjust the values to match your build. Change one value at a time and note what happened.
+The Bevel Bot drives motor A at −100% for 17.7 rotations with braking, shows `100 CM` in large text, and waits three seconds. This value follows the original gear calculation; it is a target, not a sensor measurement.
+
+### Stage 1 - Run one motor revolution at the verified negative speed, then check the wheel direction.
+
+```blocks
+let drive = motors.mediumA
+drive.setBrake(true)
+drive.run(-100, 1, MoveUnit.Rotations)
+```
+
+### Stage 2 - After the drive stops, clear the screen, show the target distance, and leave time to read it.
+
+```blocks
+brick.clearScreen()
+brick.printString("100 CM", 3, 3, FontSize.Large)
+pause(3000)
+```
 
 ## Step 5 - Check your full program
 
-Compare your blocks with this complete program before downloading.
+Compare the block connections and parameters with this complete program before downloading.
 
 ```blocks
-let drive = motors.largeBC
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+let drive = motors.mediumA
 drive.setBrake(true)
-drive.steer(0, 35, 360, MoveUnit.Degrees)
-drive.stop()
-brick.printValue("motor angle", drive.angle(), 1)
+drive.run(-100, 17.7, MoveUnit.Rotations)
+brick.clearScreen()
+brick.printString("100 CM", 3, 3, FontSize.Large)
+pause(3000)
 ```
 
 ## Step 6 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source: Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move With Wheels*.
+### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move With Wheels*.
+
+Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-with-wheels/
+
+Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta4aeec52aed5ffeb/5ec7edf7e014445192ea61e0/with-wheels.ev3?locale=en-us).

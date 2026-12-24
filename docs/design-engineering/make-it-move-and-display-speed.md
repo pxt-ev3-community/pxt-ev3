@@ -2,42 +2,70 @@
 
 ## Step 1 - Mission briefing @unplugged
 
-Calculate average speed from wheel travel and elapsed time. Measure the lane and use the wheel diameter for circumference. Sketch the mechanism, define a measurable success condition, and record each trial.
-
-![EV3 mission](/static/lessons/design-engineering/movement.jpg)
+Program Speed Bot to travel a chosen distance and calculate its average speed. Compare the displayed value with measured distance divided by time; repeat the run to compare different selected distances.
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/movement.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793282&showDescriptions=0&source=embed&token=5e5ed2ad1e17e8eb13b9a11c57398dc5)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-move-and-display-speed.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857966&showDescriptions=0&source=embed&token=30b2c2d3695ad107a30b60e475ddd22f)
 
-[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793282&showDescriptions=0&source=embed&token=5e5ed2ad1e17e8eb13b9a11c57398dc5)
+[Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857966&showDescriptions=0&source=embed&token=30b2c2d3695ad107a30b60e475ddd22f)
 
 ## Step 3 - Build the system
 
-Build a stable frame and the mechanism for this challenge. Refer to the [official LEGO building instructions](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/ev3%20frames-5054ee378e624fb4cb31158d2fc8e5cf.pdf). Connect drive motors to **B+C**, a sensor to port **3** when used, and an attachment motor to **A**. Keep cables clear of moving parts.
+Build a two-motor Speed Bot with Large motors on B and C. Keep both wheels the same diameter (the sample assumes 5.6 cm). The sample measures motor C while the pair travels together.
+
+**Connections:** Use Large motors **B and C** for the drive. Motor **C** is the single-motor encoder used for the distance calculation. Timer 1 measures elapsed seconds.
 
 ## Step 4 - Program the behavior
 
-Start with the complete sample. Adjust the values to match your build. Change one value at a time and note what happened.
+Speed Bot chooses 3–6 rotations, drives B+C at 100% with braking, and calculates average speed from motor C's turns, the 5.6 cm wheel diameter, and elapsed time. It rounds to a whole number and displays cm/s.
 
-## Step 5 - Check your full program
+### Stage 1 - Reset motor C's encoder and run one revolution. Check that the reported angle is close to 360°.
 
-Compare your blocks with this complete program before downloading.
+```blocks
+let wheel = motors.largeC
+wheel.clearCounts()
+wheel.run(30, 1, MoveUnit.Rotations)
+brick.printValue("deg", wheel.angle(), 1)
+```
+
+### Stage 2 - Time one revolution of the paired drive and display the measured seconds.
 
 ```blocks
 let drive = motors.largeBC
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
-drive.clearCounts()
 control.timer1.reset()
-drive.steer(0, 35, 360, MoveUnit.Degrees)
-let elapsed = control.timer1.seconds()
-let distance = Math.abs(drive.angle()) / 360 * 17.6
-drive.stop()
-brick.printValue("cm per sec", distance / elapsed, 1)
+drive.run(50, 1, MoveUnit.Rotations)
+brick.printValue("s", control.timer1.seconds(), 1)
+```
+
+## Step 5 - Check your full program
+
+Compare the block connections and parameters with this complete program before downloading.
+
+```blocks
+let drive = motors.largeBC
+let wheel = motors.largeC
+drive.setBrake(true)
+control.timer1.reset()
+wheel.clearCounts()
+let chosenRotations = randint(3, 6)
+drive.run(100, chosenRotations, MoveUnit.Rotations)
+let seconds = control.timer1.seconds()
+let measuredRotations = wheel.angle() / 360
+let speed = Math.round(measuredRotations * (5.6 * 3.14) / seconds)
+brick.clearScreen()
+brick.printString("" + speed + " cm/s", 3, 3, FontSize.Medium)
+pause(2000)
 ```
 
 ## Step 6 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source: Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move And Display Speed*.
+### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move And Display Speed*.
+
+Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-and-display-speed/
+
+Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt416f973985692346/5ec7ee35daab7c7c2a552cd2/display-speed-program.ev3?locale=en-us).
