@@ -10,7 +10,7 @@ A tape line connects two workstations. Can the robot stay on its edge without a 
 
 ![Colors and Lines](/static/robot-trainer/colors-and-lines/cover.jpg)
 
-## Step 2 - Watch the lesson video
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch Colors and Lines](/static/robot-trainer/colors-and-lines/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=e1e9580bb6b513559d9b5c0097262f1d&source=embed&photo%5fid=55847239&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

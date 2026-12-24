@@ -10,7 +10,7 @@ How can the factory team predict where the robot will stop? Compare time, wheel 
 
 ![Moves and Turns](/static/robot-trainer/moves-and-turns/cover.jpg)
 
-## Step 2 - Watch the lesson video
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch Moves and Turns](/static/robot-trainer/moves-and-turns/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=c391b6e90e5718cda079a427a4114c20&source=embed&photo%5fid=55847236&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

@@ -10,7 +10,7 @@ Can a warning get louder and faster as a box gets closer?
 
 ![Objects and Obstacles](/static/robot-trainer/objects-and-obstacles/cover.jpg)
 
-## Step 2 - Watch the lesson video
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch Objects and Obstacles](/static/robot-trainer/objects-and-obstacles/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=4b1f8248a6c5647255fcc3bf32276e76&source=embed&photo%5fid=55847235&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

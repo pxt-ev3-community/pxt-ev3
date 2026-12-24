@@ -10,7 +10,7 @@ How can the Driving Base make the same turn even when the wheels slip?
 
 ![Angles and Patterns](/static/robot-trainer/angles-and-patterns/cover.jpg)
 
-## Step 2 - Watch the lesson video
+## Step 2 - Watch the lesson video @unplugged
 
 [![Watch Angles and Patterns](/static/robot-trainer/angles-and-patterns/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=d52b0f6a8d68f2a3db237f8066959073&source=embed&photo%5fid=55847242&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

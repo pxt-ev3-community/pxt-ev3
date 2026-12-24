@@ -10,9 +10,9 @@ How can you reach the far side of the CARGO CONNECT field, release the package a
 
 ![The Guided Mission 2021-22](/static/robot-trainer/the-guided-mission-2021-22/cover.jpg)
 
-## Step 2 - Watch the lesson video
+## Step 2 - Watch the lesson video @unplugged
 
-[![Watch The Guided Mission 2021-22](/static/robot-trainer/the-guided-mission-2021-22/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=8ceac46d1dc215ce346cc28cdf225baa&source=embed&photo%5fid=68760587&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch The Guided Mission 2021-22](/static/robot-trainer/the-guided-mission-2021-22/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=8ceac46d1dc215ce346cc28cdf225baa&source=embed&photo%5fid=68760587&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=8ceac46d1dc215ce346cc28cdf225baa&source=embed&photo%5fid=68760587&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
