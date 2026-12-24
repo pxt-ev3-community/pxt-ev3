@@ -49,6 +49,7 @@
     * [Make It Move And Display Speed](/design-engineering/make-it-move-and-display-speed)
     * [Make It Move Up An Incline](/design-engineering/make-it-move-up-an-incline)
     * [Make It Move In A Pattern](/design-engineering/make-it-move-in-a-pattern)
+    * [Make It Move Without Wheels](/design-engineering/make-it-move)
     * [Make It Smarter With a Sensor](/design-engineering/make-it-smarter-with-a-sensor)
     * [Make It Smarter and Faster](/design-engineering/make-it-smarter)
     * [Make It Smarter and Adaptable](/design-engineering/make-it-smarter-and-adaptable)
@@ -58,8 +59,8 @@
     * [Make a System That Picks and Places](/design-engineering/make-a-system-that-picks-and-places)
     * [Make a System That Manufactures](/design-engineering/make-a-system-that-manufactures)
     * [Make a System That Sorts Colors](/design-engineering/make-a-system-that-sorts-colors)
-    * [Make a System That Communicates](/design-engineering/make-it-communicate)
-    * [Make It Move Without Wheels](/design-engineering/make-it-move)
+    * [Make a System that Communicates](/design-engineering/make-it-communicate)
+
 * [Maker](/maker)
     * [Make a Sound Machine](/maker/sound-machine)
     * [Make a Puppet](/maker/puppet)
