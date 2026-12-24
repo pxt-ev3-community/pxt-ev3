@@ -38,7 +38,7 @@ let gyroZero = 0
 
 ## Step 8 - Move the pen
 
-Keep pen movement relative to the motor encoder. Compare the target with the encoder angle and skip zero-distance moves.
+Keep pen movement relative to the motor encoder. Compare the target with ``||motors:motor angle||`` and use ``||motors:run||`` only for nonzero travel.
 
 ```blocks
 function movePen(target: number) {
@@ -52,7 +52,7 @@ function movePen(target: number) {
 
 ## Step 9 - Turn the arm with gyro feedback
 
-Use the gyro on S2 to move the arm in either direction. A five-second guard stops a failed turn and reports a sensor check.
+Use ``||sensors:gyro angle||`` on S2 to move the arm in either direction. Use ``||control:timer 1 reset||`` to start the five-second guard that stops a failed turn and reports a sensor check.
 
 The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
@@ -94,7 +94,7 @@ function turnArm(target: number) {
 
 ## Step 10 - Draw the repeatable pattern
 
-Record the starting gyro angle, then alternate arm angles with the pen up and down to trace the sample pattern.
+Record the starting ``||sensors:gyro angle||``, then alternate arm angles with the pen up and down to trace the sample pattern.
 
 The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
@@ -149,7 +149,7 @@ function drawPattern() {
 
 ## Step 11 - Wait for the work surface and start button
 
-Wait until S3 detects blue or white paper, then require a press on touch sensor S4 before drawing.
+Use ``||sensors:is color sensor detected||`` on S3 to wait for blue or white paper, then check ``||sensors:touch is pressed||`` on S4 before drawing.
 
 Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 

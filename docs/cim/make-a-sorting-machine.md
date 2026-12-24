@@ -30,7 +30,7 @@ Run your chosen prototype at least three times without changing the setup. Recor
 
 ## Step 7 - Home the feed and sorter
 
-Find the feed mechanism stop with medium motor A, then home the sorter with touch sensor S1 and large motor D. Timeouts display distinct setup faults.
+Find the feed mechanism stop with medium motor A using ``||motors:pause until motor stalled||``, then home the sorter with ``||sensors:touch is pressed||`` on S1 and large motor D. Timeouts display distinct setup faults.
 
 ```blocks
 function sorterFault(message: string) {
@@ -79,7 +79,7 @@ let batch: number[] = []
 
 ## Step 9 - Scan a batch of colors
 
-Read colors on S3 and save up to eight recognized items. Enter ends scanning early; waiting for the sensor to leave a recognized color prevents repeated reads of one item.
+Read colors using ``||sensors:color sensor color||`` on S3 and save up to eight recognized items. Check ``||brick:button is pressed||`` for Enter to end scanning early; waiting for the sensor to leave a recognized color prevents repeated reads of one item.
 
 The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
@@ -120,7 +120,7 @@ function scanBatch() {
 
 ## Step 10 - Position the belt and eject items
 
-Move the sorter to the supplied encoder target for each saved color, then run the feed motor forward and back to eject the item.
+Move the sorter to the supplied encoder target for each saved color, then use ``||motors:run||`` forward and back to eject the item.
 
 The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
@@ -160,7 +160,7 @@ function sortBatch() {
 
 ## Step 11 - Repeat the sorting cycle
 
-Set volume, home the mechanisms, clear the display, scan the batch, sort each item, and wait for Enter to be released before repeating.
+Use ``||music:set volume||``, home the mechanisms, use ``||brick:clear screen||``, scan the batch, sort each item, and wait for Enter to be released before repeating.
 
 Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 

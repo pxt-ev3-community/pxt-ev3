@@ -30,7 +30,7 @@ Run your chosen prototype at least three times without changing the setup. Recor
 
 ## Step 7 - Home the belt and handle a fault
 
-Set belt motor A direction and braking, seek its mechanical stop with a 3.5 s guard, then reset encoder counts. A timeout stops the belt and displays the check message.
+Set belt motor A direction and use ``||motors:set brake||``. Seek the mechanical stop with ``||motors:pause until motor stalled||`` and a 3.5 s guard, then use ``||motors:clear motor counters||``. A timeout stops the belt and displays the check message.
 
 ```blocks
 function conveyorFault(message: string) {
@@ -61,7 +61,7 @@ function homeBelt() {
 
 ## Step 8 - Lift the ball and confirm arrival
 
-Move the belt toward the catch and wait for touch sensor S4. Stop with a fault message if the catch is not detected within eight seconds.
+Use ``||motors:run||`` to move the belt toward the catch and check ``||sensors:touch is pressed||`` on S4. Stop with a fault message if the catch is not detected within eight seconds.
 
 The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
@@ -95,7 +95,7 @@ function liftBall() {
 
 ## Step 9 - Move the catch and choose a route
 
-The supplied program chooses among two catch positions and a reject route. Motor D returns the catch to center after each transfer.
+Use ``||logic:if then else||`` to select among two catch positions and a reject route. Motor D returns the catch to center after each transfer using ``||motors:run||``.
 
 ```blocks
 function moveCatch(target: number) {
@@ -131,7 +131,7 @@ function routeBall() {
 
 ## Step 10 - Run the conveyor cycle
 
-Wait for a reflected-light reading on S3, pause for the ball to settle, lift and route it, then return the belt to its starting encoder position.
+Wait for a reflected-light reading from ``||sensors:color sensor light||`` on S3, pause for the ball to settle, lift and route it, then return the belt to its starting encoder position.
 
 Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 

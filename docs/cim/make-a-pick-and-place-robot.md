@@ -30,7 +30,7 @@ Run your chosen prototype at least three times without changing the setup. Recor
 
 ## Step 7 - Home the elbow and base
 
-Use the reflected-light threshold on S3 to find the elbow reference and touch sensor S1 to find the base reference. Each continuous seek has a time limit and an explicit fault state.
+Use ``||sensors:color sensor light||`` on S3 to find the elbow reference and ``||sensors:touch is pressed||`` on S1 to find the base reference. Use ``||control:timer 1 reset||`` before each continuous seek to enforce its time limit and explicit fault state.
 
 ```blocks
 function armFault(message: string) {
@@ -76,7 +76,7 @@ function homeBase() {
 
 ## Step 8 - Open and close the gripper
 
-Close motor A until it stalls, using a timeout if the motor fails to stall. Open to the encoder target before a pickup.
+Run motor A to close the gripper, then use ``||motors:pause until motor stalled||`` with a timeout if it fails to stall. Open to the encoder target using ``||motors:run||`` before a pickup.
 
 The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
@@ -113,7 +113,7 @@ function openGripper() {
 
 ## Step 9 - Move the base and elbow
 
-Convert design targets into encoder travel, choose direction from the travel sign, and ramp each move. The supplied conversion factors are 3 for the base and 5 for the elbow.
+Convert design targets into encoder travel using ``||motors:motor angle||``, choose direction from the travel sign, and use ``||motors:ramp||`` for each move. The supplied conversion factors are 3 for the base and 5 for the elbow.
 
 ```blocks
 function moveBase(target: number) {
@@ -220,7 +220,7 @@ function dropOff() {
 
 ## Step 11 - Select a pickup and transfer the object
 
-Brick Up and Down select the pickup position. Enter confirms the selection; the program then performs the pickup and drop-off sequence.
+Use ``||brick:button is pressed||`` to read Brick Up and Down for the pickup position, then Enter to confirm the selection. The program then performs the pickup and drop-off sequence.
 
 Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 
