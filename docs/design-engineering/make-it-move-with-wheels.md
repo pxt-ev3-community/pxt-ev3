@@ -36,7 +36,7 @@ drive.run(-100, 1, MoveUnit.Rotations)
 
 ## Step 6 - Display the target distance
 
-After the drive stops, use ``||brick:clear screen||`` and ``||brick:show string||`` for the target distance. Leave time to read it with ``||loops:pause||``.
+After the drive stops, use ``||brick:clear screen||`` and ``||brick:show string||`` for the target distance. Leave time to read it with ``||basic:pause||``.
 
 ```blocks
 brick.clearScreen()

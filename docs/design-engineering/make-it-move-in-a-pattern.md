@@ -35,7 +35,7 @@ drive.run(-75, 1, MoveUnit.Rotations)
 
 ## Step 6 - Test a motor turn
 
-Add ``||motors:steer motors||`` for the quarter-turn motor movement and ``||loops:pause||`` for the short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
+Add ``||motors:steer motors||`` for the quarter-turn motor movement and ``||basic:pause||`` for the short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
 
 ```blocks
 let drive = motors.largeBC
