@@ -30,7 +30,7 @@ The saved BrickCode sample waits for an object-detected event on Ultrasonic 4, r
 
 ## Step 5 - Measure distance
 
-Watch distance on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
+Use ``||brick:show value||`` with ``||sensors:ultrasonic distance||`` on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
 
 ```blocks
 forever(function () {
@@ -41,7 +41,7 @@ forever(function () {
 
 ## Step 6 - Test the wandering movement
 
-On a raised stand, check the first A/D wandering movement and confirm the two motor signs.
+On a raised stand, use ``||motors:tank motors||`` to check the first A/D wandering movement and confirm the two motor signs.
 
 ```blocks
 let drive = motors.largeAD

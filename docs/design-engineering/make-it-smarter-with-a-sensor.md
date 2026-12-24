@@ -26,7 +26,7 @@ Turtle uses gyro angle bands to select light, eyes, and sound: above 45° awake/
 
 ## Step 5 - Check the gyro angle
 
-Reset the gyro while still and watch the sign of its angle during a slow turn.
+Use ``||sensors:reset gyro||`` while still and ``||brick:show value||`` with ``||sensors:gyro angle||`` to watch the sign during a slow turn.
 
 ```blocks
 sensors.gyro2.reset()
@@ -38,7 +38,7 @@ forever(function () {
 
 ## Step 6 - Test the wake response
 
-Add the sleeping state and wait for the first nonzero angle before showing the wake response.
+Add the sleeping state, then use ``||loops:pause until||`` with ``||sensors:gyro angle||`` to wait for the first nonzero angle before showing the wake response.
 
 ```blocks
 sensors.gyro2.reset()

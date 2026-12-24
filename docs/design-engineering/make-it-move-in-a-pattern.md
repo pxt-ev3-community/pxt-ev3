@@ -26,7 +26,7 @@ Plot Bot clears both encoders and repeats three sides. Each side drives forward 
 
 ## Step 5 - Test a straight segment
 
-Draw one straight segment, checking the drive direction without the pen first.
+Use ``||motors:run||`` to draw one straight segment, checking the drive direction without the pen first.
 
 ```blocks
 let drive = motors.largeBC
@@ -35,7 +35,7 @@ drive.run(-75, 1, MoveUnit.Rotations)
 
 ## Step 6 - Test a motor turn
 
-Add a quarter-turn motor movement and short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
+Add ``||motors:steer motors||`` for the quarter-turn motor movement and ``||loops:pause||`` for the short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
 
 ```blocks
 let drive = motors.largeBC

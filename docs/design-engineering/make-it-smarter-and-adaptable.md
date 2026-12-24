@@ -26,7 +26,7 @@ Flower opens when ambient light exceeds 67%, waits for Touch 1, closes quickly, 
 
 ## Step 5 - Measure ambient light
 
-Measure ambient light on Color 3 without switching to reflected-light mode.
+Use ``||brick:show value||`` with ``||sensors:color sensor light||`` on Color 3 in ambient mode, without switching to reflected-light mode.
 
 ```blocks
 forever(function () {
@@ -37,7 +37,7 @@ forever(function () {
 
 ## Step 6 - Test opening and closing
 
-Test opening above the light threshold, then check the close movement with a short Touch 1 bump.
+Use ``||loops:pause until||`` to test opening above the light threshold, then ``||sensors:pause until touch bumped||`` on Touch 1 to check the closing movement.
 
 ```blocks
 let jaw = motors.mediumA

@@ -26,7 +26,7 @@ Ball Conveyor waits for reflected light ≥3%, moves the conveyor A by 450°, an
 
 ## Step 5 - Measure reflected light
 
-Read reflected light on Color 3 to distinguish an empty entry from a ball tile.
+Use ``||brick:show value||`` to read ``||sensors:color sensor light||`` on Color 3 in reflected mode and distinguish an empty entry from a ball tile.
 
 ```blocks
 forever(function () {
@@ -37,7 +37,7 @@ forever(function () {
 
 ## Step 6 - Test the conveyor
 
-Test the 450° conveyor movement and return, then confirm Touch 4 marks the ball's arrival.
+Use ``||motors:run||`` to test the 450° conveyor movement and return, with ``||loops:pause until||`` checking ``||sensors:touch is pressed||`` on Touch 4 for the ball's arrival.
 
 ```blocks
 let conveyor = motors.largeA

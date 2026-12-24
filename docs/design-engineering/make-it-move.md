@@ -26,7 +26,7 @@ The saved Toddle Bot program starts after the EV3 center button is pressed, runs
 
 ## Step 5 - Test the walking motor
 
-Check the direction of D with a brief pulse while the walking mechanism is raised.
+Use ``||motors:run||`` to check the direction of D with a brief pulse while the walking mechanism is raised.
 
 ```blocks
 let walkingMotor = motors.largeD
@@ -35,7 +35,7 @@ walkingMotor.run(-100, 500, MoveUnit.MilliSeconds)
 
 ## Step 6 - Test the start button
 
-Check the Enter trigger and text output before running the full timed movement.
+Use ``||brick:on enter pressed||`` with ``||brick:show string||`` to check the Enter trigger and text output before running the full timed movement.
 
 ```blocks
 brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {

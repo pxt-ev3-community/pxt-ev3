@@ -24,7 +24,7 @@ Pen Arm checks for blue or white paper, waits for Touch 4, resets Gyro 2, then m
 
 ## Step 5 - Check the paper sensor
 
-Wait for blue or white paper on Color 3 and show the green ready state.
+Use ``||loops:pause until||`` with ``||sensors:color sensor color||`` on Color 3 to wait for blue or white paper, then use ``||brick:set status light||`` for the green ready state.
 
 ```blocks
 pauseUntil(() => sensors.color3.color() == ColorSensorColor.Blue || sensors.color3.color() == ColorSensorColor.White)
@@ -33,7 +33,7 @@ brick.setStatusLight(StatusLight.Green)
 
 ## Step 6 - Test the gyro turn
 
-With the pen lifted, test one 15° relative turn using Gyro 2.
+With the pen lifted, use ``||sensors:reset gyro||`` on Gyro 2 and ``||sensors:gyro angle||`` to test one 15° relative turn. Run and stop the turntable as shown.
 
 ```blocks
 let turntable = motors.largeB

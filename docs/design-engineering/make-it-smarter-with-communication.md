@@ -26,7 +26,7 @@ Gorilla snores while waiting for a hand closer than 4 cm, raises arm A, waits fo
 
 ## Step 5 - Test the ultrasonic trigger
 
-Wait until a hand is close to Ultrasonic 4, then raise arm A.
+Use ``||loops:pause until||`` with ``||sensors:ultrasonic distance||`` on Ultrasonic 4 to wait until a hand is close, then ``||motors:run||`` to raise arm A.
 
 ```blocks
 let armA = motors.largeA
@@ -36,7 +36,7 @@ armA.run(35, 120, MoveUnit.Degrees)
 
 ## Step 6 - Test the touch response
 
-Add the Touch 1 bump response and test the roar before adding the rest of the gesture.
+Use ``||sensors:pause until touch bumped||`` on Touch 1 and ``||music:play sound effect until done||`` to test the roar before adding the rest of the gesture.
 
 ```blocks
 sensors.touch1.pauseUntil(ButtonEvent.Bumped)

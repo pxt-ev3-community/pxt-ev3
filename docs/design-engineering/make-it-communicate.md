@@ -38,7 +38,7 @@ The Track Rover follows a path: white drives C at −100% while B stops; black a
 
 ## Step 5 - Read the color sensor
 
-Check Color 3 readings on black, white, green, and red before moving.
+Use ``||brick:show value||`` with ``||sensors:color sensor color||`` on Color 3 to check black, white, green, and red readings before moving.
 
 ```blocks
 forever(function () {
@@ -49,7 +49,7 @@ forever(function () {
 
 ## Step 6 - Test edge following
 
-Test edge following slowly with white and non-white responses before adding marker sounds.
+Test edge following slowly with ``||logic:if then else||`` for white and non-white responses. Use ``||motors:run||`` for the moving track and stop the opposite track before adding marker sounds.
 
 ```blocks
 let leftTrack = motors.largeB

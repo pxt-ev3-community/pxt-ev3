@@ -26,7 +26,7 @@ Gear Bot drives B+C straight at +100% for 13 rotations with braking. Although th
 
 ## Step 5 - Check the drive direction
 
-Check the forward direction with one slow rotation on level ground.
+Use ``||motors:run||`` to check the forward direction with one slow rotation on level ground.
 
 ```blocks
 let drive = motors.largeBC
@@ -35,7 +35,7 @@ drive.run(35, 1, MoveUnit.Rotations)
 
 ## Step 6 - Compare climbing and braking
 
-Add braking and compare a short climb with level movement before increasing the speed.
+Add ``||motors:set brake||`` and compare a short climb with level movement before increasing the speed.
 
 ```blocks
 let drive = motors.largeBC

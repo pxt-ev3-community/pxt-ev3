@@ -26,7 +26,7 @@ Anglerfish checks for red food once per second. On red, it opens A, waits until 
 
 ## Step 5 - Measure the gyro rate
 
-Check the gyro rate while still and while gently rocking the model.
+Use ``||sensors:reset gyro||`` while the model is still, then ``||brick:show value||`` with ``||sensors:gyro rate||`` to check the rate while still and while gently rocking the model.
 
 ```blocks
 sensors.gyro4.reset()
@@ -38,7 +38,7 @@ forever(function () {
 
 ## Step 6 - Test the mouth sensor
 
-Test red detection on Color 2 and the under-4 cm mouth condition on Ultrasonic 3.
+Use ``||loops:pause until||`` to test red detection with ``||sensors:color sensor color||`` on Color 2 and the under-4 cm mouth condition with ``||sensors:ultrasonic distance||`` on Ultrasonic 3.
 
 ```blocks
 pauseUntil(() => sensors.color2.color() == ColorSensorColor.Red)

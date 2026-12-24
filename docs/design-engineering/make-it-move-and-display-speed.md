@@ -26,7 +26,7 @@ Speed Bot chooses 3–6 rotations, drives B+C at 100% with braking, and calculat
 
 ## Step 5 - Check the encoder
 
-Reset motor C's encoder and run one revolution. Check that the reported angle is close to 360°.
+Use ``||motors:clear counters||`` on motor C, then ``||motors:run||`` for one revolution. Use ``||brick:show value||`` with ``||motors:motor angle||`` to check that the reported angle is close to 360°.
 
 ```blocks
 let wheel = motors.largeC
@@ -37,7 +37,7 @@ brick.printValue("deg", wheel.angle(), 1)
 
 ## Step 6 - Measure rotation time
 
-Time one revolution of the paired drive and display the measured seconds.
+Use ``||control:timer 1 reset||`` before one revolution of the paired drive and ``||brick:show value||`` with ``||control:timer 1 seconds||`` to display the measured time.
 
 ```blocks
 let drive = motors.largeBC

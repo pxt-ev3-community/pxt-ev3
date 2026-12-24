@@ -26,7 +26,7 @@ The Bevel Bot drives motor A at −100% for 17.7 rotations with braking, shows `
 
 ## Step 5 - Check the wheel direction
 
-Run one motor revolution at the verified negative speed, then check the wheel direction.
+Use ``||motors:run||`` for one motor revolution at the verified negative speed, then check the wheel direction.
 
 ```blocks
 let drive = motors.mediumA
@@ -36,7 +36,7 @@ drive.run(-100, 1, MoveUnit.Rotations)
 
 ## Step 6 - Display the target distance
 
-After the drive stops, clear the screen, show the target distance, and leave time to read it.
+After the drive stops, use ``||brick:clear screen||`` and ``||brick:show string||`` for the target distance. Leave time to read it with ``||loops:pause||``.
 
 ```blocks
 brick.clearScreen()

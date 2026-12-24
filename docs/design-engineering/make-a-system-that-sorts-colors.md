@@ -26,7 +26,7 @@ Sorter Bot checks up to five tiles. Blue travels to 35 cm, yellow to 20 cm, and 
 
 ## Step 5 - Measure wall distance
 
-Read Ultrasonic 4 near the wall and mark the 10, 20, 35, and 50 cm positions.
+Use ``||brick:show value||`` with ``||sensors:ultrasonic distance||`` on Ultrasonic 4 near the wall and mark the 10, 20, 35, and 50 cm positions.
 
 ```blocks
 forever(function () {
@@ -37,7 +37,7 @@ forever(function () {
 
 ## Step 6 - Test the pusher
 
-Test one 360° pusher stroke on motor A independently of the drive.
+Use ``||motors:run||`` for one 360° pusher stroke on motor A independently of the drive.
 
 ```blocks
 let pusher = motors.mediumA

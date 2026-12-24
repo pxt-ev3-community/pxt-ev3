@@ -24,7 +24,7 @@ Pick and Place repeatedly homes B, closes C for 500 ms, turns B until Gyro 2 rea
 
 ## Step 5 - Find the home position
 
-Without a Cuboid, test the B turntable until it reaches the Touch 4 home stop.
+Without a Cuboid, use ``||motors:run||`` for the B turntable and ``||loops:pause until||`` with ``||sensors:touch is pressed||`` on Touch 4 to find its home stop.
 
 ```blocks
 let turntable = motors.largeB
@@ -36,7 +36,7 @@ turntable.stop()
 
 ## Step 6 - Test the gyro turn
 
-Reset Gyro 2 while stationary and test turning until it reaches −45°.
+Use ``||sensors:reset gyro||`` on Gyro 2 while stationary. Test turning until ``||sensors:gyro angle||`` reaches −45°, using ``||loops:pause until||`` and then stopping the motor.
 
 ```blocks
 let turntable = motors.largeB
