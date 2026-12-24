@@ -8,25 +8,41 @@ Design and build a robotic explorer that follows a path and communicates its pos
 
 ## Step 2 - Official lesson overview @unplugged
 
-<a href="https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-an-autonomous-robotics-explorer/" target="_blank" rel="noopener"><img src="/static/real-world-vehicles/make-an-autonomous-robotic-explorer/cover.jpg" alt="Official LEGO Education lesson illustration" /></a>
+[![Open the illustrated LEGO Education lesson](/static/real-world-vehicles/make-an-autonomous-robotic-explorer/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-an-autonomous-robotics-explorer/)
 
 [Open the official lesson](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-an-autonomous-robotics-explorer/)
 
-LEGO does not provide an intro video on this lesson page, so this step links to its official illustration and lesson.
+Where could you mount a sensor so it can follow the edge of a line?
 
 ## Step 3 - Build and mark a route @unplugged
 
 Build a two-wheel base with large motors B (left) and C (right), and place one color sensor over the left edge of a black line on a white surface. The adapted example uses sensor S3. Add short blue and green station markers across the sensor path and a red finish marker. Confirm the sensor can distinguish all surfaces at its operating height.
 
-## Step 4 - Plan position reports
+See the LEGO building ideas for the [motor and wheel](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/large%20motor%20and%20wheel-09beab731139029f937bddaf76f0e15d.pdf) and the [color sensor mount](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20sensor_v1-16a7231bdc187cd88a8da120c68f58d5.pdf).
 
-Decide what the explorer will report at each station and how it will avoid counting the same station twice. Set criteria for following the line, reporting two distinct stations, reaching the red finish, and stopping on timeout.
+## Step 4 - Identify the surfaces
 
-## Step 5 - Program the adapted educational example
+Pass each marker under S3. Write down the readings for the line, background and three markers.
 
-The official lesson's Coding Tips section is empty and LEGO does not publish a finished program for this challenge. The following program is an **adapted educational example**, not a LEGO program. Its ports, colors, speed, left-edge following logic, 45-second timer, and on-brick station messages are choices from the adaptation. It reports discrete station labels on the EV3 display; it does not transmit coordinates or remote position data.
+```blocks
+forever(function () {
+    brick.printNumber(sensors.color3.color(), 1)
+    pause(100)
+})
+```
 
-### Adapted educational example — report two stations
+## Step 5 - Report one station
+
+Replace the previous test. Move the blue marker under S3. Check the display before adding the drive logic.
+
+```blocks
+pauseUntil(() => sensors.color3.isColorDetected(ColorSensorColor.Blue))
+brick.printString("BLUE STATION", 1)
+```
+
+## Step 6 - Explorer — report two stations
+
+Replace the test blocks. This **adapted educational example** is a BrickCode solution to an open LEGO challenge. It follows the left edge and reports each station once on the display. It stops at red or after 45 seconds.
 
 ```blocks
 let blueReported = false
@@ -88,13 +104,13 @@ if (finished && reports == 2) {
 brick.printNumber(reports, 2)
 ```
 
-## Step 6 - Test and improve
-
-Test blue → green → red, then blue → blue → red. Confirm the station totals are two and one respectively. Test timeout without red finish. Adjust line-following speed only after measuring the assembled model.
-
 ## Step 7 - Check your full program
 
 Before download, check motors B/C, color sensor S3, marker colors, line placement, timer, station flags, stop behavior, and status-light outcomes. Then test each route on the assembled model.
+
+## Step 8 - Test and improve
+
+Test blue → green → red, then blue → blue → red. Confirm the station totals are two and one respectively. Test timeout without red finish. Adjust line-following speed only after measuring the assembled model.
 
 ## Source
 

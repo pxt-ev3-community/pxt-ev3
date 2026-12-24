@@ -8,25 +8,38 @@ Design an autonomous vehicle that follows user-defined driving commands. Map a r
 
 ## Step 2 - Official lesson overview @unplugged
 
-<a href="https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-a-driverless-car/" target="_blank" rel="noopener"><img src="/static/real-world-vehicles/make-a-driverless-car/cover.jpg" alt="Official LEGO Education lesson illustration" /></a>
+[![Open the illustrated LEGO Education lesson](/static/real-world-vehicles/make-a-driverless-car/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-a-driverless-car/)
 
 [Open the official lesson](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-a-driverless-car/)
 
-LEGO does not provide an intro video on this lesson page, so this step links to its official illustration and lesson.
+How would you describe your route using just four direction buttons?
 
 ## Step 3 - Build the vehicle @unplugged
 
-Build the Robot Educator Driving Base with the official [EV3 Rem Driving Base instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt9f9dcd28e9d1d525/5ec662896b4f987c36ce2048/ev3-rem-driving-base.pdf?locale=en-us). Use large motors B (left) and C (right), and keep the EV3 Brick direction buttons accessible. The programs use Left=1, Right=3, Up=4, and Down=5; the center button does not move the vehicle.
+Build the Robot Educator Driving Base with the official [EV3 Rem Driving Base instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt2e5749e65f653497/5ec662896b4f987c36ce2048/ev3-rem-driving-base.pdf?locale=en-us). Use large motors B (left) and C (right), and keep the EV3 Brick direction buttons accessible. The programs use Left=1, Right=3, Up=4, and Down=5; the center button does not move the vehicle.
 
-## Step 4 - Record and replay a route
+## Step 4 - Record a button press
 
-Begin with one command, then compare the five-command and three-command SatNav versions. Use distinct directions in the test route. Wait for each button to be released before recording another command so a held button counts only once.
+Press and release Left. Check that the display shows command 1.
 
-## Step 5 - Program the verified adaptations
+```blocks
+brick.buttonLeft.pauseUntil(ButtonEvent.Pressed)
+brick.buttonLeft.pauseUntil(ButtonEvent.Released)
+brick.printNumber(1, 1)
+```
 
-The Lab versions follow the official one-action, five-action, and SatNav My Block samples. Lab turns use ±48 steering; the PXT adaptations use ±96 to account for PXT's wider steering range. Lab versions keep the specified rotations. The MicroPython-derived versions use timed movements and separate calibrations; they are not interchangeable with the Lab versions. PXT's timed steering does not measure actual distance or chassis angle.
+## Step 5 - Test one turn
 
-### EV3 Lab adaptation — Record one action
+Replace the previous test. Mark the starting direction. Run a single left turn on a clear floor and measure the angle.
+
+```blocks
+motors.largeBC.setBrake(true)
+motors.largeBC.steer(-96, 50, 1, MoveUnit.Rotations)
+```
+
+## Step 6 - EV3 Lab — Record one action
+
+Replace the test blocks. Try one version at a time. Press and release a direction. A straight command turns the wheels twice. For turns, Lab steering of ±48 maps to ±96 in BrickCode.
 
 ```blocks
 function direction() {
@@ -75,7 +88,9 @@ drive(command, 2)
 music.playSoundEffectUntilDone(sounds.communicationGameOver)
 ```
 
-### EV3 Lab adaptation — Record five actions
+## Step 7 - EV3 Lab — Record five actions
+
+Save five directions in order. Each straight command now turns the wheels once.
 
 ```blocks
 function direction() {
@@ -130,7 +145,9 @@ for (let command of commands) {
 music.playSoundEffectUntilDone(sounds.communicationGameOver)
 ```
 
-### EV3 Lab adaptation — SatNav My Block, three actions
+## Step 8 - EV3 Lab — SatNav My Block, three actions
+
+Call satNav with 3 to record and replay three directions.
 
 ```blocks
 function direction() {
@@ -189,7 +206,9 @@ motors.largeBC.setBrake(true)
 satNav(3)
 ```
 
-### MicroPython adaptation — One action
+## Step 9 - MicroPython — One action
+
+The MicroPython adaptations use time instead of wheel rotations. Try a one-second turn or a three-second straight run. Measure the result before adjusting the speed.
 
 ```blocks
 function direction() {
@@ -237,7 +256,9 @@ music.playSoundEffectUntilDone(sounds.communicationGameOver)
 pause(2000)
 ```
 
-### MicroPython adaptation — Five actions
+## Step 10 - MicroPython — Five actions
+
+Record five directions and replay them using timed movements.
 
 ```blocks
 function direction() {
@@ -294,13 +315,13 @@ music.playSoundEffectUntilDone(sounds.communicationGameOver)
 pause(2000)
 ```
 
-## Step 6 - Test and improve
-
-Run the same route several times. For Lab variants, verify turn and straight-run rotations. For MicroPython adaptations, check a 90-degree turn and an approximately 30 cm straight run, then recalibrate speed and duration on the assembled base. Try one, three, and five recorded actions and confirm order.
-
-## Step 7 - Check your full program
+## Step 11 - Check your full program
 
 Before download, check button priority, release detection, array length, motor ports B/C, braking, sounds, pauses, rotation or time units, and the route test table. Then download and test the selected version on the EV3 model.
+
+## Step 12 - Test and improve
+
+Run the same route several times. For Lab variants, verify turn and straight-run rotations. For MicroPython adaptations, check a 90-degree turn and an approximately 30 cm straight run, then recalibrate speed and duration on the assembled base. Try one, three, and five recorded actions and confirm order.
 
 ## Source
 
