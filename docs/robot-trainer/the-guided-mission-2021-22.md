@@ -30,9 +30,9 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 Align the wheels and sensor as shown. Drive half a rotation with ``||motors:run||``, then use ``||motors:clear counters||`` on C. Both line-following loops will use this same reference.
 
-![Air Drop starting position](/static/robot-trainer/the-guided-mission-2021-22/start.jpg)
-
 #### ~ tutorialhint
+
+![Air Drop starting position](/static/robot-trainer/the-guided-mission-2021-22/start.jpg)
 
 ```blocks
 motors.largeBC.run(50, 0.5, MoveUnit.Rotations)
