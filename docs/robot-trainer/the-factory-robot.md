@@ -10,7 +10,7 @@ Design two attachments or combine earlier designs. How close can you get to the 
 
 ![The Factory Robot](/static/robot-trainer/the-factory-robot/cover.jpg)
 
-## Step 2 - Lay out the factory floor
+## Step 2 - Lay out the factory floor @unplugged
 
 [![Factory path with measurements](/static/robot-trainer/the-factory-robot/path.png)](https://education.lego.com/en-us/lessons/ev3-robot-trainer/6-the-factory-robot/)
 

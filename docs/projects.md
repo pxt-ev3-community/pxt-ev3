@@ -58,6 +58,11 @@
         "imageUrl": "/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg"
     },
     {
+        "name": "Robot Trainer",
+        "url": "/robot-trainer",
+        "imageUrl": "/static/robot-trainer/moves-and-turns/cover.jpg"
+    },
+    {
         "name": "Maker",
         "url": "/maker",
         "imageUrl": "/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-1.jpg"
@@ -78,5 +83,6 @@
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
 [Coding Activities](/coding-activities),
+[Robot Trainer](/robot-trainer),
 [Maker](/maker)
 
