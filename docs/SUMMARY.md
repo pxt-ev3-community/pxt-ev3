@@ -49,6 +49,15 @@
     * [Make It Smarter and Faster](/design-engineering/make-it-smarter)
     * [Make a System that Communicates](/design-engineering/make-it-communicate)
 
+* [Robot Trainer](/robot-trainer)
+    * [Moves and Turns](/robot-trainer/moves-and-turns)
+    * [Objects and Obstacles](/robot-trainer/objects-and-obstacles)
+    * [Grab and Release](/robot-trainer/grab-and-release)
+    * [Colors and Lines](/robot-trainer/colors-and-lines)
+    * [Angles and Patterns](/robot-trainer/angles-and-patterns)
+    * [The Factory Robot](/robot-trainer/the-factory-robot)
+    * [The Guided Mission 2021-22](/robot-trainer/the-guided-mission-2021-22)
+
 * [Maker](/maker)
     * [Make a Sound Machine](/maker/sound-machine)
     * [Make a Puppet](/maker/puppet)
