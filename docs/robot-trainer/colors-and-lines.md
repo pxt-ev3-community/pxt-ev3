@@ -20,6 +20,8 @@ A tape line connects two workstations. Can the robot stay on its edge without a 
 
 Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdb0d9e7188f73df5/5ec7bfb29b2ffb61d5c8091a/ev3-rem-driving-base.pdf) with the left motor on **B** and the right motor on **C**. Fit [Color Sensor Down](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltf0abfd3aebba904b/5ec7c0f300455b25665ae803/ev3-rem-color-sensor-down-driving-base.pdf) on **3**. Lay black tape on a pale surface.
 
+#### ~ tutorialhint
+
 ![Driving Base for Colors and Lines](/static/robot-trainer/colors-and-lines/build.png)
 
 ## Step 4 - Record two reference points

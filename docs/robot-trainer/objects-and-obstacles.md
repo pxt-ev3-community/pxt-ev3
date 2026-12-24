@@ -20,6 +20,8 @@ Can a warning get louder and faster as a box gets closer?
 
 Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdb0d9e7188f73df5/5ec7bfb29b2ffb61d5c8091a/ev3-rem-driving-base.pdf) with the left motor on **B** and the right motor on **C**. Attach the [Ultrasonic Sensor](https://education.lego.com/v3/assets/blt293eea581807678a/bltedef29b6f889ec04/5ec7bfe42de1237ddb71fd6a/ev3-ultrasonic-sensor-driving-base.pdf) on **4** and build the [Cuboid](https://education.lego.com/v3/assets/blt293eea581807678a/blte4254820c190a5cb/5ec7bfe8bda9fc0fb1cde3fd/ev3-cuboid.pdf).
 
+#### ~ tutorialhint
+
 ![Driving Base for Objects and Obstacles](/static/robot-trainer/objects-and-obstacles/build.png)
 
 ## Step 4 - Read the distance

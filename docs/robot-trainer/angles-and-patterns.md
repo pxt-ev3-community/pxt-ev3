@@ -20,6 +20,8 @@ How can the Driving Base make the same turn even when the wheels slip?
 
 Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdb0d9e7188f73df5/5ec7bfb29b2ffb61d5c8091a/ev3-rem-driving-base.pdf) with the left motor on **B** and the right motor on **C**. Connect the [Gyro Sensor](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt51ab0df04cfb5661/5ec7c14c1df2000f9ba978ef/ev3-gyro-sensor-driving-base.pdf) to **2**. Keep the robot still at startup and during each gyro reset.
 
+#### ~ tutorialhint
+
 ![Driving Base for Angles and Patterns](/static/robot-trainer/angles-and-patterns/build.png)
 
 ## Step 4 - Measure a pivot

@@ -20,6 +20,8 @@ How can the factory team predict where the robot will stop? Compare time, wheel 
 
 Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdb0d9e7188f73df5/5ec7bfb29b2ffb61d5c8091a/ev3-rem-driving-base.pdf) with the left motor on **B** and the right motor on **C**. Mark the front axle position on a clear floor.
 
+#### ~ tutorialhint
+
 ![Driving Base for Moves and Turns](/static/robot-trainer/moves-and-turns/build.png)
 
 ## Step 4 - Compare distances
