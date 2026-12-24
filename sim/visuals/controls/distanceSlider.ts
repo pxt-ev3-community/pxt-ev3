@@ -32,7 +32,7 @@ namespace pxsim.visuals {
         }
 
         private getMaxValue() {
-            return 250; // cm
+            return this.state.getDeviceType() === DAL.DEVICE_TYPE_NXT_ULTRASONIC ? 255 : 250; // cm
         }
 
         updateState() {
