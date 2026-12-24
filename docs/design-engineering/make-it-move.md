@@ -22,14 +22,14 @@ Keep the original Toddle Bot mechanism and the existing [Toddle Bot building ins
 
 The saved Toddle Bot program starts after the EV3 center button is pressed, runs Large motor D at −100% for 30 seconds, stops all motors, and shows the fixed `30cm` label. The label is not a measured distance.
 
-### Stage 1 - Check the direction of D with a brief pulse while the walking mechanism is raised.
+## Step 5 - Check the direction of D with a brief pulse while the walking mechanism is raised.
 
 ```blocks
 let walkingMotor = motors.largeD
 walkingMotor.run(-100, 500, MoveUnit.MilliSeconds)
 ```
 
-### Stage 2 - Check the Enter trigger and text output before running the full timed movement.
+## Step 6 - Check the Enter trigger and text output before running the full timed movement.
 
 ```blocks
 brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
@@ -37,7 +37,7 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -51,14 +51,16 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 })
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Download the program to the EV3 Brick and press the center button. Measure how far the robot actually moved; the displayed `30cm` is the target label from the original sample, not a sensor measurement. Check that no wheel is driving the robot. Record one successful feature and one change to try next.
 
-## Step 7 - Review and share
+## Step 9 - Review and share
 
 Trace the movement from motor D through the mechanism to the floor. Does the robot move at least 30 cm, and how did you measure it? Try making it move more slowly, quickly, or farther. Share a short performance video, deconstruction photo guide, or a commented block image.
 
 ### Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move Without Wheels*.
 
 [Archived LEGO EV3 Design Engineering Projects PDF, page 28](https://le-www-live-s.legocdn.com/ev3/dep/1.0/MakeItMove_WithoutWheels.pdf#page=28). The archived PDF describes a Walker Bot; this page preserves the separate Toddle Bot example from upstream BrickCode.

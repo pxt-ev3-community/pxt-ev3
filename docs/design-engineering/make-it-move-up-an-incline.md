@@ -16,18 +16,20 @@ Build the Gear Bot with Large motors on B and C. Check that positive drive runs 
 
 **Connections:** Use Large motors **B and C** as the paired drive; no sensors are used.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltd0e9708db63579aa/5ec7ef040482bd7de69481e8/gear-bot-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Gear Bot drives B+C straight at +100% for 13 rotations with braking. Although the lesson text mentions seconds, the archived EV3 Lab program specifies rotations.
 
-### Stage 1 - Check the forward direction with one slow rotation on level ground.
+## Step 5 - Check the forward direction with one slow rotation on level ground.
 
 ```blocks
 let drive = motors.largeBC
 drive.run(35, 1, MoveUnit.Rotations)
 ```
 
-### Stage 2 - Add braking and compare a short climb with level movement before increasing the speed.
+## Step 6 - Add braking and compare a short climb with level movement before increasing the speed.
 
 ```blocks
 let drive = motors.largeBC
@@ -35,7 +37,7 @@ drive.setBrake(true)
 drive.run(60, 2, MoveUnit.Rotations)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -45,7 +47,7 @@ drive.setBrake(true)
 drive.run(100, 13, MoveUnit.Rotations)
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

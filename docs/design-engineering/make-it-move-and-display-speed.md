@@ -16,11 +16,13 @@ Build a two-motor Speed Bot with Large motors on B and C. Keep both wheels the s
 
 **Connections:** Use Large motors **B and C** for the drive. Motor **C** is the single-motor encoder used for the distance calculation. Timer 1 measures elapsed seconds.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt6b342666e748e5fa/5ec7ee4eadecb845b74f4c01/speed-bot-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Speed Bot chooses 3–6 rotations, drives B+C at 100% with braking, and calculates average speed from motor C's turns, the 5.6 cm wheel diameter, and elapsed time. It rounds to a whole number and displays cm/s.
 
-### Stage 1 - Reset motor C's encoder and run one revolution. Check that the reported angle is close to 360°.
+## Step 5 - Reset motor C's encoder and run one revolution. Check that the reported angle is close to 360°.
 
 ```blocks
 let wheel = motors.largeC
@@ -29,7 +31,7 @@ wheel.run(30, 1, MoveUnit.Rotations)
 brick.printValue("deg", wheel.angle(), 1)
 ```
 
-### Stage 2 - Time one revolution of the paired drive and display the measured seconds.
+## Step 6 - Time one revolution of the paired drive and display the measured seconds.
 
 ```blocks
 let drive = motors.largeBC
@@ -38,7 +40,7 @@ drive.run(50, 1, MoveUnit.Rotations)
 brick.printValue("s", control.timer1.seconds(), 1)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -58,7 +60,7 @@ brick.printString("" + speed + " cm/s", 3, 3, FontSize.Medium)
 pause(2000)
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

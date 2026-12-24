@@ -16,11 +16,13 @@ Build the Anglerfish mouth on Medium motor A. Aim Color 2 at the red food token 
 
 **Connections:** Use Medium motor **A** for the jaw, Color sensor **input 2** for red food, Ultrasonic sensor **input 3** inside the mouth, and Gyro sensor **input 4** to detect movement.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdd4432eda451bdd1/5ec7f0faf8b8c35280dbd096/anglerfish-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Anglerfish checks for red food once per second. On red, it opens A, waits until food is within 4 cm, closes the jaw, crunches, and pauses. Without red, it shows orange pulse. When gyro rate reaches zero, the fish shows Knocked Out, flashes red, plays Blip 3, and stops.
 
-### Stage 1 - Check the gyro rate while still and while gently rocking the model.
+## Step 5 - Check the gyro rate while still and while gently rocking the model.
 
 ```blocks
 sensors.gyro4.reset()
@@ -30,7 +32,7 @@ forever(function () {
 })
 ```
 
-### Stage 2 - Test red detection on Color 2 and the under-4 cm mouth condition on Ultrasonic 3.
+## Step 6 - Test red detection on Color 2 and the under-4 cm mouth condition on Ultrasonic 3.
 
 ```blocks
 pauseUntil(() => sensors.color2.color() == ColorSensorColor.Red)
@@ -39,7 +41,7 @@ pauseUntil(() => sensors.ultrasonic3.distance() < 4)
 brick.setStatusLight(StatusLight.OrangePulse)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -72,7 +74,7 @@ pause(1000)
 brick.setStatusLight(StatusLight.Off)
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

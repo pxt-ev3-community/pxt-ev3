@@ -16,11 +16,13 @@ Build the Ball Conveyor with a motorized conveyor on A and a 20° gate on D. Pos
 
 **Connections:** Use Large motor **A** for the conveyor, Medium motor **D** for the gate, Color sensor **input 3** for the entry tile, and Touch sensor **input 4** for ball arrival.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blte4f7e1319ea93b35/5ec7f197a8bb8c02ad277afc/ball-conveyor-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Ball Conveyor waits for reflected light ≥3%, moves the conveyor A by 450°, and waits for Touch 4. A random route selects a green, orange, or red result. Gate D shifts 20° in opposite orders for two routes; the third route plays a ratchet. The conveyor returns after each cycle.
 
-### Stage 1 - Read reflected light on Color 3 to distinguish an empty entry from a ball tile.
+## Step 5 - Read reflected light on Color 3 to distinguish an empty entry from a ball tile.
 
 ```blocks
 forever(function () {
@@ -29,7 +31,7 @@ forever(function () {
 })
 ```
 
-### Stage 2 - Test the 450° conveyor movement and return, then confirm Touch 4 marks the ball's arrival.
+## Step 6 - Test the 450° conveyor movement and return, then confirm Touch 4 marks the ball's arrival.
 
 ```blocks
 let conveyor = motors.largeA
@@ -39,7 +41,7 @@ pauseUntil(() => sensors.touch4.isPressed())
 conveyor.run(30, 450, MoveUnit.Degrees)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -76,7 +78,7 @@ forever(function () {
 })
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

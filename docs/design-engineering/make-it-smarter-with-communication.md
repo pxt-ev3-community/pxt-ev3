@@ -16,11 +16,13 @@ Build the Gorilla with two arms driven by A and D. Point Ultrasonic 4 toward the
 
 **Connections:** Use Large motors **A and D**, Touch sensor **input 1**, Color sensor **input 3**, and Ultrasonic sensor **input 4**. The EV3 Lab version uses all four; the saved BrickCode example uses ultrasonic and color.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3b89ca62aa7580f7/5ec7f0a459887152794248b2/gorilla-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Gorilla snores while waiting for a hand closer than 4 cm, raises arm A, waits for Touch 1, roars, and lowers A. It performs two arm/hand motion beats, waits for yellow on Color 3, then moves D down and A through two waves. The saved BrickCode path-following example is kept separately from this archived EV3 Lab interaction.
 
-### Stage 1 - Wait until a hand is close to Ultrasonic 4, then raise arm A.
+## Step 5 - Wait until a hand is close to Ultrasonic 4, then raise arm A.
 
 ```blocks
 let armA = motors.largeA
@@ -28,14 +30,14 @@ pauseUntil(() => sensors.ultrasonic4.distance() < 4)
 armA.run(35, 120, MoveUnit.Degrees)
 ```
 
-### Stage 2 - Add the Touch 1 bump response and test the roar before adding the rest of the gesture.
+## Step 6 - Add the Touch 1 bump response and test the roar before adding the rest of the gesture.
 
 ```blocks
 sensors.touch1.pauseUntil(ButtonEvent.Bumped)
 music.playSoundEffectUntilDone(sounds.animalsTRexRoar)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -84,7 +86,7 @@ for (let wave = 0; wave < 2; wave++) {
 }
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

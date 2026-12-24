@@ -28,11 +28,13 @@ Build the Track Rover with EV3 frames, two mirrored track assemblies, and Color 
 
 **Connections:** Use Large motors **B and C** for the tracks and Color sensor **input 3** to follow a line and detect green and red markers.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt8253ab6c6dc4fb26/5ec7f368401560610eb7c56a/track-rover-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 The Track Rover follows a path: white drives C at −100% while B stops; black and other colors drive B at −100% while C stops. At green or red it stops, plays the matching sound, waits one second, then drives until the sensor sees white or no color. The saved upstream BrickCode sample is retained as a distinct variant.
 
-### Stage 1 - Check Color 3 readings on black, white, green, and red before moving.
+## Step 5 - Check Color 3 readings on black, white, green, and red before moving.
 
 ```blocks
 forever(function () {
@@ -41,7 +43,7 @@ forever(function () {
 })
 ```
 
-### Stage 2 - Test edge following slowly with white and non-white responses before adding marker sounds.
+## Step 6 - Test edge following slowly with white and non-white responses before adding marker sounds.
 
 ```blocks
 let leftTrack = motors.largeB
@@ -58,7 +60,7 @@ forever(function () {
 })
 ```
 
-### Archived LEGO EV3 Lab solution
+## Step 7 - Archived LEGO EV3 Lab solution
 
 This is the archived EV3 Lab behavior and uses the ports listed above. It is a separate version from the saved BrickCode example.
 
@@ -96,7 +98,7 @@ forever(function () {
 })
 ```
 
-## Step 5 - Check your full program
+## Step 8 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -120,11 +122,11 @@ forever(function () {
 })
 ```
 
-## Step 7 - Download and test
+## Step 9 - Download and test
 
 Put the rover on the path, click **Download**, and start the program on the EV3 Brick. Check that it follows the route and reports green and red once each. If it misses a checkpoint, lower the speed or make the color mark wider. If it turns away from the line, reverse the relevant motor direction.
 
-## Step 8 - Review and communicate
+## Step 10 - Review and communicate
 
 Describe what each subsystem does: movement, sensing, and reporting. Record the finished rover and explain how the program communicates its position. Make a photo guide by removing the model in reverse order or share a commented image of the blocks.
 

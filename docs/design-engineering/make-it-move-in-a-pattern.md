@@ -16,18 +16,20 @@ Build Plot Bot with a pen fixed to the frame and Large motors on B and C. Raise 
 
 **Connections:** Use Large motors **B and C** for the drive. Their individual encoders are cleared before the pattern. The reversed mounting makes negative speed the forward direction.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta6bf2d2516b6309c/5ec7ef635a704c3e9ae133dc/plot-bot-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Plot Bot clears both encoders and repeats three sides. Each side drives forward at −75% for one rotation, pauses 250 ms, turns with steering −200 at +100% for 270° of motor travel, and pauses again. Braking keeps each endpoint in place.
 
-### Stage 1 - Draw one straight segment, checking the drive direction without the pen first.
+## Step 5 - Draw one straight segment, checking the drive direction without the pen first.
 
 ```blocks
 let drive = motors.largeBC
 drive.run(-75, 1, MoveUnit.Rotations)
 ```
 
-### Stage 2 - Add a quarter-turn motor movement and short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
+## Step 6 - Add a quarter-turn motor movement and short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
 
 ```blocks
 let drive = motors.largeBC
@@ -38,7 +40,7 @@ drive.steer(-200, 100, 270, MoveUnit.Degrees)
 pause(250)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -57,7 +59,7 @@ for (let side = 0; side < 3; side++) {
 }
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

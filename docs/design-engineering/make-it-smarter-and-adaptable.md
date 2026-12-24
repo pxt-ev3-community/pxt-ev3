@@ -16,11 +16,13 @@ Build the Flower jaw on Medium motor A. Mount Color 3 so it measures ambient lig
 
 **Connections:** Use Medium motor **A** for the jaw, Color sensor **input 3** in ambient-light mode, and Touch sensor **input 1** for a bump.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt34e03e40d16bec30/5ec7f0476b79b57b4beaeae9/flower-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Flower opens when ambient light exceeds 67%, waits for Touch 1, closes quickly, opens again, then waits until light is at or below 67% and closes slowly. Each movement uses motor A with braking; this is a one-shot sequence.
 
-### Stage 1 - Measure ambient light on Color 3 without switching to reflected-light mode.
+## Step 5 - Measure ambient light on Color 3 without switching to reflected-light mode.
 
 ```blocks
 forever(function () {
@@ -29,7 +31,7 @@ forever(function () {
 })
 ```
 
-### Stage 2 - Test opening above the light threshold, then check the close movement with a short Touch 1 bump.
+## Step 6 - Test opening above the light threshold, then check the close movement with a short Touch 1 bump.
 
 ```blocks
 let jaw = motors.mediumA
@@ -40,7 +42,7 @@ sensors.touch1.pauseUntil(ButtonEvent.Bumped)
 jaw.run(50, 130, MoveUnit.Degrees)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -58,7 +60,7 @@ pauseUntil(() => sensors.color3.light(LightIntensityMode.Ambient) <= 67)
 jaw.run(5, 130, MoveUnit.Degrees)
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

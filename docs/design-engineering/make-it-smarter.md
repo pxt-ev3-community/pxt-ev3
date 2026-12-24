@@ -20,11 +20,13 @@ Build the Insect with an EV3 frame, Leg 2, and four Leg 3 assemblies. Mirror the
 
 **Connections:** Use Large motors **A and D**, Ultrasonic sensor on **input 4**, and Touch sensor on **input 1**. The saved BrickCode sample below uses the ultrasonic event only; the archived EV3 Lab version also uses Touch 1.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3b9cfb09dd7d5b68/5ec7eff98f512b0f851f6c82/insect-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 The saved BrickCode sample waits for an object-detected event on Ultrasonic 4, runs A and D in opposite directions for 1.5 seconds, reverses for 1.5 seconds, stops, and chirps. The archived EV3 Lab variant is separate: it wanders until distance is under 15 cm, then approaches until Touch 1 is pressed and plays the insect chirp.
 
-### Stage 1 - Watch distance on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
+## Step 5 - Watch distance on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
 
 ```blocks
 forever(function () {
@@ -33,7 +35,7 @@ forever(function () {
 })
 ```
 
-### Stage 2 - On a raised stand, check the first A/D wandering movement and confirm the two motor signs.
+## Step 6 - On a raised stand, check the first A/D wandering movement and confirm the two motor signs.
 
 ```blocks
 let drive = motors.largeAD
@@ -42,7 +44,7 @@ drive.tank(50, -50, 3000, MoveUnit.MilliSeconds)
 pause(250)
 ```
 
-### Archived LEGO EV3 Lab solution
+## Step 7 - Archived LEGO EV3 Lab solution
 
 This is the archived EV3 Lab behavior and uses the ports listed above. It is a separate version from the saved BrickCode example.
 
@@ -81,7 +83,7 @@ music.setVolume(100)
 music.playSoundEffectUntilDone(sounds.animalsInsectChirp)
 ```
 
-## Step 5 - Check your full program
+## Step 8 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -98,11 +100,11 @@ forever(function () {
 })
 ```
 
-## Step 7 - Download and test
+## Step 9 - Download and test
 
 Place the insect on a clear test area. Start the program, then bring a safe object in front of input 4. Record whether it detects the object, performs both pivot phases, chirps, and stops. Keep the test area clear of hands and loose cables. If the sensor does not react, confirm port 4 and check that the sensor faces forward.
 
-## Step 8 - Review and improve
+## Step 10 - Review and improve
 
 Describe one part of the design that worked and one change you made. Does the insect respond clearly when an object is detected? Try a different leg arrangement, threshold distance, or pivot duration. Explain the change in a short video, a deconstruction photo guide, or a commented program image.
 

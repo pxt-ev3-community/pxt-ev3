@@ -20,14 +20,14 @@ Use the official [Pen Arm building instructions](https://assets.education.lego.c
 
 Pen Arm checks for blue or white paper, waits for Touch 4, resets Gyro 2, then makes four 15° turns with pen movements between them to draw the pattern. It finishes with a −90° relative return turn while the pen is raised.
 
-### Stage 1 - Wait for blue or white paper on Color 3 and show the green ready state.
+## Step 5 - Wait for blue or white paper on Color 3 and show the green ready state.
 
 ```blocks
 pauseUntil(() => sensors.color3.color() == ColorSensorColor.Blue || sensors.color3.color() == ColorSensorColor.White)
 brick.setStatusLight(StatusLight.Green)
 ```
 
-### Stage 2 - With the pen lifted, test one 15° relative turn using Gyro 2.
+## Step 6 - With the pen lifted, test one 15° relative turn using Gyro 2.
 
 ```blocks
 let turntable = motors.largeB
@@ -39,7 +39,7 @@ pauseUntil(() => Math.abs(sensors.gyro2.angle() - startAngle) >= 15)
 turntable.stop()
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -90,7 +90,7 @@ forever(function () {
 })
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

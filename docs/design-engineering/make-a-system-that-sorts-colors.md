@@ -16,11 +16,13 @@ Build the sorter with the pusher on A and the drive on B/C. Mount Color 3 over t
 
 **Connections:** Use Large motors **B and C** for travel, Medium motor **A** for the pusher, Color sensor **input 3**, and Ultrasonic sensor **input 4** for distance to the wall.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltf4e8fd4e006765fa/5ec7f3141df2000f9ba9804a/sorter-bot-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Sorter Bot checks up to five tiles. Blue travels to 35 cm, yellow to 20 cm, and red to 50 cm before the pusher advances 360° and the robot returns to 10 cm. Green stays in place; no tile shows Stop 1 and exits. The XML uses ±20% travel for all three routes.
 
-### Stage 1 - Read Ultrasonic 4 near the wall and mark the 10, 20, 35, and 50 cm positions.
+## Step 5 - Read Ultrasonic 4 near the wall and mark the 10, 20, 35, and 50 cm positions.
 
 ```blocks
 forever(function () {
@@ -29,7 +31,7 @@ forever(function () {
 })
 ```
 
-### Stage 2 - Test one 360° pusher stroke on motor A independently of the drive.
+## Step 6 - Test one 360° pusher stroke on motor A independently of the drive.
 
 ```blocks
 let pusher = motors.mediumA
@@ -37,7 +39,7 @@ pusher.setBrake(true)
 pusher.run(50, 360, MoveUnit.Degrees)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -90,7 +92,7 @@ for (let item = 0; item < 5; item++) {
 }
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

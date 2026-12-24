@@ -20,7 +20,7 @@ Use the official [Pick and Place building instructions](https://assets.education
 
 Pick and Place repeatedly homes B, closes C for 500 ms, turns B until Gyro 2 reaches −45°, then opens C. In parallel, ambient light under 10% on Color 3 stops both motors and prevents another cycle.
 
-### Stage 1 - Without a Cuboid, test the B turntable until it reaches the Touch 4 home stop.
+## Step 5 - Without a Cuboid, test the B turntable until it reaches the Touch 4 home stop.
 
 ```blocks
 let turntable = motors.largeB
@@ -30,7 +30,7 @@ pauseUntil(() => sensors.touch4.isPressed())
 turntable.stop()
 ```
 
-### Stage 2 - Reset Gyro 2 while stationary and test turning until it reaches −45°.
+## Step 6 - Reset Gyro 2 while stationary and test turning until it reaches −45°.
 
 ```blocks
 let turntable = motors.largeB
@@ -41,7 +41,7 @@ pauseUntil(() => sensors.gyro2.angle() <= -45)
 turntable.stop()
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -87,7 +87,7 @@ while (!stopped) {
 }
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 

@@ -16,11 +16,13 @@ Build the Turtle sensor model with the Gyro on input 2. Keep the model still whi
 
 **Connections:** Use **Gyro sensor on input 2**. The program does not control motors.
 
+[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt5b9c83c465c513c1/5ec7efb15988715279424878/turtle-bi.pdf?locale=en-us)
+
 ## Step 4 - Program the behavior
 
 Turtle uses gyro angle bands to select light, eyes, and sound: above 45° awake/green, 0–45° love/green pulse, below −45° dizzy/red pulse, and −45–0° awake/orange. It sleeps and snores until the first turn, then checks again once per second.
 
-### Stage 1 - Reset the gyro while still and watch the sign of its angle during a slow turn.
+## Step 5 - Reset the gyro while still and watch the sign of its angle during a slow turn.
 
 ```blocks
 sensors.gyro2.reset()
@@ -30,7 +32,7 @@ forever(function () {
 })
 ```
 
-### Stage 2 - Add the sleeping state and wait for the first nonzero angle before showing the wake response.
+## Step 6 - Add the sleeping state and wait for the first nonzero angle before showing the wake response.
 
 ```blocks
 sensors.gyro2.reset()
@@ -40,7 +42,7 @@ pauseUntil(() => sensors.gyro2.angle() != 0)
 brick.setStatusLight(StatusLight.Orange)
 ```
 
-## Step 5 - Check your full program
+## Step 7 - Check your full program
 
 Compare the block connections and parameters with this complete program before downloading.
 
@@ -78,7 +80,7 @@ forever(function () {
 })
 ```
 
-## Step 6 - Download and test
+## Step 8 - Download and test
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
