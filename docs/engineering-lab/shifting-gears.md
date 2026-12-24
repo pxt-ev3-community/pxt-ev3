@@ -17,7 +17,7 @@ Open the [Shifting Gears lesson](https://education.lego.com/en-us/lessons/ev3-en
 Build the Geared Vehicle using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta07b9100589b8cd5/5fe32afaed4a5c0f8defef4e/en-gb_7d5bdfa8-82f9-48a8-b609-fe69d1c8b4ff.pdf?locale=en-us). Connect the **large motor to A** and the ultrasonic sensor to **port 4**. Set the sensor square to a wall, at least 10 cm away, with the vehicle pointed away from it. Use a flat course.
 ## Step 4 - Wait for the operator
 
-Show a prompt and wait for the EV3 center button press, then its release. Reset the motor A encoder and clear the display to begin a clean trial.
+Use ``||brick:show string||`` to show a prompt. Add ``||brick:pause until enter pressed||``, then another button wait for its release. Use ``||motors:reset motor||`` to reset the motor A encoder and clear the display to begin a clean trial.
 
 ```blocks
 motors.largeA.setBrake(true)
@@ -31,7 +31,7 @@ forever(() => {
 ```
 ## Step 5 - Measure the drive
 
-Reset the timer, read the starting distance in centimetres, drive motor A one rotation at −25%, then read elapsed seconds and the new sensor distance.
+Use ``||control:timer 1 reset||``, then ``||sensors:ultrasonic distance||`` to read the starting distance in centimetres. Use ``||motors:run||`` to drive motor A one rotation at −25%, then read elapsed seconds and the new sensor distance.
 
 ```blocks
 motors.largeA.setBrake(true)
@@ -50,7 +50,7 @@ forever(() => {
 ```
 ## Step 6 - Calculate and display the results
 
-Subtract initial from final distance. Convert centimetres to metres and divide by elapsed seconds for vehicle speed. Divide motor encoder turns by seconds for motor revolutions per second; display distance, speed and motor rev/s.
+Subtract initial from final distance. Convert centimetres to metres and divide by elapsed seconds for vehicle speed. Read ``||motors:motor angle||``, convert the encoder reading to turns and divide by seconds for motor revolutions per second; use ``||brick:show value||`` to display distance, speed and motor rev/s.
 
 ```blocks
 motors.largeA.setBrake(true)

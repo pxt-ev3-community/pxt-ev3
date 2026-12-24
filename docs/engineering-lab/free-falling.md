@@ -17,7 +17,7 @@ Open the [Free Falling lesson](https://education.lego.com/en-us/lessons/ev3-engi
 Build the Drop Tower using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt2dabb79cdf91ccbb/5ec7bb092bcd084408602e6a/49.pdf). Connect the **large motor to A**, the start touch sensor to **port 1**, and the landing touch sensor to **port 4**. Keep the prescribed drop height at **0.5 m** and ensure the landing switch is free before each run.
 ## Step 4 - Find the closed position of the arm
 
-Home the arm with motor A at +15% raw power until it stalls. Stop if the bounded homing wait expires. Back off 2° at 50% regulated speed and reset the encoder so the closed position is zero.
+Use ``||motors:run||`` to home the arm with motor A at +15% raw power. Use ``||loops:pause until||`` to wait until it stalls. Stop if the bounded homing wait expires. Back off 2° at 50% regulated speed and use ``||motors:reset motor||`` to reset the encoder so the closed position is zero.
 
 ```blocks
 brick.printString("Resetting arm", 1)
@@ -40,7 +40,7 @@ motors.largeA.reset()
 ```
 ## Step 5 - Release the ball
 
-Wait until both the landing and start switches are released. On start-sensor press, open the arm by 70° at −100% only if its position is above −5°.
+Use ``||loops:pause until||`` to wait until both the landing and start switches are released. After ``||sensors:pause until touch||`` detects the start-sensor press, open the arm by 70° at −100% only if its position is above −5°.
 
 ```blocks
 brick.printString("Resetting arm", 1)
@@ -74,7 +74,7 @@ forever(() => {
 ```
 ## Step 6 - Time the fall
 
-Wait until the encoder passes −29° before starting the timer. Stop timing when touch sensor 4 registers the landing. Keep the result in seconds and use bounded waits if the motion or contact does not happen.
+Use ``||loops:while||`` to wait until the encoder passes −29° before starting the timer with ``||control:timer 1 reset||``. Stop timing when touch sensor 4 registers the landing. Read ``||control:timer 1 seconds||`` to keep the result in seconds and use bounded waits if the motion or contact does not happen.
 
 ```blocks
 brick.printString("Resetting arm", 1)
@@ -125,7 +125,7 @@ forever(() => {
 ```
 ## Step 7 - Accept the measurement and close the arm
 
-Accept a drop only when a landing time was recorded and 2 × 0.5 ÷ time² is greater than 8 m/s². Show the time for valid drops. Stop the opening motion and return only as far as the measured open angle, up to 70°.
+Use ``||logic:if then else||`` to accept a drop only when a landing time was recorded and 2 × 0.5 ÷ time² is greater than 8 m/s². Use ``||brick:show value||`` to show the time for valid drops. Stop the opening motion and return only as far as the measured open angle, up to 70°.
 
 ```blocks
 brick.printString("Resetting arm", 1)

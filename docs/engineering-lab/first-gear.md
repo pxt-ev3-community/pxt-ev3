@@ -17,14 +17,14 @@ Open the [First Gear lesson](https://education.lego.com/en-us/lessons/ev3-engine
 Build the Gear Model using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3b554bc60229eafa/5fe32b1ee9a7f30f9488b1e9/en-gb_e4c28884-19c4-4d48-805a-c026a4fd927c.pdf?locale=en-us). On PDF step 28 (page 30), connect both **large motors to B+C**. Start both pointers upright and make sure they can move freely.
 ## Step 4 - Hold the pointers when the motors stop
 
-Enable the brake on both large motors so the pointers hold their final position instead of coasting.
+Use ``||motors:set brake||`` to enable the brake on both large motors so the pointers hold their final position instead of coasting.
 
 ```blocks
 motors.largeBC.setBrake(true)
 ```
 ## Step 5 - Run both motors together
 
-Run B and C together at 15% for one motor rotation. Watch the left pointer directly driven by the motor, then compare the geared right pointer.
+Use ``||motors:tank motors||`` to run B and C together at 15% for one motor rotation. Watch the left pointer directly driven by the motor, then compare the geared right pointer.
 
 ```blocks
 motors.largeBC.setBrake(true)

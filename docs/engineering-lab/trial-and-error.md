@@ -17,7 +17,7 @@ Can the Bevel Bot travel 100 cm when you calculate the wheel turns from its gear
 Build the [Bevel Bot](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt9404b871f09ad3ee/5fe32ac6055e9c0f68189411/en-gb_6d552435-1a52-4fdc-93a5-dd66f0e25669.pdf?locale=en-us). Connect its **medium motor to port A**. The driven wheel is **3 cm** in diameter; the gear train makes **20 motor turns for 12 wheel turns**. Measure travel from the driven wheel, not the support wheels.
 ## Step 4 - Calculate motor rotations
 
-Set the wheel diameter to 3 cm and gear ratio to 20 ÷ 12. Calculate 100 ÷ (diameter × 3.14) × gear ratio; this gives about 17.69 motor rotations.
+Use ``||variables:set||`` blocks to set the wheel diameter to 3 cm and gear ratio to 20 ÷ 12. Calculate 100 ÷ (diameter × 3.14) × gear ratio; this gives about 17.69 motor rotations.
 
 ```blocks
 let diameterCm = 3
@@ -26,7 +26,7 @@ let targetRotations = 100 / (diameterCm * 3.14) * gearRatio
 ```
 ## Step 5 - Reset the encoder and drive
 
-Turn braking on, reset motor A encoder, then run motor A counterclockwise at 100% for the calculated number of rotations.
+Use ``||motors:set brake||``, ``||motors:reset motor||`` and ``||motors:run||`` to turn braking on, reset motor A encoder, then run motor A counterclockwise at 100% for the calculated number of rotations.
 
 ```blocks
 let diameterCm = 3
@@ -38,7 +38,7 @@ motors.mediumA.run(-100, targetRotations, MoveUnit.Rotations)
 ```
 ## Step 6 - Show the predicted and measured values
 
-After the motor stops, convert signed encoder degrees to turns by dividing by −360. Estimate ground distance as motor turns × wheel circumference ÷ gear ratio. Display target turns, actual turns and estimated centimetres.
+After the motor stops, read ``||motors:motor angle||`` and convert signed encoder degrees to turns by dividing by −360. Estimate ground distance as motor turns × wheel circumference ÷ gear ratio. Use ``||brick:show value||`` to display target turns, actual turns and estimated centimetres.
 
 ```blocks
 let diameterCm = 3

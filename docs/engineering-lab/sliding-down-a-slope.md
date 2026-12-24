@@ -17,7 +17,7 @@ Open the [Sliding Down a Slope lesson](https://education.lego.com/en-us/lessons/
 Build the Tilting Platform using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltee3a83f32ee5d76a/5ec7baa0401560610eb7bce8/47.pdf). Connect the **medium motor to A**, the operator touch sensor to **port 1**, the gyro to **port 2**, and the homing/limit touch sensor to **port 4**. Start with the ramp level and keep the travel clear.
 ## Step 4 - Home the tilting platform
 
-Drive motor A counterclockwise at 40% until touch sensor 4 releases, then clockwise at 40% until it presses. Move another 90 motor degrees, let the platform settle for one second, zero the gyro while level, then reset the motor encoder.
+Use ``||motors:run||`` to drive motor A counterclockwise at 40%. Use ``||loops:pause until||`` to wait for touch sensor 4 to release, then drive clockwise at 40% until it presses. Move another 90 motor degrees, let the platform settle for one second, then use ``||sensors:reset gyro||`` to zero the gyro while level and reset the motor encoder.
 
 ```blocks
 brick.printString("Resetting ramp", 1)
@@ -47,7 +47,7 @@ motors.mediumA.reset()
 ```
 ## Step 5 - Start raising the ramp
 
-Wait for touch sensor 1 to be pressed and released. Raise the platform slowly at −7% and show the current absolute gyro angle while it moves.
+Use ``||sensors:pause until touch||`` to wait for touch sensor 1 to be pressed and released. Use ``||motors:run||`` to raise the platform slowly at −7% and show the current absolute gyro angle while it moves.
 
 ```blocks
 brick.printString("Resetting ramp", 1)
@@ -84,7 +84,7 @@ motors.mediumA.run(-7)
 ```
 ## Step 6 - Read the angle and stop at first slide
 
-When the object first begins to slide, press touch sensor 1. Stop the motor and keep the final absolute gyro angle visible. Do not record a trial if no slide occurred.
+When the object first begins to slide, press touch sensor 1. Use ``||sensors:gyro angle||`` to read the angle and ``||motors:stop motor||`` to stop the motor and keep the final absolute gyro angle visible. Do not record a trial if no slide occurred.
 
 ```blocks
 brick.printString("Resetting ramp", 1)
@@ -130,7 +130,7 @@ angleDegrees = Math.abs(sensors.gyro2.angle())
 ```
 ## Step 7 - Show the friction coefficient
 
-Convert the measured angle from degrees to radians before calling Math.tan. Display the absolute tangent as the dimensionless coefficient estimate. Press Enter to leave the result.
+Convert the measured angle from degrees to radians before calling Math.tan. Use ``||brick:show value||`` to display the absolute tangent as the dimensionless coefficient estimate. Press Enter to leave the result.
 
 ```blocks
 brick.printString("Resetting ramp", 1)

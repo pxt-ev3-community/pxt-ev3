@@ -17,14 +17,14 @@ How can a gear train help a robot climb a ramp? Start with the Gear Bot example,
 Build the Gear Bot using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltea7ff57f4cec0f0b/5ec7bb55f5067d7a8396be9a/gear-bot.pdf). The illustrated drive uses **large motors on B+C**. Secure the ramp and mark a repeatable start line.
 ## Step 4 - Hold the Gear Bot at the end of the run
 
-Turn braking on for both drive motors so the robot holds its position when the timed move finishes.
+Use ``||motors:set brake||`` to turn braking on for both drive motors so the robot holds its position when the timed move finishes.
 
 ```blocks
 motors.largeBC.setBrake(true)
 ```
 ## Step 5 - Drive up the ramp
 
-Drive straight forward at 100% for 13 motor rotations. The classroom example is a starting point; a different build may need another direction, gear train or distance.
+Use ``||motors:steer motors||`` to drive straight forward at 100% for 13 motor rotations. The classroom example is a starting point; a different build may need another direction, gear train or distance.
 
 ```blocks
 motors.largeBC.setBrake(true)
