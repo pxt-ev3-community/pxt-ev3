@@ -4,7 +4,7 @@
 
 Design, build, and program a machine that draws a pattern accurately and repeats it. Set measurable criteria for success and constraints for your design. Record an initial sketch and explain why it could meet the brief.
 
-Duration: 120+ min. · Level: Intermediate · Grades: 9–12 (ages 14–18)
+**Duration:** 120+ min. · **Level:** Intermediate · **Grades:** 9–12 (ages 14–18)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -211,6 +211,6 @@ Download only after checking the complete program. Use your planned test cases, 
 
 Present your design, test table, and evidence. Explain which requirements it meets consistently, where it fails, and what changed after testing.
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a CNC Drawing Machine*.
-"
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a CNC Drawing Machine](https://education.lego.com/en-us/lessons/ev3-cim/make-a-cnc-drawing-machine/).
