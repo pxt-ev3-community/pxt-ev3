@@ -14,7 +14,7 @@ Design a robotic system that moves a ball along a path with a 90-degree turn, us
 
 ## Step 3 - Build a prototype @unplugged
 
-Build the official [Ball Conveyor model instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3aac838596753e08/5ec69dc2a8bbf30466631ede/ball-conveyor-bi.pdf?locale=en-us). Use the model to explore a solution, then sketch at least one alternative mechanism that could meet the design brief.
+Build the official [Ball Conveyor model instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3aac838596753e08/5ec69dc2a8bb8c02ad274fa1/ball-conveyor-bi.pdf?locale=en-us). Use the model to explore a solution, then sketch at least one alternative mechanism that could meet the design brief.
 
 ## Step 4 - Plan a repeatable test
 
@@ -63,7 +63,19 @@ function homeBelt() {
 
 Move the belt toward the catch and wait for touch sensor S4. Stop with a fault message if the catch is not detected within eight seconds.
 
+The hint includes earlier blocks for reference. Add only the new definitions at the end.
+
 ```blocks
+function conveyorFault(message: string) {
+    motors.largeA.setBrake(true)
+    motors.largeA.stop()
+    brick.setStatusLight(StatusLight.RedFlash)
+    brick.printString(message, 1)
+    while (true) {
+        pause(1000)
+    }
+}
+
 function liftBall() {
     motors.largeA.setBrake(false)
     motors.largeA.setPauseOnRun(false)
@@ -121,28 +133,11 @@ function routeBall() {
 
 Wait for a reflected-light reading on S3, pause for the ball to settle, lift and route it, then return the belt to its starting encoder position.
 
-```blocks
-homeBelt()
-motors.mediumD.clearCounts()
-
-forever(function () {
-    while (sensors.color3.light(LightIntensityMode.Reflected) < 5) {
-        pause(10)
-    }
-    pause(500)
-    liftBall()
-    routeBall()
-    motors.largeA.setPauseOnRun(true)
-    let travel = 0 - motors.largeA.angle()
-    if (travel != 0) {
-        motors.largeA.run(25, travel, MoveUnit.Degrees)
-    }
-})
-```
+Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 
 ## Step 11 - Check your full program
 
-Compare your assembled blocks with the complete verified program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
+Compare your assembled blocks with the complete program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
 
 ```blocks
 function conveyorFault(message: string) {

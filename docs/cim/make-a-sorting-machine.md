@@ -81,7 +81,11 @@ let batch: number[] = []
 
 Read colors on S3 and save up to eight recognized items. Enter ends scanning early; waiting for the sensor to leave a recognized color prevents repeated reads of one item.
 
+The hint includes earlier blocks for reference. Add only the new definitions at the end.
+
 ```blocks
+let batch: number[] = []
+
 function isSortable(color: number) {
     return color == ColorSensorColor.Red || color == ColorSensorColor.Green || color == ColorSensorColor.Blue || color == ColorSensorColor.Yellow
 }
@@ -118,7 +122,11 @@ function scanBatch() {
 
 Move the sorter to the supplied encoder target for each saved color, then run the feed motor forward and back to eject the item.
 
+The hint includes earlier blocks for reference. Add only the new definitions at the end.
+
 ```blocks
+let batch: number[] = []
+
 function moveBelt(target: number) {
     let travel = target - motors.largeD.angle()
     if (travel != 0) {
@@ -154,22 +162,11 @@ function sortBatch() {
 
 Set volume, home the mechanisms, clear the display, scan the batch, sort each item, and wait for Enter to be released before repeating.
 
-```blocks
-music.setVolume(100)
-forever(function () {
-    homeSorter()
-    brick.clearScreen()
-    scanBatch()
-    sortBatch()
-    while (brick.buttonEnter.isPressed()) {
-        pause(10)
-    }
-})
-```
+Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 
 ## Step 12 - Check your full program
 
-Compare your assembled blocks with the complete verified program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
+Compare your assembled blocks with the complete program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
 
 ```blocks
 let batch: number[] = []

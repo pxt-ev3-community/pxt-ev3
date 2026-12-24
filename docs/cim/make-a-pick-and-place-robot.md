@@ -76,9 +76,19 @@ function homeBase() {
 
 ## Step 8 - Open and close the gripper
 
-Close motor A until it stalls, using a timeout to detect a missing object or jam. Open to the encoder target before a pickup.
+Close motor A until it stalls, using a timeout if the motor fails to stall. Open to the encoder target before a pickup.
+
+The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
 ```blocks
+function armFault(message: string) {
+    brick.setStatusLight(StatusLight.RedFlash)
+    brick.printString(message, 1)
+    while (true) {
+        pause(1000)
+    }
+}
+
 function closeGripper(brake: boolean) {
     motors.mediumA.setBrake(brake)
     motors.mediumA.setRegulated(false)
@@ -136,7 +146,63 @@ function moveElbow(target: number, brake: boolean) {
 
 Move to the selected pickup position, lower the elbow, close the gripper, raise the arm, then move to the drop-off target and release.
 
+The hint includes earlier blocks for reference. Add only the new definitions at the end.
+
 ```blocks
+function armFault(message: string) {
+    brick.setStatusLight(StatusLight.RedFlash)
+    brick.printString(message, 1)
+    while (true) {
+        pause(1000)
+    }
+}
+
+function closeGripper(brake: boolean) {
+    motors.mediumA.setBrake(brake)
+    motors.mediumA.setRegulated(false)
+    control.timer1.reset()
+    motors.mediumA.run(25)
+    motors.mediumA.pauseUntilStalled(2500)
+    motors.mediumA.stop()
+    if (control.timer1.millis() >= 2500) {
+        armFault("CHECK GRIPPER A")
+    }
+    motors.mediumA.setRegulated(true)
+}
+
+function openGripper() {
+    motors.mediumA.setBrake(false)
+    let travel = -90 - motors.mediumA.angle()
+    if (travel != 0) {
+        motors.mediumA.run(13, travel, MoveUnit.Degrees)
+    }
+}
+
+function moveBase(target: number) {
+    let travel = target * 3 - motors.largeC.angle()
+    if (travel != 0) {
+        let speed = 18
+        if (travel < 0) {
+            speed = -18
+        }
+        let phase = Math.min(45, Math.floor(Math.abs(travel) / 3))
+        motors.largeC.ramp(speed, Math.abs(travel) - 2 * phase, MoveUnit.Degrees, phase, phase)
+    }
+}
+
+function moveElbow(target: number, brake: boolean) {
+    motors.largeB.setBrake(brake)
+    let travel = target * 5 - motors.largeB.angle()
+    if (travel != 0) {
+        let speed = 30
+        if (travel < 0) {
+            speed = -30
+        }
+        let phase = Math.min(75, Math.floor(Math.abs(travel) / 3))
+        motors.largeB.ramp(speed, Math.abs(travel) - 2 * phase, MoveUnit.Degrees, phase, phase)
+    }
+}
+
 function pickUp(position: number) {
     moveBase(position)
     moveElbow(-45, false)
@@ -156,42 +222,11 @@ function dropOff() {
 
 Brick Up and Down select the pickup position. Enter confirms the selection; the program then performs the pickup and drop-off sequence.
 
-```blocks
-homeElbow()
-homeBase()
-closeGripper(false)
-motors.mediumA.clearCounts()
-openGripper()
-moveBase(100)
-
-forever(function () {
-    brick.showImage(images.informationQuestionMark)
-    while (!brick.buttonUp.isPressed() && !brick.buttonDown.isPressed()) {
-        pause(10)
-    }
-    let position = 200
-    if (brick.buttonUp.isPressed()) {
-        position = 0
-    }
-
-    music.playSoundEffectUntilDone(sounds.mechanicalAirRelease)
-    if (position == 0) {
-        brick.showImage(images.informationForward)
-    } else {
-        brick.showImage(images.informationBackward)
-    }
-    while (!brick.buttonEnter.isPressed()) {
-        pause(10)
-    }
-    brick.showImage(images.informationAccept)
-    pickUp(position)
-    dropOff()
-})
-```
+Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 
 ## Step 12 - Check your full program
 
-Compare your assembled blocks with the complete verified program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
+Compare your assembled blocks with the complete program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
 
 ```blocks
 function armFault(message: string) {

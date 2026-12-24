@@ -54,7 +54,19 @@ function movePen(target: number) {
 
 Use the gyro on S2 to move the arm in either direction. A five-second guard stops a failed turn and reports a sensor check.
 
+The hint includes earlier blocks for reference. Add only the new definitions at the end.
+
 ```blocks
+let gyroZero = 0
+
+function movePen(target: number) {
+    let travel = target - motors.largeC.angle()
+    if (travel != 0) {
+        motors.largeC.run(5, travel, MoveUnit.Degrees)
+    }
+    pause(1000)
+}
+
 function turnArm(target: number) {
     control.timer1.reset()
     if (sensors.gyro2.angle() - gyroZero < target) {
@@ -84,7 +96,43 @@ function turnArm(target: number) {
 
 Record the starting gyro angle, then alternate arm angles with the pen up and down to trace the sample pattern.
 
+The hint includes earlier blocks for reference. Add only the new definitions at the end.
+
 ```blocks
+let gyroZero = 0
+
+function movePen(target: number) {
+    let travel = target - motors.largeC.angle()
+    if (travel != 0) {
+        motors.largeC.run(5, travel, MoveUnit.Degrees)
+    }
+    pause(1000)
+}
+
+function turnArm(target: number) {
+    control.timer1.reset()
+    if (sensors.gyro2.angle() - gyroZero < target) {
+        motors.largeB.run(10)
+        while (sensors.gyro2.angle() - gyroZero < target && control.timer1.millis() < 5000) {
+            pause(10)
+        }
+    } else if (sensors.gyro2.angle() - gyroZero > target) {
+        motors.largeB.run(-10)
+        while (sensors.gyro2.angle() - gyroZero > target && control.timer1.millis() < 5000) {
+            pause(10)
+        }
+    }
+    motors.largeB.stop()
+    if (control.timer1.millis() >= 5000) {
+        movePen(25)
+        brick.setStatusLight(StatusLight.RedFlash)
+        brick.printString("CHECK GYRO S2", 1)
+        while (true) {
+            pause(1000)
+        }
+    }
+}
+
 function drawPattern() {
     gyroZero = sensors.gyro2.angle()
     turnArm(15)
@@ -103,31 +151,11 @@ function drawPattern() {
 
 Wait until S3 detects blue or white paper, then require a press on touch sensor S4 before drawing.
 
-```blocks
-motors.largeB.setBrake(true)
-motors.largeC.setBrake(true)
-motors.largeC.clearCounts()
-sensors.gyro2.calibrate()
-movePen(25)
-
-forever(function () {
-    brick.setStatusLight(StatusLight.Red)
-    brick.showImage(images.informationThumbsDown)
-    while (!sensors.color3.isColorDetected(ColorSensorColor.Blue) && !sensors.color3.isColorDetected(ColorSensorColor.White)) {
-        pause(10)
-    }
-    brick.setStatusLight(StatusLight.Green)
-    brick.showImage(images.informationThumbsUp)
-    while (!sensors.touch4.isPressed()) {
-        pause(10)
-    }
-    drawPattern()
-})
-```
+Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 
 ## Step 12 - Check your full program
 
-Compare your assembled blocks with the complete verified program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
+Compare your assembled blocks with the complete program below before downloading or testing. Confirm the ports, startup and homing sequence, movement targets, sensor conditions, and fault handling.
 
 ```blocks
 let gyroZero = 0
