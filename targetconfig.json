@@ -14,6 +14,7 @@
     "galleries": {
         "Getting Started": "getting-started",
         "Tutorial Videos": "videos",
+        "Engineering Lab": "engineering-lab",
         "Brick Tutorials": "tutorials/brick",
         "Motor Tutorials": "tutorials/motors",
         "Touch Sensor Tutorials": "tutorials/touch-sensor",
@@ -22,7 +23,6 @@
         "Gyroscope Sensor Tutorials": "tutorials/gyroscope-sensor",
         "Infrared Sensor Tutorials": "tutorials/infrared-sensor",
         "Design Engineering": "design-engineering",
-        "Engineering Lab": "engineering-lab",
         "Coding Activities": "coding-activities",
         "Maker": "maker"
     },
