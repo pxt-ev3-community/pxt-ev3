@@ -26,7 +26,7 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 ## Step 4 - Compare distances
 
-In **on left button pressed**, add three runs with one-second pauses. Which two runs cancel each other?
+In ``||brick:on button left pressed||``, add three ``||motors:run||`` blocks with one-second pauses. Which two runs cancel each other?
 
 #### ~ tutorialhint
 
@@ -42,7 +42,7 @@ brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 5 - Spin, pivot and arc
 
-Add a Right button event. BrickCode uses twice the Classroom steering value. Try 200 for a spin, 100 for a pivot and 50 for an arc. Download and try each button separately.
+Add a ``||brick:on button right pressed||`` event. BrickCode uses twice the Classroom steering value. In ``||motors:steer motors||``, try 200 for a spin, 100 for a pivot and 50 for an arc. Download and try each button separately.
 
 #### ~ tutorialhint
 
@@ -58,7 +58,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 6 - Plan a delivery
 
-Write a three-move route in words, then rearrange the runs to try it. For the final challenge, remove the button events. Divide 84 cm by the distance rolled in one wheel turn (about 17.5 cm).
+Write a three-move route in words, then rearrange the ``||motors:run||`` blocks to try it. For the final challenge, remove the button events. Divide 84 cm by the distance rolled in one wheel turn (about 17.5 cm).
 
 ## Step 7 - Check your full program
 

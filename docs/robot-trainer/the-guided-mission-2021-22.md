@@ -28,7 +28,7 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 ## Step 4 - Set the starting point
 
-Align the wheels and sensor as shown. Drive half a rotation, then clear the counter on C. Both line-following loops will use this same reference.
+Align the wheels and sensor as shown. Drive half a rotation with ``||motors:run||``, then use ``||motors:clear counters||`` on C. Both line-following loops will use this same reference.
 
 ![Air Drop starting position](/static/robot-trainer/the-guided-mission-2021-22/start.jpg)
 
@@ -41,7 +41,7 @@ motors.largeC.clearCounts()
 
 ## Step 5 - Follow the long line
 
-Subtract 45 from reflected light. Double the correction for BrickCode and steer at 45% until C passes 2400°.
+Subtract 45 from ``||sensors:color sensor reflected light||``. Double the correction for BrickCode and use ``||motors:steer motors||`` at 45% until the ``||motors:motor angle||`` of C passes 2400°.
 
 #### ~ tutorialhint
 
@@ -54,7 +54,7 @@ while (motors.largeC.angle() <= 2400) {
 
 ## Step 6 - Slow down near the model
 
-Keep counting from the same zero. Reduce speed to 30% and use 90% of the previous correction until C passes 3400°.
+Keep counting from the same zero in the ``||loops:while||`` loop. Reduce speed to 30% and use 90% of the previous correction until C passes 3400°.
 
 #### ~ tutorialhint
 
@@ -68,7 +68,7 @@ motors.largeBC.stop()
 
 ## Step 7 - Release the package
 
-Steer right for 107 motor degrees. Pause for a quarter second, drive 200 degrees at 25% and pause again.
+Use ``||motors:steer motors||`` to turn right for 107 motor degrees. Pause for a quarter second, drive 200 degrees at 25% with ``||motors:run||`` and pause again.
 
 #### ~ tutorialhint
 
@@ -81,7 +81,7 @@ pause(250)
 
 ## Step 8 - Plan the return
 
-Back out 1.2 rotations, spin in reverse, drive 3.5 rotations and line up for the final eight rotations. Check that the return lane is clear.
+Back out 1.2 rotations, spin in reverse, drive 3.5 rotations and line up for the final eight rotations using ``||motors:run||`` and ``||motors:steer motors||``. Check that the return lane is clear.
 
 #### ~ tutorialhint
 

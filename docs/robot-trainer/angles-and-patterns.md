@@ -26,7 +26,7 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 ## Step 4 - Measure a pivot
 
-Use Left for a 45° pivot at 40% followed by one wheel rotation. Reset the gyro before the turn and use the absolute angle so either sensor orientation works.
+Use ``||brick:on button left pressed||`` for a 45° pivot at 40% followed by one wheel rotation. Use ``||sensors:reset gyro||`` before the turn and the absolute ``||sensors:gyro angle||`` so either sensor orientation works.
 
 #### ~ tutorialhint
 
@@ -44,7 +44,7 @@ brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 5 - Try a pattern
 
-Create a function in **Functions** and call it from Right. Download and compare the two runs. Can you change the first turn to 90° and run the pattern after it?
+Create a ``||functions:pattern||`` function and call it from ``||brick:on button right pressed||``. Download and compare the two runs. Can you change the first turn to 90° and run the pattern after it?
 
 #### ~ tutorialhint
 
@@ -67,7 +67,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 6 - Build a reusable segment
 
-Replace the experiments with one function that takes an angle. Drive two rotations at 50%, then spin at 10%. Stop two degrees early to allow for coasting.
+Replace the experiments with one ``||functions:segment||`` function that takes an angle. Drive two rotations at 50% with ``||motors:run||``, then spin with ``||motors:steer motors||`` at 10%. Stop two degrees early to allow for coasting.
 
 #### ~ tutorialhint
 
@@ -85,7 +85,7 @@ function segment(angle: number) {
 
 ## Step 7 - Define the polygons
 
-Call segment four times for a square and three times for a triangle. Why is the outside turn of the triangle 120°?
+Call ``||functions:segment||`` four times for a square and three times for a triangle using repeat loops. Why is the outside turn of the triangle 120°?
 
 #### ~ tutorialhint
 
@@ -113,7 +113,7 @@ function triangle() {
 
 ## Step 8 - Order the calls
 
-In **on start**, put the square call in a repeat loop. Add a single triangle call below the loop, outside it.
+In ``||basic:on start||``, put the ``||functions:square||`` call in a repeat loop. Add a single ``||functions:triangle||`` call below the loop, outside it.
 
 ## Step 9 - Check your full program
 

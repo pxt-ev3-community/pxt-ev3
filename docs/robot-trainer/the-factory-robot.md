@@ -22,7 +22,7 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 ## Step 4 - Pick up the load
 
-Create grabCuboid. Approach slowly until the distance drops below 3.8 cm, stop and lower the arm by 100°. The EV3 reading is in whole cm.
+Create a ``||functions:grabCuboid||`` function. Approach slowly until the ``||sensors:ultrasonic distance||`` drops below 3.8 cm, stop and lower the arm by 100°. The EV3 reading is in whole cm.
 
 #### ~ tutorialhint
 
@@ -39,7 +39,7 @@ function grabCuboid() {
 
 ## Step 5 - Aim for the center
 
-Create dropOff. Drive 4.8 rotations, turn past 43° at low speed and travel 2.8 rotations before lifting the arm. Use the same starting mark each time.
+Create a ``||functions:dropOff||`` function. Drive 4.8 rotations, turn past 43° at low speed using the ``||sensors:gyro angle||`` and travel 2.8 rotations before lifting the arm. Use the same starting mark each time.
 
 #### ~ tutorialhint
 
@@ -59,7 +59,7 @@ function dropOff() {
 
 ## Step 6 - Locate the edge
 
-Create findLine. Reverse in an arc until the angle changes by more than 45°. Pivot onto black, then reverse slowly until the reflected light rises above 50%.
+Create a ``||functions:findLine||`` function. Reverse in an arc until the angle changes by more than 45°. Pivot onto black, then reverse slowly until the ``||sensors:color sensor reflected light||`` rises above 50%.
 
 #### ~ tutorialhint
 
@@ -85,7 +85,7 @@ function findLine() {
 
 ## Step 7 - Approach the charger
 
-Create followLine. Use the difference from 50% to steer. Double the Classroom correction for BrickCode. Stop below 6 cm.
+Create a ``||functions:followLine||`` function. Use the difference from 50% in ``||motors:steer motors||``. Double the Classroom correction for BrickCode. Stop below 6 cm.
 
 #### ~ tutorialhint
 
@@ -101,7 +101,7 @@ function followLine() {
 
 ## Step 8 - Check your full program
 
-Put the four calls in order in **on start**. Keep the function definitions separate.
+Put the four calls in order in ``||basic:on start||``. Keep the function definitions separate.
 
 #### ~ tutorialhint
 

@@ -26,7 +26,7 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 ## Step 4 - Read the distance
 
-Make a Boolean variable called monitoring. Press Right once to show the distance in cm and beep below 15 cm.
+Make a Boolean variable called ``||variables:monitoring||``. Press Right once to show the ``||sensors:ultrasonic distance||`` in cm with ``||brick:show value||`` and use ``||music:play tone||`` to beep below 15 cm.
 
 #### ~ tutorialhint
 
@@ -46,7 +46,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 5 - Approach and back away
 
-Add Left to end the monitor, stop below 6 cm, wait one second and reverse until the reading changes by more than 6 cm. Test with the Cuboid at two distances.
+Add Left to end the monitor, stop below 6 cm, wait one second and reverse until the ``||sensors:ultrasonic distance||`` reading changes by more than 6 cm. Test with the Cuboid at two distances.
 
 #### ~ tutorialhint
 
@@ -71,7 +71,7 @@ brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 6 - Start a slow approach
 
-Replace both events and the variable with an **on start** program. Run at 20% and repeat while the distance is at least 5 cm. Stop the motors after the loop.
+Replace both events and the variable with an ``||basic:on start||`` program. Run at 20% and use a ``||loops:while||`` loop while the distance is at least 5 cm. Stop the motors after the loop.
 
 #### ~ tutorialhint
 
@@ -85,7 +85,7 @@ motors.largeBC.stop()
 
 ## Step 7 - Change the warning
 
-Replace the pause inside the loop. Subtract distance from 100 for volume. Divide cm by 200 for seconds, or multiply by 5 for milliseconds.
+Replace the pause inside the loop. Subtract distance from 100 for ``||music:set volume||``. Divide cm by 200 for seconds, or multiply by 5 for milliseconds.
 
 #### ~ tutorialhint
 

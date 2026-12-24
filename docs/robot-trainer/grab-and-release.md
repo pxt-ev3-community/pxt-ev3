@@ -26,7 +26,7 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 ## Step 4 - Test the arm
 
-Use Left to lower the arm, pivot backward one rotation and lift it. Use Right to drive for one second before grabbing. Test each event with room to move.
+Use a ``||brick:on button||`` event for Left to lower the arm, pivot backward one rotation and lift it with ``||motors:run||`` on the medium motor. Use Right to drive for one second before grabbing. Test each event with room to move.
 
 #### ~ tutorialhint
 
@@ -46,7 +46,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 5 - Plan a return trip
 
-Try grabbing, driving forward, releasing and reversing the same number of rotations. Now remove both events. For an unknown distance, clear motor B before driving. The sensor reports whole cm, so the first reading below 3.8 is 3 or less.
+Try grabbing, driving forward, releasing and reversing the same number of rotations. Now remove both events. For an unknown distance, use ``||motors:clear counters||`` on motor B before driving. The ``||sensors:ultrasonic distance||`` sensor reports whole cm, so the first reading below 3.8 is 3 or less.
 
 #### ~ tutorialhint
 
@@ -62,7 +62,7 @@ motors.mediumA.run(-30, 100, MoveUnit.Degrees)
 
 ## Step 6 - Read the wheel angle
 
-Use the angle of B as the number of degrees to reverse. Lift the arm only after the drive finishes.
+Use ``||motors:motor angle||`` of B as the number of degrees for the reverse ``||motors:run||``. Lift the arm only after the drive finishes.
 
 #### ~ tutorialhint
 

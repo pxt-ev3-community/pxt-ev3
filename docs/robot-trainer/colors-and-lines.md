@@ -26,7 +26,7 @@ Build the [Driving Base](https://assets.education.lego.com/v3/assets/blt293eea58
 
 ## Step 4 - Record two reference points
 
-Create dark and bright. Press Down over black and Up over white. Enter restores the default range. Each button gives a different confirmation beep.
+Create ``||variables:dark||`` and ``||variables:bright||``. Use ``||brick:on button||`` to record ``||sensors:color sensor reflected light||``: press Down over black and Up over white. Enter restores the default range. Each button gives a different confirmation beep.
 
 #### ~ tutorialhint
 
@@ -50,7 +50,7 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 5 - Scale the reading
 
-Make a function with a return value. Subtract dark and divide by the measured range to turn the reading into a percentage. Calibrate again if bright is no higher than dark.
+Make a ``||functions:reflection||`` function with a return value. Subtract dark and divide by the measured range to turn the reading into a percentage. Calibrate again if bright is no higher than dark.
 
 #### ~ tutorialhint
 
@@ -78,7 +78,7 @@ function reflection() {
 
 ## Step 6 - Find the line
 
-Add a Boolean called following. Left switches off tracking and swings the sensor over the tape using motor C. Stop C when the sensor sees black.
+Add a Boolean called ``||variables:following||``. Left switches off tracking and swings the sensor over the tape using ``||motors:run||`` on motor C. Use ``||sensors:pause until color detected||`` to wait for black, then stop C.
 
 #### ~ tutorialhint
 
@@ -94,7 +94,7 @@ brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 7 - Compare two corrections
 
-Add Right to switch between two wheel speeds. Download and try it before and after calibration. Press Left to switch back to finding black.
+Add Right to switch between two wheel speeds with ``||logic:if then else||`` and ``||motors:tank motors||``. Download and try it before and after calibration. Press Left to switch back to finding black.
 
 #### ~ tutorialhint
 
@@ -140,7 +140,7 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 
 ## Step 8 - Smooth the turns
 
-Replace the if/else inside the loop with one steering block at 25% speed. Subtract reflection from 50 and double the result for the BrickCode steering scale. A reading of 50 sends the robot straight.
+Replace the if/else inside the loop with one ``||motors:steer motors||`` block at 25% speed. Subtract reflection from 50 and double the result for the BrickCode steering scale. A reading of 50 sends the robot straight.
 
 ## Step 9 - Check your full program
 
