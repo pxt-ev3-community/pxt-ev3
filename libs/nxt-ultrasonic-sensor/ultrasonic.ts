@@ -22,6 +22,7 @@ namespace sensors {
     const REG_COMMAND = 0x41; // Command / measurement mode register
     const REG_DISTANCE = 0x42; // Measurement byte 0 register (distance in cm, 0..255)
     const CMD_WARM_RESET = 0x04; // Command value written to REG_COMMAND to request a warm reset
+    const POLL_INTERVAL = 50; // Kernel continuous I2C polling interval (ms)
 
     /**
      * LEGO MINDSTORMS NXT Ultrasonic Sensor.
@@ -97,8 +98,11 @@ namespace sensors {
                     this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_COMMAND, NXTUltrasonicMode.Continuous], 0, 1, 0);
                     pause(25);
                     if (this.isActive() && seq === this.modeSeq) {
-                        this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_DISTANCE], 1, 0, 0);
-                        this.polling = true;
+                        this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_DISTANCE], 1, 0, POLL_INTERVAL);
+                        pause(25);
+                        if (this.isActive() && seq === this.modeSeq) {
+                            this.polling = true;
+                        }
                     }
                 }
                 return;
@@ -106,8 +110,11 @@ namespace sensors {
             if (mode !== NXTUltrasonicMode.Off) {
                 pause(mode === NXTUltrasonicMode.SingleShot ? 50 : 25);
                 if (this.isActive() && seq === this.modeSeq) {
-                    this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_DISTANCE], 1, 0, 0);
-                    this.polling = true;
+                    this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_DISTANCE], 1, 0, POLL_INTERVAL);
+                    pause(25);
+                    if (this.isActive() && seq === this.modeSeq) {
+                        this.polling = true;
+                    }
                 }
             }
         }
@@ -132,7 +139,7 @@ namespace sensors {
         //% help=sensors/nxt-ultrasonic-sensor/distance
         distance(unit: NXTUltrasonicUnit = NXTUltrasonicUnit.Centimeters): number {
             this.unit = unit;
-            if (this.measurementMode === NXTUltrasonicMode.Continuous) {
+            if (control.deviceDalVersion() == "sim" && this.measurementMode === NXTUltrasonicMode.Continuous) {
                 this._setMode(unit);
             }
             if (!this.isActive()) return this.convertUnit(255, unit);
@@ -164,7 +171,9 @@ namespace sensors {
         singleShot(unit: NXTUltrasonicUnit = NXTUltrasonicUnit.Centimeters): number {
             this.unit = unit;
             if (!this.isActive()) {
-                this._setMode(unit);
+                if (control.deviceDalVersion() == "sim") {
+                    this._setMode(unit);
+                }
                 return this.convertUnit(255, unit);
             }
             this.setMode(NXTUltrasonicMode.SingleShot);
@@ -201,13 +210,33 @@ namespace sensors {
         }
 
         /**
+         * Turns off the sensor so it stops emitting ultrasonic pulses.
+         */
+        //% blockId=nxtUltrasonicTurnOff
+        //% block="**nxt ultrasonic** $this|turn off"
+        //% blockNamespace=sensors
+        //% weight=89
+        //% blockGap=8
+        //% subcategory=NXT
+        //% group="Ultrasonic Sensor"
+        //% parts=nxt-ultrasonic-sensor
+        //% this.fieldEditor="images"
+        //% this.fieldOptions.columns=4
+        //% this.fieldOptions.width=300
+        //% help=sensors/nxt-ultrasonic-sensor/turn-off
+        turnOff() {
+            this.setMode(NXTUltrasonicMode.Off);
+        }
+
+        /**
          * Sets measurement mode: off (0x00), single-shot (0x01), continuous (0x02), or event capture (0x03).
          * @param mode the measurement mode, eg: NXTUltrasonicMode.Continuous
          */
         //% blockId=nxtUltrasonicSetMode
         //% block="**nxt ultrasonic** $this|set mode $mode"
+        //% blockHidden=true
         //% blockNamespace=sensors
-        //% weight=89
+        //% weight=87
         //% blockGap=8
         //% subcategory=NXT
         //% group="Ultrasonic Sensor"

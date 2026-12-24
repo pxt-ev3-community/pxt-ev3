@@ -88,7 +88,7 @@ sensors.nxtSound1.setDbARange(4095, 0)
 sensors.nxtUltrasonic1.distance(NXTUltrasonicUnit.Centimeters)
 sensors.nxtUltrasonic1.singleShot(NXTUltrasonicUnit.Centimeters)
 sensors.nxtUltrasonic1.presence()
-sensors.nxtUltrasonic1.setMode(NXTUltrasonicMode.Continuous)
+sensors.nxtUltrasonic1.turnOff()
 sensors.nxtUltrasonic1.reset()
 ```
 

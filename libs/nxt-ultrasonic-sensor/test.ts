@@ -7,4 +7,4 @@ let shot = sensors.nxtUltrasonic1.singleShot(NXTUltrasonicUnit.Centimeters);
 let detected = sensors.nxtUltrasonic1.presence();
 
 console.log(`NXT Ultrasonic cm=${cm} in=${inches} shot=${shot} det=${detected}`);
-sensors.nxtUltrasonic1.setMode(NXTUltrasonicMode.Off);
+sensors.nxtUltrasonic1.turnOff();

@@ -13,7 +13,7 @@ Supported hardware modes:
 sensors.nxtUltrasonic1.distance(NXTUltrasonicUnit.Centimeters)
 sensors.nxtUltrasonic1.singleShot(NXTUltrasonicUnit.Centimeters)
 sensors.nxtUltrasonic1.presence()
-sensors.nxtUltrasonic1.setMode(NXTUltrasonicMode.Continuous)
+sensors.nxtUltrasonic1.turnOff()
 sensors.nxtUltrasonic1.reset()
 ```
 
@@ -22,7 +22,7 @@ sensors.nxtUltrasonic1.reset()
 [distance](/reference/sensors/nxt-ultrasonic-sensor/distance),
 [single-shot](/reference/sensors/nxt-ultrasonic-sensor/single-shot),
 [ultrasonic detected](/reference/sensors/nxt-ultrasonic-sensor/presence),
-[set mode](/reference/sensors/nxt-ultrasonic-sensor/set-mode),
+[turn off](/reference/sensors/nxt-ultrasonic-sensor/turn-off),
 [reset](/reference/sensors/nxt-ultrasonic-sensor/reset)
 
 ```package
