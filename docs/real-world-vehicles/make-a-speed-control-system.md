@@ -204,6 +204,33 @@ forever(function () {
 
 Before downloading, inspect the complete selected version. Check motor ports B/C, sensor ports S1/S2, event behavior, speed calibration, and the test conditions. Then download and test on the EV3 model.
 
+The hint shows the final MicroPython version with display. For the other versions, use their complete programs in Steps 6-10.
+
+```blocks
+let speed = 0
+let previousSpeed = 0
+let fullSpeedMmPerSecond = 489
+
+motors.largeBC.stop()
+brick.printString("Speed (mm/s)", 1)
+brick.printNumber(0, 2)
+forever(function () {
+    if (sensors.touch1.isPressed()) {
+        speed += 10
+    }
+    if (sensors.touch2.isPressed()) {
+        speed -= 10
+    }
+    if (speed != previousSpeed) {
+        previousSpeed = speed
+        motors.largeBC.steer(0, Math.round(previousSpeed * 100 / fullSpeedMmPerSecond))
+        brick.clearLine(2)
+        brick.printNumber(previousSpeed, 2)
+    }
+    pause(200)
+})
+```
+
 ## Step 13 - Test and improve
 
 With the wheels raised, compare short and long presses. Test S2 only in versions that use it. Check the requested value on versions with a display. Stop the program before lowering the vehicle. Adjust the calibration using measurements from the assembled base.

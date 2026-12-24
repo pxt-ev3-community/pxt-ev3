@@ -108,6 +108,68 @@ brick.printNumber(reports, 2)
 
 Before download, check motors B/C, color sensor S3, marker colors, line placement, timer, station flags, stop behavior, and status-light outcomes. Then test each route on the assembled model.
 
+Open the hint to compare your complete program with the adapted example from Step 6.
+
+```blocks
+let blueReported = false
+let greenReported = false
+let finished = false
+let reports = 0
+
+function announceStation(station: string) {
+    motors.largeBC.stop()
+    reports += 1
+    brick.clearScreen()
+    brick.printString(station, 1)
+    brick.printNumber(reports, 2)
+    pause(800)
+}
+
+function followLeftEdge(surface: number) {
+    if (surface == ColorSensorColor.Black) {
+        motors.largeBC.steer(-30, 20)
+    } else if (surface == ColorSensorColor.Blue || surface == ColorSensorColor.Green) {
+        motors.largeBC.steer(0, 15)
+    } else {
+        motors.largeBC.steer(30, 20)
+    }
+}
+
+motors.largeBC.setBrake(true)
+brick.printString("FOLLOW LEFT EDGE", 1)
+control.timer1.reset()
+
+while (!finished && control.timer1.millis() < 45000) {
+    let surface = sensors.color3.color()
+    if (surface == ColorSensorColor.Red) {
+        finished = true
+    } else if (surface == ColorSensorColor.Blue && !blueReported) {
+        blueReported = true
+        announceStation("BLUE STATION")
+    } else if (surface == ColorSensorColor.Green && !greenReported) {
+        greenReported = true
+        announceStation("GREEN STATION")
+    } else {
+        followLeftEdge(surface)
+    }
+    pause(20)
+}
+
+motors.largeBC.stop()
+brick.clearScreen()
+if (finished && reports == 2) {
+    brick.setStatusLight(StatusLight.Green)
+    brick.printString("FINISH", 1)
+} else if (finished) {
+    brick.setStatusLight(StatusLight.Orange)
+    brick.printString("MISSING STATION", 1)
+} else {
+    brick.setStatusLight(StatusLight.Red)
+    brick.printString("TIMEOUT", 1)
+}
+brick.printNumber(reports, 2)
+```
+
 ## Step 8 - Test and improve
 
 Test blue → green → red, then blue → blue → red. Confirm the station totals are two and one respectively. Test timeout without red finish. Adjust line-following speed only after measuring the assembled model.

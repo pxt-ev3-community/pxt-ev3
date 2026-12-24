@@ -319,6 +319,63 @@ pause(2000)
 
 Before download, check button priority, release detection, array length, motor ports B/C, braking, sounds, pauses, rotation or time units, and the route test table. Then download and test the selected version on the EV3 model.
 
+The hint shows the final MicroPython five-action version. For the other versions, use their complete programs in Steps 6-9.
+
+```blocks
+function direction() {
+    if (brick.buttonLeft.isPressed()) {
+        return 1
+    } else if (brick.buttonRight.isPressed()) {
+        return 3
+    } else if (brick.buttonUp.isPressed()) {
+        return 4
+    } else if (brick.buttonDown.isPressed()) {
+        return 5
+    }
+    return 0
+}
+
+function waitForDirection() {
+    let command = direction()
+    while (command == 0) {
+        pause(10)
+        command = direction()
+    }
+    return command
+}
+
+function drive(command: number) {
+    if (command == 1) {
+        motors.largeBC.steer(-96, 39, 1000, MoveUnit.MilliSeconds)
+    } else if (command == 3) {
+        motors.largeBC.steer(96, 39, 1000, MoveUnit.MilliSeconds)
+    } else if (command == 4) {
+        motors.largeBC.steer(0, 20, 3000, MoveUnit.MilliSeconds)
+    } else if (command == 5) {
+        motors.largeBC.steer(0, -20, 3000, MoveUnit.MilliSeconds)
+    }
+}
+
+motors.largeBC.setBrake(false)
+let commands: number[] = []
+while (commands.length < 5) {
+    let command = waitForDirection()
+    commands.push(command)
+    music.playSoundEffectUntilDone(sounds.systemClick)
+    while (direction() != 0) {
+        pause(10)
+    }
+}
+pause(2000)
+music.playSoundEffectUntilDone(sounds.communicationGo)
+pause(1000)
+for (let command of commands) {
+    drive(command)
+}
+music.playSoundEffectUntilDone(sounds.communicationGameOver)
+pause(2000)
+```
+
 ## Step 12 - Test and improve
 
 Run the same route several times. For Lab variants, verify turn and straight-run rotations. For MicroPython adaptations, check a 90-degree turn and an approximately 30 cm straight run, then recalibrate speed and duration on the assembled base. Try one, three, and five recorded actions and confirm order.
