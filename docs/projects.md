@@ -53,6 +53,11 @@
         "imageUrl": "/static/lessons/make-it-move-without-wheels.png"
     },
     {
+        "name": "Computer Integrated Manufacturing",
+        "url": "/cim",
+        "imageUrl": "/static/cim/make-a-cnc-drawing-machine/cover.jpg"
+    },
+    {
         "name": "Coding Activities",
         "url": "/coding-activities",
         "imageUrl": "/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg"
@@ -77,6 +82,7 @@
 [Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
 [Design Engineering](/design-engineering),
+[Computer Integrated Manufacturing](/cim),
 [Coding Activities](/coding-activities),
 [Maker](/maker)
 
