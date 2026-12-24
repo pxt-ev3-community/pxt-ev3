@@ -4,7 +4,7 @@
 
 What would a crew need to live on Mars? Pick one job a robot could do before the astronauts arrive. Your team will build a model for that job and prepare a rover for its first test.
 
-**Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11-14)
+**Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11–14)
 
 ![A rover exploring the surface of Mars](/static/space-challenge/get-ready-to-go-to-mars/rover.jpg)
 
@@ -93,5 +93,6 @@ On a clear surface, mark the front axle position. **Download** the program, pres
 
 Earn **bronze** by placing your model, **silver** by explaining its purpose and **gold** by testing its mechanism too. For **platinum**, sketch the route and attachment for your first mission. Keep the models assembled and wrap them for storage.
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Get Ready to Go to Mars*.
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Get Ready to Go to Mars](https://education.lego.com/en-us/lessons/ev3-space-challenge/1-get-ready-to-go-to-mars/).

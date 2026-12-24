@@ -4,7 +4,7 @@
 
 A satellite could relay messages between Earth and a crew on Mars. Your launch target is the small white outline on the mat. Can you put the whole satellite inside it and drive away without shifting it?
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ![The satellite resting on the white target outline](/static/space-challenge/launch-the-satellite/mission.jpg)
 
@@ -97,5 +97,6 @@ motors.mediumA.run(20, 80, MoveUnit.Degrees)
 
 **Platinum** Add an original improvement to your gold run. Can a self-centering carrier make the landing repeatable?
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Launch the Satellite*.
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Launch the Satellite](https://education.lego.com/en-us/lessons/ev3-space-challenge/5-launch-the-satellite/).

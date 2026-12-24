@@ -4,7 +4,7 @@
 
 This is the final mission. Finish your other attempts before launching. Follow the edge of Earth to the launcher, press its button and send the rocket all the way to Mars to activate the outpost.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ![The launcher arm over the button behind the rocket on Earth](/static/space-challenge/initiate-launch/mission.jpg)
 
@@ -115,5 +115,6 @@ motors.mediumA.run(-100, 600, MoveUnit.Degrees)
 
 **Platinum** Add an original improvement to your gold run. Show the judge your improvement, tally your badges and explain which test changed your design most.
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Initiate Launch*.
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Initiate Launch](https://education.lego.com/en-us/lessons/ev3-space-challenge/8-initiate-launch/).

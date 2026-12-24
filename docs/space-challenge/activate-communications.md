@@ -4,7 +4,7 @@
 
 How can a Mars crew point a dish toward Earth? Drive to the Communications Station and push the red beam just far enough for the dish to stand upright on its own.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ![The robot approaching the red beam on the Communications Station](/static/space-challenge/activate-communications/mission.jpg)
 
@@ -129,5 +129,6 @@ motors.largeBC.steer(-10, -33, 3.7, MoveUnit.Rotations)
 
 **Platinum** Add an original improvement to your gold run. Can your robot signal a missed target?
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Activate Communications*.
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Activate Communications](https://education.lego.com/en-us/lessons/ev3-space-challenge/2-activate-communications/).

@@ -4,7 +4,7 @@
 
 The lunar base has two astronauts. How could a robot tell them apart? Read the markers, lift the flight commander and set her down inside the base area.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ![The crew attachment pointing toward two astronauts and their light and dark tiles](/static/space-challenge/assemble-your-crew/mission.jpg)
 
@@ -154,5 +154,6 @@ if (sensors.color1.light(LightIntensityMode.Reflected) > 20) {
 
 **Platinum** Add an original improvement to your gold run. Can the brick show which route it took?
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Assemble Your Crew*.
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Assemble Your Crew](https://education.lego.com/en-us/lessons/ev3-space-challenge/3-assemble-your-crew/).

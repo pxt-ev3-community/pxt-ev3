@@ -4,7 +4,7 @@
 
 What could three Martian rocks tell us about the planet's past? Work out how to collect the samples in a single trip. A rock only counts when you deliver it to base.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ![The robot lining up its raised collector with a white-topped rock sample](/static/space-challenge/return-the-rock-samples/mission.jpg)
 
@@ -111,5 +111,6 @@ motors.mediumA.run(20, 100, MoveUnit.Degrees)
 
 **Platinum** Add an original improvement to your gold run. Can you keep the rocks from rolling out on a pivot?
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Return the Rock Samples*.
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Return the Rock Samples](https://education.lego.com/en-us/lessons/ev3-space-challenge/6-return-the-rock-samples/).

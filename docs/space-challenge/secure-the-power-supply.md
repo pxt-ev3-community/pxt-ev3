@@ -4,7 +4,7 @@
 
 The Mars Outpost needs electricity. How could a rover unfold a solar array without knocking it over? Find the green stripe, line up with the handle and turn it until the panel stays upright.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ![The robot turning the handle under the extended blue solar array](/static/space-challenge/secure-the-power-supply/mission.jpg)
 
@@ -156,5 +156,6 @@ motors.largeBC.steer(10, -30, 4, MoveUnit.Rotations)
 
 **Platinum** Add an original improvement to your gold run. Can the robot cope with a small change in starting angle?
 
-### Source
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Secure the Power Supply*.
+## Source
+
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Secure the Power Supply](https://education.lego.com/en-us/lessons/ev3-space-challenge/7-secure-the-power-supply/).
