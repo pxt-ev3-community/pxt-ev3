@@ -4,7 +4,7 @@
 
 How can a gear train help a robot climb a ramp? Start with the Gear Bot example, then change one mechanical or programming factor at a time. Increase ramp angle across trials and record whether the robot reaches the top.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -14,9 +14,7 @@ How can a gear train help a robot climb a ramp? Start with the Gear Bot example,
 
 ## Step 3 - Build the model
 
-Build the Gear Bot using the [official instructions](
-https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltea7ff57f4cec0f0b/5ec7bb55f5067d7a8396be9a/gear-bot.pdf
-). The illustrated drive uses **large motors on B+C**. Secure the ramp and mark a repeatable start line.
+Build the Gear Bot using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltea7ff57f4cec0f0b/5ec7bb55f5067d7a8396be9a/gear-bot.pdf). The illustrated drive uses **large motors on B+C**. Secure the ramp and mark a repeatable start line.
 ## Step 4 - Hold the Gear Bot at the end of the run
 
 Turn braking on for both drive motors so the robot holds its position when the timed move finishes.
@@ -45,6 +43,6 @@ motors.largeBC.steer(0, 100, 13, MoveUnit.Rotations)
 
 Download and test at a shallow angle first. Increase the ramp angle between runs. Record angle, gear ratio, motor setting and completion for at least three trials. Change one factor at a time and keep hands clear while the robot moves.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Drive Up a Slope*.
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Drive Up a Slope](https://education.lego.com/en-us/lessons/ev3-engineering-lab/6-drive-up-a-slope/).

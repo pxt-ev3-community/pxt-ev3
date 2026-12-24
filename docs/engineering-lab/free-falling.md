@@ -4,21 +4,17 @@
 
 How can you time a falling object with a touch sensor and use the result to estimate gravitational acceleration? Run the Drop Tower only when the landing switch is free, record valid drops, and compare the estimate with about 9.8 m/s².
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Explore the lesson example @unplugged
 
 [![A skydiver in free fall](/static/engineering-lab/free-falling/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/)
 
-Open the [Free Falling lesson](
-https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/
-) and trace the arm release and touch-sensor timing in its official program image. No lesson video is provided.
+Open the [Free Falling lesson](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/) and trace the arm release and touch-sensor timing in its official program image. No lesson video is provided.
 
 ## Step 3 - Build the model
 
-Build the Drop Tower using the [official instructions](
-https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt2dabb79cdf91ccbb/5ec7bb092bcd084408602e6a/49.pdf
-). Connect the **large motor to A**, the start touch sensor to **port 1**, and the landing touch sensor to **port 4**. Keep the prescribed drop height at **0.5 m** and ensure the landing switch is free before each run.
+Build the Drop Tower using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt2dabb79cdf91ccbb/5ec7bb092bcd084408602e6a/49.pdf). Connect the **large motor to A**, the start touch sensor to **port 1**, and the landing touch sensor to **port 4**. Keep the prescribed drop height at **0.5 m** and ensure the landing switch is free before each run.
 ## Step 4 - Find the closed position of the arm
 
 Home the arm with motor A at +15% raw power until it stalls. Stop if the bounded homing wait expires. Back off 2° at 50% regulated speed and reset the encoder so the closed position is zero.
@@ -258,6 +254,6 @@ forever(() => {
 
 Download and test with the tower clear. Record three valid times. For a changed tower height, measure the actual drop height in metres; average speed is height ÷ time and gravitational acceleration is 2 × height ÷ time². Treat the sensor and polling timing as approximate.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Free Falling*.
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Free Falling](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/).

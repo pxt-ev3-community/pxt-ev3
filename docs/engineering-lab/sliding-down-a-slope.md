@@ -4,21 +4,17 @@
 
 Can you measure the slope angle at the instant a test object first starts to slide? Use the angle to estimate the coefficient of friction. Repeat with different surfaces and compare three trials for each material.
 
-**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Explore the lesson example @unplugged
 
 [![Grip and friction](/static/engineering-lab/sliding-down-a-slope/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/)
 
-Open the [Sliding Down a Slope lesson](
-https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/
-) and use its program image to follow the platform homing and angle-reading sequence. No video is provided.
+Open the [Sliding Down a Slope lesson](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/) and use its program image to follow the platform homing and angle-reading sequence. No video is provided.
 
 ## Step 3 - Build the model
 
-Build the Tilting Platform using the [official instructions](
-https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltee3a83f32ee5d76a/5ec7baa0401560610eb7bce8/47.pdf
-). Connect the **medium motor to A**, the operator touch sensor to **port 1**, the gyro to **port 2**, and the homing/limit touch sensor to **port 4**. Start with the ramp level and keep the travel clear.
+Build the Tilting Platform using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltee3a83f32ee5d76a/5ec7baa0401560610eb7bce8/47.pdf). Connect the **medium motor to A**, the operator touch sensor to **port 1**, the gyro to **port 2**, and the homing/limit touch sensor to **port 4**. Start with the ramp level and keep the travel clear.
 ## Step 4 - Home the tilting platform
 
 Drive motor A counterclockwise at 40% until touch sensor 4 releases, then clockwise at 40% until it presses. Move another 90 motor degrees, let the platform settle for one second, zero the gyro while level, then reset the motor encoder.
@@ -244,6 +240,6 @@ brick.exitProgram()
 
 Download and restart for each new trial. Try three runs per surface. Record the material, final angle and coefficient. Ensure the ramp is level before homing and do not record a trial where the object never slides.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Sliding Down a Slope*.
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Sliding Down a Slope](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/).

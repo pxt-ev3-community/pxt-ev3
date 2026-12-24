@@ -4,21 +4,17 @@
 
 How does a gear train change how fast a vehicle moves? Compare gear arrangements by driving the same motor rotation each time, then measure the vehicle travel and calculate its speed. Keep the start position and course consistent.
 
-**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Explore the lesson example @unplugged
 
 [![Vehicle gearbox](/static/engineering-lab/shifting-gears/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/)
 
-Open the [Shifting Gears lesson](
-https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/
-) to study the classroom program and gear-train examples. No video is provided for this lesson.
+Open the [Shifting Gears lesson](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/) to study the classroom program and gear-train examples. No video is provided for this lesson.
 
 ## Step 3 - Build the model
 
-Build the Geared Vehicle using the [official instructions](
-https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta07b9100589b8cd5/5fe32afaed4a5c0f8defef4e/en-gb_7d5bdfa8-82f9-48a8-b609-fe69d1c8b4ff.pdf?locale=en-us
-). Connect the **large motor to A** and the ultrasonic sensor to **port 4**. Set the sensor square to a wall, at least 10 cm away, with the vehicle pointed away from it. Use a flat course.
+Build the Geared Vehicle using the [official instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta07b9100589b8cd5/5fe32afaed4a5c0f8defef4e/en-gb_7d5bdfa8-82f9-48a8-b609-fe69d1c8b4ff.pdf?locale=en-us). Connect the **large motor to A** and the ultrasonic sensor to **port 4**. Set the sensor square to a wall, at least 10 cm away, with the vehicle pointed away from it. Use a flat course.
 ## Step 4 - Wait for the operator
 
 Show a prompt and wait for the EV3 center button press, then its release. Reset the motor A encoder and clear the display to begin a clean trial.
@@ -104,6 +100,6 @@ forever(() => {
 
 Download and repeat three runs for each gear train. Start from the same marked position and keep the sensor perpendicular to the wall. Record distance, elapsed time, vehicle speed and motor rev/s. If the vehicle drives toward the wall or readings are out of range, correct orientation before recording.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Shifting Gears*.
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Shifting Gears](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/).

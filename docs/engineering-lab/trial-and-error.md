@@ -4,7 +4,7 @@
 
 Can the Bevel Bot travel 100 cm when you calculate the wheel turns from its gears? Predict the distance, measure three runs with a tape, and compare the prediction with the real travel. The large support wheels do not set the driven wheel distance.
 
-**Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11-14)
+**Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -74,6 +74,6 @@ brick.printValue("Estimate cm", estimatedCm, 3)
 
 Download to the EV3 Brick and mark a start line. Measure travel for three runs and compare each result with the estimate. Change one factor at a time.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Trial and Error*.
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Trial and Error](https://education.lego.com/en-us/lessons/ev3-engineering-lab/1-trial-and-error/).
