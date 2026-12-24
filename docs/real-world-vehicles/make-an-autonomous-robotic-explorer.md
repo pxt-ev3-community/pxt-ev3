@@ -14,9 +14,7 @@ Design and build a robotic explorer that follows a path and communicates its pos
 
 ## Step 3 - Build and mark a route
 
-Build a two-wheel base with large motors B (left) and C (right), and place one color sensor over the left edge of a black line on a white surface. The adapted example uses sensor S3. Add short blue and green station markers across the sensor path and a red finish marker. Confirm the sensor can distinguish all surfaces at its operating height.
-
-See the LEGO building ideas for the [motor and wheel](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/large%20motor%20and%20wheel-09beab731139029f937bddaf76f0e15d.pdf) and the [color sensor mount](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20sensor_v1-16a7231bdc187cd88a8da120c68f58d5.pdf).
+Connect Large motors **B** (left) and **C** (right). Aim color sensor **3** at the left edge of a black line on white. Add blue and green stations and a red finish across the path. Test each color at driving height. See the [motor and wheel](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/large%20motor%20and%20wheel-09beab731139029f937bddaf76f0e15d.pdf) and the [color sensor mount](https://le-www-live-s.legocdn.com/sc/media/files/support/mindstorms%20ev3/building-instructions/design%20engineering%20projects/color%20sensor_v1-16a7231bdc187cd88a8da120c68f58d5.pdf).
 
 ## Step 4 - Identify the surfaces
 
