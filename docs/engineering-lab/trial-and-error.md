@@ -6,7 +6,7 @@ Can the Bevel Bot travel 100 cm when you calculate the wheel turns from its gear
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the Engineering Lab unit video](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt50e1b6fd91082ec5/5ec7b9ab6b79b57b4beae33c/mcr-uv-engineering-lab-cover.jpg?auto=webp&fit=bounds&format=jpeg&locale=en-us&quality=90&width=1800)](https://legoeducation.23video.com/v.ihtml/player.html?token=49b153d8ac2659400dca3cc34c647527&source=embed&photo%5fid=55846973&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the Engineering Lab unit video](/static/engineering-lab/trial-and-error/preview.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=49b153d8ac2659400dca3cc34c647527&source=embed&photo%5fid=55846973&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the official video](https://legoeducation.23video.com/v.ihtml/player.html?token=49b153d8ac2659400dca3cc34c647527&source=embed&photo%5fid=55846973&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

@@ -6,7 +6,7 @@ What changes when two gear trains turn at the same speed? Compare the left point
 
 ## Step 2 - Explore the lesson example @unplugged
 
-[![Official EV3 Classroom program example](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3bf33128fcdf6c26/5f055e9fec07da18d6903c84/ev3_classroom-programs_2-2-program_en-us.svg?auto=webp&fit=bounds&format=jpeg&locale=en-us&quality=90&width=1800)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/2-first-gear/)
+[![Meshing gears](/static/engineering-lab/first-gear/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/2-first-gear/)
 
 Open the [First Gear lesson](
 https://education.lego.com/en-us/lessons/ev3-engineering-lab/2-first-gear/

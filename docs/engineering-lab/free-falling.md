@@ -6,7 +6,7 @@ How can you time a falling object with a touch sensor and use the result to esti
 
 ## Step 2 - Explore the lesson example @unplugged
 
-[![Official EV3 Classroom program example](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta430be251c66ce95/5f055eb0e3435a1866b2938a/ev3_classroom-programs_2-5-program_en-us.svg?auto=webp&fit=bounds&format=jpeg&locale=en-us&quality=90&width=1800)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/)
+[![A skydiver in free fall](/static/engineering-lab/free-falling/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/)
 
 Open the [Free Falling lesson](
 https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/

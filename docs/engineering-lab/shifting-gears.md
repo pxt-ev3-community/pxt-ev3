@@ -6,7 +6,7 @@ How does a gear train change how fast a vehicle moves? Compare gear arrangements
 
 ## Step 2 - Explore the lesson example @unplugged
 
-[![Official EV3 Classroom program example](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt6beedb594cec2adb/5f055eaf54e148063b07e7a3/ev3_classroom-programs_2-3-program_en-us.svg?auto=webp&fit=bounds&format=jpeg&locale=en-us&quality=90&width=1800)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/)
+[![Vehicle gearbox](/static/engineering-lab/shifting-gears/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/)
 
 Open the [Shifting Gears lesson](
 https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/

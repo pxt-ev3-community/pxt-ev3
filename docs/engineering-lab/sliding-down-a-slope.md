@@ -6,7 +6,7 @@ Can you measure the slope angle at the instant a test object first starts to sli
 
 ## Step 2 - Explore the lesson example @unplugged
 
-[![Official EV3 Classroom program example](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltd16bde4c88c07cbf/5f055eb863e5ab6d6c359cde/ev3_classroom-programs_2-4-program_en-us.svg?auto=webp&fit=bounds&format=jpeg&locale=en-us&quality=90&width=1800)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/)
+[![Grip and friction](/static/engineering-lab/sliding-down-a-slope/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/)
 
 Open the [Sliding Down a Slope lesson](
 https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/

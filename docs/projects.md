@@ -55,7 +55,7 @@
     {
         "name": "Engineering Lab",
         "url": "/engineering-lab",
-        "imageUrl": "https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt50e1b6fd91082ec5/5ec7b9ab6b79b57b4beae33c/mcr-uv-engineering-lab-cover.jpg?auto=webp&fit=bounds&format=jpeg&locale=en-us&quality=90&width=1800"
+        "imageUrl": "/static/engineering-lab/unit-cover.jpg"
     },
     {
         "name": "Coding Activities",
