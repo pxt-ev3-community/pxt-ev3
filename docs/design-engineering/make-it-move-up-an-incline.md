@@ -24,14 +24,18 @@ Build the Gear Bot with Large motors on B and C. Check that positive drive runs 
 
 Gear Bot drives B+C straight at +100% for 13 rotations with braking. Although the lesson text mentions seconds, the archived EV3 Lab program specifies rotations.
 
-## Step 5 - Check the forward direction with one slow rotation on level ground.
+## Step 5 - Check the drive direction
+
+Check the forward direction with one slow rotation on level ground.
 
 ```blocks
 let drive = motors.largeBC
 drive.run(35, 1, MoveUnit.Rotations)
 ```
 
-## Step 6 - Add braking and compare a short climb with level movement before increasing the speed.
+## Step 6 - Compare climbing and braking
+
+Add braking and compare a short climb with level movement before increasing the speed.
 
 ```blocks
 let drive = motors.largeBC

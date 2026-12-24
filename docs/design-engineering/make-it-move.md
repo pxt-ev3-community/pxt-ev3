@@ -24,14 +24,18 @@ Build the walking mechanism using the [Toddle Bot building instructions](https:/
 
 The saved Toddle Bot program starts after the EV3 center button is pressed, runs Large motor D at −100% for 30 seconds, stops all motors, and shows the fixed `30cm` label. The label is not a measured distance.
 
-## Step 5 - Check the direction of D with a brief pulse while the walking mechanism is raised.
+## Step 5 - Test the walking motor
+
+Check the direction of D with a brief pulse while the walking mechanism is raised.
 
 ```blocks
 let walkingMotor = motors.largeD
 walkingMotor.run(-100, 500, MoveUnit.MilliSeconds)
 ```
 
-## Step 6 - Check the Enter trigger and text output before running the full timed movement.
+## Step 6 - Test the start button
+
+Check the Enter trigger and text output before running the full timed movement.
 
 ```blocks
 brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {

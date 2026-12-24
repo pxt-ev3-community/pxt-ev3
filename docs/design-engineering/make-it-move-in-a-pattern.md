@@ -24,14 +24,18 @@ Build Plot Bot with a pen fixed to the frame and Large motors on B and C. Raise 
 
 Plot Bot clears both encoders and repeats three sides. Each side drives forward at −75% for one rotation, pauses 250 ms, turns with steering −200 at +100% for 270° of motor travel, and pauses again. Braking keeps each endpoint in place.
 
-## Step 5 - Draw one straight segment, checking the drive direction without the pen first.
+## Step 5 - Test a straight segment
+
+Draw one straight segment, checking the drive direction without the pen first.
 
 ```blocks
 let drive = motors.largeBC
 drive.run(-75, 1, MoveUnit.Rotations)
 ```
 
-## Step 6 - Add a quarter-turn motor movement and short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
+## Step 6 - Test a motor turn
+
+Add a quarter-turn motor movement and short pauses. Remember that 270° is a motor angle, not a 270° chassis turn.
 
 ```blocks
 let drive = motors.largeBC

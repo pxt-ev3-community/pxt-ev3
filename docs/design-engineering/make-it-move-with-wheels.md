@@ -24,7 +24,9 @@ Build and check the Bevel Bot with its medium motor on A. Keep the large wheels 
 
 The Bevel Bot drives motor A at −100% for 17.7 rotations with braking, shows `100 CM` in large text, and waits three seconds. This value follows the original gear calculation; it is a target, not a sensor measurement.
 
-## Step 5 - Run one motor revolution at the verified negative speed, then check the wheel direction.
+## Step 5 - Check the wheel direction
+
+Run one motor revolution at the verified negative speed, then check the wheel direction.
 
 ```blocks
 let drive = motors.mediumA
@@ -32,7 +34,9 @@ drive.setBrake(true)
 drive.run(-100, 1, MoveUnit.Rotations)
 ```
 
-## Step 6 - After the drive stops, clear the screen, show the target distance, and leave time to read it.
+## Step 6 - Display the target distance
+
+After the drive stops, clear the screen, show the target distance, and leave time to read it.
 
 ```blocks
 brick.clearScreen()

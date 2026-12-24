@@ -22,14 +22,18 @@ Use the official [Pen Arm building instructions](https://assets.education.lego.c
 
 Pen Arm checks for blue or white paper, waits for Touch 4, resets Gyro 2, then makes four 15° turns with pen movements between them to draw the pattern. It finishes with a −90° relative return turn while the pen is raised.
 
-## Step 5 - Wait for blue or white paper on Color 3 and show the green ready state.
+## Step 5 - Check the paper sensor
+
+Wait for blue or white paper on Color 3 and show the green ready state.
 
 ```blocks
 pauseUntil(() => sensors.color3.color() == ColorSensorColor.Blue || sensors.color3.color() == ColorSensorColor.White)
 brick.setStatusLight(StatusLight.Green)
 ```
 
-## Step 6 - With the pen lifted, test one 15° relative turn using Gyro 2.
+## Step 6 - Test the gyro turn
+
+With the pen lifted, test one 15° relative turn using Gyro 2.
 
 ```blocks
 let turntable = motors.largeB

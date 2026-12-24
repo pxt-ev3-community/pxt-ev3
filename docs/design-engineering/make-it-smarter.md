@@ -28,7 +28,9 @@ Build the Insect with an EV3 frame, Leg 2, and four Leg 3 assemblies. Mirror the
 
 The saved BrickCode sample waits for an object-detected event on Ultrasonic 4, runs A and D in opposite directions for 1.5 seconds, reverses for 1.5 seconds, stops, and chirps. The archived EV3 Lab variant is separate: it wanders until distance is under 15 cm, then approaches until Touch 1 is pressed and plays the insect chirp.
 
-## Step 5 - Watch distance on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
+## Step 5 - Measure distance
+
+Watch distance on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
 
 ```blocks
 forever(function () {
@@ -37,7 +39,9 @@ forever(function () {
 })
 ```
 
-## Step 6 - On a raised stand, check the first A/D wandering movement and confirm the two motor signs.
+## Step 6 - Test the wandering movement
+
+On a raised stand, check the first A/D wandering movement and confirm the two motor signs.
 
 ```blocks
 let drive = motors.largeAD

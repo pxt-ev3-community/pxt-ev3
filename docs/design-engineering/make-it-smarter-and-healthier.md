@@ -24,7 +24,9 @@ Build the Anglerfish mouth on Medium motor A. Aim Color 2 at the red food token 
 
 Anglerfish checks for red food once per second. On red, it opens A, waits until food is within 4 cm, closes the jaw, crunches, and pauses. Without red, it shows orange pulse. When gyro rate reaches zero, the fish shows Knocked Out, flashes red, plays Blip 3, and stops.
 
-## Step 5 - Check the gyro rate while still and while gently rocking the model.
+## Step 5 - Measure the gyro rate
+
+Check the gyro rate while still and while gently rocking the model.
 
 ```blocks
 sensors.gyro4.reset()
@@ -34,7 +36,9 @@ forever(function () {
 })
 ```
 
-## Step 6 - Test red detection on Color 2 and the under-4 cm mouth condition on Ultrasonic 3.
+## Step 6 - Test the mouth sensor
+
+Test red detection on Color 2 and the under-4 cm mouth condition on Ultrasonic 3.
 
 ```blocks
 pauseUntil(() => sensors.color2.color() == ColorSensorColor.Red)

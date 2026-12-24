@@ -24,7 +24,9 @@ Build a two-motor Speed Bot with Large motors on B and C. Keep both wheels the s
 
 Speed Bot chooses 3–6 rotations, drives B+C at 100% with braking, and calculates average speed from motor C's turns, the 5.6 cm wheel diameter, and elapsed time. It rounds to a whole number and displays cm/s.
 
-## Step 5 - Reset motor C's encoder and run one revolution. Check that the reported angle is close to 360°.
+## Step 5 - Check the encoder
+
+Reset motor C's encoder and run one revolution. Check that the reported angle is close to 360°.
 
 ```blocks
 let wheel = motors.largeC
@@ -33,7 +35,9 @@ wheel.run(30, 1, MoveUnit.Rotations)
 brick.printValue("deg", wheel.angle(), 1)
 ```
 
-## Step 6 - Time one revolution of the paired drive and display the measured seconds.
+## Step 6 - Measure rotation time
+
+Time one revolution of the paired drive and display the measured seconds.
 
 ```blocks
 let drive = motors.largeBC

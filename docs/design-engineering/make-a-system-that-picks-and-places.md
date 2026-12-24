@@ -22,7 +22,9 @@ Use the official [Pick and Place building instructions](https://assets.education
 
 Pick and Place repeatedly homes B, closes C for 500 ms, turns B until Gyro 2 reaches −45°, then opens C. In parallel, ambient light under 10% on Color 3 stops both motors and prevents another cycle.
 
-## Step 5 - Without a Cuboid, test the B turntable until it reaches the Touch 4 home stop.
+## Step 5 - Find the home position
+
+Without a Cuboid, test the B turntable until it reaches the Touch 4 home stop.
 
 ```blocks
 let turntable = motors.largeB
@@ -32,7 +34,9 @@ pauseUntil(() => sensors.touch4.isPressed())
 turntable.stop()
 ```
 
-## Step 6 - Reset Gyro 2 while stationary and test turning until it reaches −45°.
+## Step 6 - Test the gyro turn
+
+Reset Gyro 2 while stationary and test turning until it reaches −45°.
 
 ```blocks
 let turntable = motors.largeB

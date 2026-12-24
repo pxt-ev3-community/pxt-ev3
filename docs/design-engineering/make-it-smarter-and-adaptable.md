@@ -24,7 +24,9 @@ Build the Flower jaw on Medium motor A. Mount Color 3 so it measures ambient lig
 
 Flower opens when ambient light exceeds 67%, waits for Touch 1, closes quickly, opens again, then waits until light is at or below 67% and closes slowly. Each movement uses motor A with braking; this is a one-shot sequence.
 
-## Step 5 - Measure ambient light on Color 3 without switching to reflected-light mode.
+## Step 5 - Measure ambient light
+
+Measure ambient light on Color 3 without switching to reflected-light mode.
 
 ```blocks
 forever(function () {
@@ -33,7 +35,9 @@ forever(function () {
 })
 ```
 
-## Step 6 - Test opening above the light threshold, then check the close movement with a short Touch 1 bump.
+## Step 6 - Test opening and closing
+
+Test opening above the light threshold, then check the close movement with a short Touch 1 bump.
 
 ```blocks
 let jaw = motors.mediumA

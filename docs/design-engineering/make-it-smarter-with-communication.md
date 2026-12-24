@@ -24,7 +24,9 @@ Build the Gorilla with two arms driven by A and D. Point Ultrasonic 4 toward the
 
 Gorilla snores while waiting for a hand closer than 4 cm, raises arm A, waits for Touch 1, roars, and lowers A. It performs two arm/hand motion beats, waits for yellow on Color 3, then moves D down and A through two waves. The saved BrickCode path-following example is kept separately from this archived EV3 Lab interaction.
 
-## Step 5 - Wait until a hand is close to Ultrasonic 4, then raise arm A.
+## Step 5 - Test the ultrasonic trigger
+
+Wait until a hand is close to Ultrasonic 4, then raise arm A.
 
 ```blocks
 let armA = motors.largeA
@@ -32,7 +34,9 @@ pauseUntil(() => sensors.ultrasonic4.distance() < 4)
 armA.run(35, 120, MoveUnit.Degrees)
 ```
 
-## Step 6 - Add the Touch 1 bump response and test the roar before adding the rest of the gesture.
+## Step 6 - Test the touch response
+
+Add the Touch 1 bump response and test the roar before adding the rest of the gesture.
 
 ```blocks
 sensors.touch1.pauseUntil(ButtonEvent.Bumped)

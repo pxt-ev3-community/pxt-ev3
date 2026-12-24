@@ -36,7 +36,9 @@ Build the Track Rover with EV3 frames, two mirrored track assemblies, and Color 
 
 The Track Rover follows a path: white drives C at −100% while B stops; black and other colors drive B at −100% while C stops. At green or red it stops, plays the matching sound, waits one second, then drives until the sensor sees white or no color. The saved upstream BrickCode sample is retained as a distinct variant.
 
-## Step 5 - Check Color 3 readings on black, white, green, and red before moving.
+## Step 5 - Read the color sensor
+
+Check Color 3 readings on black, white, green, and red before moving.
 
 ```blocks
 forever(function () {
@@ -45,7 +47,9 @@ forever(function () {
 })
 ```
 
-## Step 6 - Test edge following slowly with white and non-white responses before adding marker sounds.
+## Step 6 - Test edge following
+
+Test edge following slowly with white and non-white responses before adding marker sounds.
 
 ```blocks
 let leftTrack = motors.largeB

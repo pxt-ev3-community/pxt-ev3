@@ -24,7 +24,9 @@ Build the sorter with the pusher on A and the drive on B/C. Mount Color 3 over t
 
 Sorter Bot checks up to five tiles. Blue travels to 35 cm, yellow to 20 cm, and red to 50 cm before the pusher advances 360° and the robot returns to 10 cm. Green stays in place; no tile shows Stop 1 and exits. The XML uses ±20% travel for all three routes.
 
-## Step 5 - Read Ultrasonic 4 near the wall and mark the 10, 20, 35, and 50 cm positions.
+## Step 5 - Measure wall distance
+
+Read Ultrasonic 4 near the wall and mark the 10, 20, 35, and 50 cm positions.
 
 ```blocks
 forever(function () {
@@ -33,7 +35,9 @@ forever(function () {
 })
 ```
 
-## Step 6 - Test one 360° pusher stroke on motor A independently of the drive.
+## Step 6 - Test the pusher
+
+Test one 360° pusher stroke on motor A independently of the drive.
 
 ```blocks
 let pusher = motors.mediumA

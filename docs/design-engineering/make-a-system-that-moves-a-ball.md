@@ -24,7 +24,9 @@ Build the Ball Conveyor with a motorized conveyor on A and a 20° gate on D. Pos
 
 Ball Conveyor waits for reflected light ≥3%, moves the conveyor A by 450°, and waits for Touch 4. A random route selects a green, orange, or red result. Gate D shifts 20° in opposite orders for two routes; the third route plays a ratchet. The conveyor returns after each cycle.
 
-## Step 5 - Read reflected light on Color 3 to distinguish an empty entry from a ball tile.
+## Step 5 - Measure reflected light
+
+Read reflected light on Color 3 to distinguish an empty entry from a ball tile.
 
 ```blocks
 forever(function () {
@@ -33,7 +35,9 @@ forever(function () {
 })
 ```
 
-## Step 6 - Test the 450° conveyor movement and return, then confirm Touch 4 marks the ball's arrival.
+## Step 6 - Test the conveyor
+
+Test the 450° conveyor movement and return, then confirm Touch 4 marks the ball's arrival.
 
 ```blocks
 let conveyor = motors.largeA

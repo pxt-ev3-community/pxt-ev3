@@ -24,7 +24,9 @@ Build the Turtle sensor model with the Gyro on input 2. Keep the model still whi
 
 Turtle uses gyro angle bands to select light, eyes, and sound: above 45° awake/green, 0–45° love/green pulse, below −45° dizzy/red pulse, and −45–0° awake/orange. It sleeps and snores until the first turn, then checks again once per second.
 
-## Step 5 - Reset the gyro while still and watch the sign of its angle during a slow turn.
+## Step 5 - Check the gyro angle
+
+Reset the gyro while still and watch the sign of its angle during a slow turn.
 
 ```blocks
 sensors.gyro2.reset()
@@ -34,7 +36,9 @@ forever(function () {
 })
 ```
 
-## Step 6 - Add the sleeping state and wait for the first nonzero angle before showing the wake response.
+## Step 6 - Test the wake response
+
+Add the sleeping state and wait for the first nonzero angle before showing the wake response.
 
 ```blocks
 sensors.gyro2.reset()
