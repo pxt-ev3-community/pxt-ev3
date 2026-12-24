@@ -2,6 +2,7 @@
     "name": "nxt-ultrasonic-sensor",
     "description": "LEGO® MINDSTORMS® NXT Ultrasonic Sensor support - beta",
     "public": true,
+    "icon": "/static/packages/nxt-ultrasonic-sensor/icon.png",
     "weight": 66,
     "searchOnly": false,
     "dependencies": {
