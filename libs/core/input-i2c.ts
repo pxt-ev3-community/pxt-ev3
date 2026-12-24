@@ -22,7 +22,7 @@ namespace sensors.internal {
         TypeData = 0, // Types
         Port = 56, // int8
         Mode = 57, // int8
-        Size = 58
+        Size = 60
     }
 
     /**
@@ -37,7 +37,14 @@ namespace sensors.internal {
         WrData = 9, // int8[32]
         RdLng = 41, // int8
         RdData = 42, //int8[32]
-        Size = 74,
+        Size = 76,
+    }
+
+    const enum IICResult {
+        OK = 0,
+        BUSY = 1,
+        FAIL = 2,
+        STOP = 4
     }
 
     /**
@@ -90,9 +97,10 @@ namespace sensors.internal {
      */
     function transactionI2c(port: number, deviceAddress: number, writeBuf: number[], readLen: number, repeat: number = 0, time: number = 0) {
         if (port < 0) return;
+        const rep = Math.clamp(0, 255, repeat | 0);
         const i2cData = output.createBuffer(IICDat.Size);
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.Port, port);
-        i2cData.setNumber(NumberFormat.UInt8LE, IICDat.Repeat, Math.clamp(0, 255, repeat | 0));
+        i2cData.setNumber(NumberFormat.UInt8LE, IICDat.Repeat, rep);
         i2cData.setNumber(NumberFormat.Int16LE, IICDat.Time, Math.clamp(0, 32767, time | 0));
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.WrLng, writeBuf.length + 1);
         for (let i = 0; i < writeBuf.length; i++) {
@@ -100,7 +108,31 @@ namespace sensors.internal {
         }
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.WrData, deviceAddress);
         i2cData.setNumber(NumberFormat.Int8LE, IICDat.RdLng, readLen);
-        getI2cMM().ioctl(IO.IIC_SETUP, i2cData);
+
+        const start = control.millis();
+        let submitted = false;
+        while (true) {
+            i2cData.setNumber(NumberFormat.Int32LE, IICDat.Result, IICResult.BUSY);
+            getI2cMM().ioctl(IO.IIC_SETUP, i2cData);
+            const res = i2cData.getNumber(NumberFormat.Int32LE, IICDat.Result);
+            if (res == IICResult.BUSY) {
+                submitted = true;
+                // Continuous repeat (0 -> 0xFF in d_iic) must not be polled once queued,
+                // because d_iic resets Repeat==0xFF to STOP on every subsequent IIC_SETUP call.
+                if (rep == 0) break;
+            } else if (res == IICResult.OK || res == IICResult.FAIL) {
+                // In EV3 d_iic, an immediate OK/FAIL before submission drains a stale
+                // completion (setting IicPort.Result = STOP) without queuing WrData yet.
+                if (submitted) break;
+                submitted = true;
+                if (control.millis() - start >= 250) break;
+                continue;
+            } else {
+                break;
+            }
+            if (control.millis() - start >= 250) break;
+            pause(2);
+        }
     }
 
     /**

@@ -82,8 +82,19 @@ sensors.nxtSound1.setDbRange(4095, 0)
 sensors.nxtSound1.setDbARange(4095, 0)
 ```
 
+## NXT Ultrasonic
+
+```cards
+sensors.nxtUltrasonic1.distance(NXTUltrasonicUnit.Centimeters)
+sensors.nxtUltrasonic1.singleShot(NXTUltrasonicUnit.Centimeters)
+sensors.nxtUltrasonic1.presence()
+sensors.nxtUltrasonic1.turnOff()
+sensors.nxtUltrasonic1.reset()
+```
+
 ```package
 nxt-touch-sensor
 nxt-light-sensor
 nxt-sound-sensor
+nxt-ultrasonic-sensor
 ```
