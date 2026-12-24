@@ -14,7 +14,7 @@ Design an autonomous vehicle that follows user-defined driving commands. Map a r
 
 How would you describe your route using just four direction buttons?
 
-## Step 3 - Build the vehicle @unplugged
+## Step 3 - Build the vehicle
 
 Build the Robot Educator Driving Base with the official [EV3 Rem Driving Base instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt2e5749e65f653497/5ec662896b4f987c36ce2048/ev3-rem-driving-base.pdf?locale=en-us). Use large motors B (left) and C (right), and keep the EV3 Brick direction buttons accessible. The programs use Left=1, Right=3, Up=4, and Down=5; the center button does not move the vehicle.
 

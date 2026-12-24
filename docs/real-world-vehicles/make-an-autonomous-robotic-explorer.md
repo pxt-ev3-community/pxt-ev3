@@ -14,7 +14,7 @@ Design and build a robotic explorer that follows a path and communicates its pos
 
 Where could you mount a sensor so it can follow the edge of a line?
 
-## Step 3 - Build and mark a route @unplugged
+## Step 3 - Build and mark a route
 
 Build a two-wheel base with large motors B (left) and C (right), and place one color sensor over the left edge of a black line on a white surface. The adapted example uses sensor S3. Add short blue and green station markers across the sensor path and a red finish marker. Confirm the sensor can distinguish all surfaces at its operating height.
 

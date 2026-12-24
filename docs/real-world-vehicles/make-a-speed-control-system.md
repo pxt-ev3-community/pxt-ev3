@@ -14,7 +14,7 @@ Design a cruise control system that changes a vehicle's speed with the touch of 
 
 Which button will increase the speed? Which will slow the vehicle down?
 
-## Step 3 - Build the vehicle @unplugged
+## Step 3 - Build the vehicle
 
 Build the Robot Educator Driving Base with the official [EV3 Touch Sensor Driving Base instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt21b1ad4aeb504517/5ec6621356542b5199dba9df/ev3-touch-sensor-driving-base.pdf?locale=en-us). Use two touch sensors as the increase and decrease controls. Motors are B (left) and C (right); sensors are S1 and S2. Check that the sensors release cleanly and that the wheels turn freely.
 
