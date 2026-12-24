@@ -556,7 +556,10 @@ export function showEv3ConnectionFailedDialogAsync(transportType?: DeployTranspo
                             <div>
                                 <strong>{lf("Just reconnected?")}</strong>
                                 <div style={{ fontSize: "15px", marginTop: "0.25rem" }}>
-                                    {lf("Wait 2–3 seconds for your computer to detect the brick, then click 'Retry'.")}
+                                    {jsxLF(
+                                        lf("Wait a few seconds for your computer to detect the brick, then click {0}."),
+                                        <strong>'{lf("Retry")}'</strong>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -567,9 +570,10 @@ export function showEv3ConnectionFailedDialogAsync(transportType?: DeployTranspo
                                 <strong>{lf("Check the cable")}</strong>
                                 <div style={{ fontSize: "15px", marginTop: "0.25rem" }}>
                                     {jsxLF(
-                                        lf("Make sure the {0} cable is firmly plugged into the {1} port on the top of the EV3 and into your computer."),
+                                        lf("Make sure the {0} cable is firmly plugged into the {1} port on the top of the EV3 and into your computer. When connected, {2} should appear next to the battery icon on the EV3 screen."),
                                         <strong>'miniUSB'</strong>,
-                                        <strong>'PC'</strong>
+                                        <strong>'PC'</strong>,
+                                        <strong>'USB'</strong>
                                     )}
                                 </div>
                             </div>
