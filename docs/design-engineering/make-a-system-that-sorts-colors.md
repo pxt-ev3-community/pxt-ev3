@@ -4,7 +4,7 @@
 
 Design a system that identifies at least three LEGO element colors and sorts them to separate locations. Use the distance sensor to place each color in its own bin.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -98,10 +98,8 @@ for (let item = 0; item < 5; item++) {
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a System That Sorts Colors*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-sorts-colors/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a System That Sorts Colors](https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-sorts-colors/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta4ba81fee7212534/5ec7f2da6b04f30466634a23/that-sorts-colors.ev3?locale=en-us).

@@ -4,7 +4,7 @@
 
 Program Speed Bot to travel a chosen distance and calculate its average speed. Compare the displayed value with measured distance divided by time; repeat the run to compare different selected distances.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -66,10 +66,8 @@ pause(2000)
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move And Display Speed*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-and-display-speed/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Move And Display Speed](https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-and-display-speed/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt416f973985692346/5ec7ee35daab7c7c2a552cd2/display-speed-program.ev3?locale=en-us).

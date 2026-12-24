@@ -4,7 +4,7 @@
 
 Build a creature that adapts to light and dark. Use the Flower's jaw to make a visible behavior change above and below the 67% ambient-light threshold, with Touch 1 as the interaction.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -66,10 +66,8 @@ jaw.run(5, 130, MoveUnit.Degrees)
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter and Adaptable*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-adaptable/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter and Adaptable](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-adaptable/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt5e491e3cd2b7ac3d/5ec7f02fab6c6a270bffe87f/and-adaptable.ev3?locale=en-us).

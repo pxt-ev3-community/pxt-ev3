@@ -4,7 +4,7 @@
 
 Design a robotic creature that senses a nearby threat and responds by moving. Decide how it should wander, how close an object must be, and how you will know it has escaped.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -110,10 +110,8 @@ Place the insect on a clear test area. Start the program, then bring a safe obje
 
 Describe one part of the design that worked and one change you made. Does the insect respond clearly when an object is detected? Try a different leg arrangement, threshold distance, or pivot duration. Explain the change in a short video, a deconstruction photo guide, or a commented program image.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter and Faster*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-faster/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter and Faster](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-faster/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt4149837a699b0c80/5ec7efd1bdc37e61dc296f36/and-faster.ev3?locale=en-us).

@@ -6,7 +6,7 @@ Design a system that follows a path and communicates its position at least twice
 
 ![EV3 brick and LEGO elements](/static/lessons/make-it-communicate/ev3-plus-parts.jpg)
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -132,10 +132,8 @@ Put the rover on the path, click **Download**, and start the program on the EV3 
 
 Describe what each subsystem does: movement, sensing, and reporting. Record the finished rover and explain how the program communicates its position. Make a photo guide by removing the model in reverse order or share a commented image of the blocks.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a System That Communicates*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-communicates/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a System That Communicates](https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-communicates/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltad2e0bfc8d8afc2e/5ec7f34d8f512b0f851f6d6d/that-communicates.ev3?locale=en-us).

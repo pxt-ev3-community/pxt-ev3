@@ -4,7 +4,7 @@
 
 Design a creature that interprets different signals and responds with different behaviors. Use proximity, touch, and a yellow marker as separate messages, and make each response easy to recognize.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -92,10 +92,8 @@ for (let wave = 0; wave < 2; wave++) {
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter With Communication*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-with-communication/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter With Communication](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-with-communication/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt98dd5e7e2085addc/5ec7f068d5c7d2262a38d826/with-communication.ev3?locale=en-us).

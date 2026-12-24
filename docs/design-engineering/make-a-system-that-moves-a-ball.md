@@ -4,7 +4,7 @@
 
 Design a system that moves a ball 90° from one location to another. Make the conveyor wait for a ball, choose a route, and return ready for the next one.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -84,10 +84,8 @@ forever(function () {
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make a System That Moves a Ball*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-moves-a-ball/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a System That Moves a Ball](https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-moves-a-ball/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt222a12a5cdcc5d63/5ec7f1485a704c3e9ae13442/that-moves-a-ball.ev3?locale=en-us).

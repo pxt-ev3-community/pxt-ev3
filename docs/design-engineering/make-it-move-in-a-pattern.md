@@ -4,7 +4,7 @@
 
 Draw a repeatable three-sided pattern. Compare the completed shape with the expected triangle and note how motor angle, tyre traction, and surface grip affect the turn.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -65,10 +65,8 @@ for (let side = 0; side < 3; side++) {
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Move In A Pattern*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-in-a-pattern/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Move In A Pattern](https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-in-a-pattern/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt51a10a4447fe6bb7/5ec7ef3c2238e044d39d2b10/in-a-pattern.ev3?locale=en-us).

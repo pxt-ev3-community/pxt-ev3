@@ -4,7 +4,7 @@
 
 Build a creature that senses food and moves to get it. Use a red food marker, mouth distance, and gentle hand movement to make the feeding and resting states visible.
 
-**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
 ## Step 2 - Watch the lesson video @unplugged
 
@@ -80,10 +80,8 @@ brick.setStatusLight(StatusLight.Off)
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-### Source
+## Source
 
-Adapted from the LEGO® Education MINDSTORMS® EV3 lesson *Make It Smarter and Healthier*.
-
-Official LEGO Education lesson page: https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-healthier/
+Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter and Healthier](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-healthier/).
 
 Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltd83f43415622edc8/5ec7f0be6b04f304666349c9/and-healthier.ev3?locale=en-us).
