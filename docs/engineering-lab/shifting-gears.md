@@ -98,7 +98,7 @@ forever(() => {
 ```
 ## Step 8 - Download and test
 
-Download and repeat three runs for each gear train. Start from the same marked position and keep the sensor perpendicular to the wall. Record distance, elapsed time, vehicle speed and motor rev/s. If the vehicle drives toward the wall or readings are out of range, correct orientation before recording.
+Run each gear train three times from the same mark. Aim the sensor squarely at the wall. Record the displayed distance, vehicle speed and motor rev/s. To estimate elapsed seconds for one turn, divide 1 by the motor rev/s. Drive away from the wall within sensor range.
 
 ## Source
 
