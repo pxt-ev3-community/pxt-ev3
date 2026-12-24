@@ -4,6 +4,8 @@
 
 What could three Martian rocks tell us about the planet's past? Work out how to collect the samples in a single trip. A rock only counts when you deliver it to base.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ![The robot lining up its raised collector with a white-topped rock sample](/static/space-challenge/return-the-rock-samples/mission.jpg)
 
 

@@ -4,6 +4,8 @@
 
 The Mars Outpost needs electricity. How could a rover unfold a solar array without knocking it over? Find the green stripe, line up with the handle and turn it until the panel stays upright.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ![The robot turning the handle under the extended blue solar array](/static/space-challenge/secure-the-power-supply/mission.jpg)
 
 

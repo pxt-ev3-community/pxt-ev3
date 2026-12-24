@@ -4,6 +4,8 @@
 
 The lunar base has two astronauts. How could a robot tell them apart? Read the markers, lift the flight commander and set her down inside the base area.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ![The crew attachment pointing toward two astronauts and their light and dark tiles](/static/space-challenge/assemble-your-crew/mission.jpg)
 
 

@@ -4,6 +4,8 @@
 
 The Mars Science Laboratory (MSL) rover is stuck on a crater rim. Can you pull it free without tipping it? The rescue is complete when all six wheels rest on the mat, clear of the crater.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ![The collector reaching over the MSL rover at the crater rim](/static/space-challenge/free-the-msl-robot/mission.jpg)
 
 

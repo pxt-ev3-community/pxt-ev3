@@ -4,6 +4,8 @@
 
 This is the final mission. Finish your other attempts before launching. Follow the edge of Earth to the launcher, press its button and send the rocket all the way to Mars to activate the outpost.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ![The launcher arm over the button behind the rocket on Earth](/static/space-challenge/initiate-launch/mission.jpg)
 
 

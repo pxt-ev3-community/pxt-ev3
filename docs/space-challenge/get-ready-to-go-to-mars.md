@@ -4,6 +4,8 @@
 
 What would a crew need to live on Mars? Pick one job a robot could do before the astronauts arrive. Your team will build a model for that job and prepare a rover for its first test.
 
+**Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11-14)
+
 ![A rover exploring the surface of Mars](/static/space-challenge/get-ready-to-go-to-mars/rover.jpg)
 
 
