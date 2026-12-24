@@ -126,7 +126,7 @@ forever(function () {
 
 For a 56 mm wheel, start with `fullSpeedMmPerSecond` set to 489. Calibrate it on your base. The motor command is limited to ±100% even if the requested speed keeps increasing.
 
-Check ``||sensors:touch is pressed||`` in ``||loops:forever||``. Hold S1 to add 10 mm/s every 200 ms. Stop the program to halt this one-button version.
+Check ``||sensors:touch is pressed||`` in ``||basic:forever||``. Hold S1 to add 10 mm/s every 200 ms. Stop the program to halt this one-button version.
 
 ```blocks
 let speed = 0
@@ -148,7 +148,7 @@ forever(function () {
 
 ## Step 10 - MicroPython — Increase and Decrease Speed
 
-Sample both buttons with ``||sensors:touch is pressed||`` and use ``||loops:pause||`` for 200 ms. Holding both should leave the request unchanged.
+Sample both buttons with ``||sensors:touch is pressed||`` and use ``||basic:pause||`` for 200 ms. Holding both should leave the request unchanged.
 
 ```blocks
 let speed = 0

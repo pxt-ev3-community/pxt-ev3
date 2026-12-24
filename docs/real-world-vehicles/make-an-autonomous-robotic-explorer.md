@@ -22,7 +22,7 @@ See the LEGO building ideas for the [motor and wheel](https://le-www-live-s.lego
 
 ## Step 4 - Identify the surfaces
 
-Use ``||sensors:color sensor color||`` with ``||brick:show number||`` in a ``||loops:forever||`` loop. Pass each marker under S3. Write down the readings for the line, background and three markers.
+Use ``||sensors:color sensor color||`` with ``||brick:show number||`` in a ``||basic:forever||`` loop. Pass each marker under S3. Write down the readings for the line, background and three markers.
 
 ```blocks
 forever(function () {
