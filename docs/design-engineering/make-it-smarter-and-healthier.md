@@ -14,15 +14,11 @@ Build a creature that senses food and moves to get it. Use a red food marker, mo
 
 ## Step 3 - Build the system
 
-Build the Anglerfish mouth on Medium motor A. Aim Color 2 at the red food token and Ultrasonic 3 into the mouth so it can detect the food's arrival. Mount Gyro 4 securely to sense when the hand-held fish stops moving.
-
-**Connections:** Use Medium motor **A** for the jaw, Color sensor **input 2** for red food, Ultrasonic sensor **input 3** inside the mouth, and Gyro sensor **input 4** to detect movement.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdd4432eda451bdd1/5ec7f0faf8b8c35280dbd096/anglerfish-bi.pdf?locale=en-us)
+Connect Medium motor **A** to the Anglerfish jaw. Aim the color sensor on **2** at the red food and the ultrasonic sensor on **3** into the mouth. Secure the gyro on **4** to detect when the fish stops turning. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltdd4432eda451bdd1/5ec7f0faf8b8c35280dbd096/anglerfish-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 
-Anglerfish checks for red food once per second. On red, it opens A, waits until food is within 4 cm, closes the jaw, crunches, and pauses. Without red, it shows orange pulse. When gyro rate reaches zero, the fish shows Knocked Out, flashes red, plays Blip 3, and stops.
+Anglerfish checks for red food once per second. On red, it opens A, waits until food is within 4 cm, closes the jaw, crunches, and pauses. Without red, it shows orange pulse. If the gyro rate is zero at the end of a cycle, the fish shows Knocked Out, lights up red, plays Blip 3 and switches the light off.
 
 ## Step 5 - Measure the gyro rate
 

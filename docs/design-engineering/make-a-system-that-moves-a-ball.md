@@ -14,11 +14,7 @@ Design a system that moves a ball 90° from one location to another. Make the co
 
 ## Step 3 - Build the system
 
-Build the Ball Conveyor with a motorized conveyor on A and a 20° gate on D. Position Color 3 at the entry tile and Touch 4 where the ball reaches the conveyor end. Arrange the path so the gate directs the ball 90° between locations.
-
-**Connections:** Use Large motor **A** for the conveyor, Medium motor **D** for the gate, Color sensor **input 3** for the entry tile, and Touch sensor **input 4** for ball arrival.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blte4f7e1319ea93b35/5ec7f197a8bb8c02ad277afc/ball-conveyor-bi.pdf?locale=en-us)
+Drive the conveyor with Large motor **A** and the 20° gate with Medium motor **D**. Aim the color sensor on **3** at the entry tile. Place the touch sensor on **4** at the end. Set up a 90° bend in the ball path. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blte4f7e1319ea93b35/5ec7f197a8bb8c02ad277afc/ball-conveyor-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 

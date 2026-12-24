@@ -14,11 +14,7 @@ Build a creature that adapts to light and dark. Use the Flower's jaw to make a v
 
 ## Step 3 - Build the system
 
-Build the Flower jaw on Medium motor A. Mount Color 3 so it measures ambient light around the model. Mount Touch 1 where a brief press can trigger the jaw; keep the jaws clear of a hard stop.
-
-**Connections:** Use Medium motor **A** for the jaw, Color sensor **input 3** in ambient-light mode, and Touch sensor **input 1** for a bump.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt34e03e40d16bec30/5ec7f0476b79b57b4beaeae9/flower-bi.pdf?locale=en-us)
+Drive the Flower jaw with Medium motor **A**. Keep it clear of hard stops. Position the color sensor on **3** to measure ambient light and the touch sensor on **1** for a short press and release. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt34e03e40d16bec30/5ec7f0476b79b57b4beaeae9/flower-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 

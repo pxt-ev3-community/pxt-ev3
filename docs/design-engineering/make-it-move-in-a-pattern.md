@@ -14,11 +14,7 @@ Draw a repeatable three-sided pattern. Compare the completed shape with the expe
 
 ## Step 3 - Build the system
 
-Build Plot Bot with a pen fixed to the frame and Large motors on B and C. Raise the pen for the first direction check; lower it only after confirming negative speed moves forward.
-
-**Connections:** Use Large motors **B and C** for the drive. Their individual encoders are cleared before the pattern. The reversed mounting makes negative speed the forward direction.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta6bf2d2516b6309c/5ec7ef635a704c3e9ae133dc/plot-bot-bi.pdf?locale=en-us)
+Fit Plot Bot with a pen and Large motors **B** and **C**. Raise the pen and check that negative speed drives the robot forward. Lower the pen for the pattern. Reset both encoders before drawing. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta6bf2d2516b6309c/5ec7ef635a704c3e9ae133dc/plot-bot-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 

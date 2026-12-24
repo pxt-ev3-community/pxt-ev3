@@ -14,11 +14,7 @@ Program Speed Bot to travel a chosen distance and calculate its average speed. C
 
 ## Step 3 - Build the system
 
-Build a two-motor Speed Bot with Large motors on B and C. Keep both wheels the same diameter (the sample assumes 5.6 cm). The sample measures motor C while the pair travels together.
-
-**Connections:** Use Large motors **B and C** for the drive. Motor **C** is the single-motor encoder used for the distance calculation. Timer 1 measures elapsed seconds.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt6b342666e748e5fa/5ec7ee4eadecb845b74f4c01/speed-bot-bi.pdf?locale=en-us)
+Fit Speed Bot with matching 5.6 cm wheels and Large motors **B** and **C**. Both motors drive the vehicle. Use the encoder on C for distance and timer 1 for elapsed seconds. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt6b342666e748e5fa/5ec7ee4eadecb845b74f4c01/speed-bot-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 

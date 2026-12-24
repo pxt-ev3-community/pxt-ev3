@@ -22,7 +22,7 @@ Build the Turtle sensor model with the Gyro on input 2. Keep the model still whi
 
 ## Step 4 - Program the behavior
 
-Turtle uses gyro angle bands to select light, eyes, and sound: above 45° awake/green, 0–45° love/green pulse, below −45° dizzy/red pulse, and −45–0° awake/orange. It sleeps and snores until the first turn, then checks again once per second.
+Turtle snores until the first turn. It then checks the gyro every second. Above 45° it shows awake eyes and green. Above 0° through 45° it shows love eyes and pulsing green. From −45° to 0° it shows awake eyes and orange. Below −45° it shows dizzy eyes and pulsing red.
 
 ## Step 5 - Check the gyro angle
 

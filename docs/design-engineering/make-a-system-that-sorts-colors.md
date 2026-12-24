@@ -14,15 +14,11 @@ Design a system that identifies at least three LEGO element colors and sorts the
 
 ## Step 3 - Build the system
 
-Build the sorter with the pusher on A and the drive on B/C. Mount Color 3 over the tile and Ultrasonic 4 toward the wall so the three sorting distances can be measured. Keep the pusher clear of the drive wheels.
-
-**Connections:** Use Large motors **B and C** for travel, Medium motor **A** for the pusher, Color sensor **input 3**, and Ultrasonic sensor **input 4** for distance to the wall.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltf4e8fd4e006765fa/5ec7f3141df2000f9ba9804a/sorter-bot-bi.pdf?locale=en-us)
+Use Large motors **B** and **C** for travel and Medium motor **A** for the pusher. Keep the pusher clear of the wheels. Aim the color sensor on **3** at the tile and the ultrasonic sensor on **4** at the wall. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltf4e8fd4e006765fa/5ec7f3141df2000f9ba9804a/sorter-bot-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 
-Sorter Bot checks up to five tiles. Blue travels to 35 cm, yellow to 20 cm, and red to 50 cm before the pusher advances 360° and the robot returns to 10 cm. Green stays in place; no tile shows Stop 1 and exits. The XML uses ±20% travel for all three routes.
+Press Enter to check up to five tiles. Yellow goes to 20 cm, red to 50 cm and blue to 35 cm. The pusher turns 360° and the robot returns to 10 cm. Green is ejected in place. No color ends the run with a stop image. Other detected colors follow the blue route.
 
 ## Step 5 - Measure wall distance
 

@@ -130,7 +130,7 @@ forever(function () {
 
 ## Step 9 - Download and test
 
-Put the rover on the path, click **Download**, and start the program on the EV3 Brick. Check that it follows the route and reports green and red once each. If it misses a checkpoint, lower the speed or make the color mark wider. If it turns away from the line, reverse the relevant motor direction.
+**Download** and check that the rover reports green and red. The saved version can repeat a sound while a marker remains visible. Use the Step 7 version to wait until the sensor leaves each marker. If it misses a marker, slow down or widen it. If it turns away, check motor direction.
 
 ## Step 10 - Review and communicate
 

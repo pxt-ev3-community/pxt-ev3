@@ -14,11 +14,7 @@ Build the Bevel Bot to travel about 100 cm. Measure its actual path and compare 
 
 ## Step 3 - Build the system
 
-Build and check the Bevel Bot with its medium motor on A. Keep the large wheels free to roll as supports. Mark a one-metre lane so the display can be compared with the measured result.
-
-**Connections:** Use the **Medium motor on A** for the Bevel Bot. Its large wheels are supports, not driven wheels. The archived sample uses a 20:12 gear relationship, so about 10.6 wheel turns become 17.7 motor turns.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltb8fcea24f884776e/5ec7ee057c56c17cfc08a73d/bevel-bot-bi.pdf?locale=en-us)
+Use a Medium motor on **A** to drive Bevel Bot. The large wheels roll freely. With the 20:12 gearing, 10.6 wheel turns take about 17.7 motor turns. Mark a one-metre lane to compare the target with actual travel. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltb8fcea24f884776e/5ec7ee057c56c17cfc08a73d/bevel-bot-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 

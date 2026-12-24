@@ -14,15 +14,11 @@ Design a creature that interprets different signals and responds with different 
 
 ## Step 3 - Build the system
 
-Build the Gorilla with two arms driven by A and D. Point Ultrasonic 4 toward the approaching hand, place Touch 1 where the hand can bump it, and aim Color 3 at the yellow floor marker that ends the gesture.
-
-**Connections:** Use Large motors **A and D**, Touch sensor **input 1**, Color sensor **input 3**, and Ultrasonic sensor **input 4**. The EV3 Lab version uses all four; the saved BrickCode example uses ultrasonic and color.
-
-[View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3b89ca62aa7580f7/5ec7f0a459887152794248b2/gorilla-bi.pdf?locale=en-us)
+Use Large motors **A** and **D** for the Gorilla arms. Aim the ultrasonic sensor on **4** toward the hand. Position the touch sensor on **1** for a bump and the color sensor on **3** over the yellow marker. [View Building Instructions](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt3b89ca62aa7580f7/5ec7f0a459887152794248b2/gorilla-bi.pdf?locale=en-us)
 
 ## Step 4 - Program the behavior
 
-Gorilla snores while waiting for a hand closer than 4 cm, raises arm A, waits for Touch 1, roars, and lowers A. It performs two arm/hand motion beats, waits for yellow on Color 3, then moves D down and A through two waves. The saved BrickCode path-following example is kept separately from this archived EV3 Lab interaction.
+Gorilla snores while waiting for a hand closer than 4 cm, raises arm A, waits for Touch 1, roars, and lowers A. It performs two arm/hand motion beats, waits for yellow on Color 3, then moves D down and A through two waves.
 
 ## Step 5 - Test the ultrasonic trigger
 
