@@ -31,7 +31,7 @@ namespace pxsim {
         WrData = 9, // int8[32]
         RdLng = 41, // int8
         RdData = 42, // int8[32]
-        Size = 74
+        Size = 76
     }
 
     enum IICStr {
@@ -57,6 +57,11 @@ namespace pxsim {
     }
 
     export class EV3I2cState {
+
+        // Tracks per-port finite (repeat > 0) IIC_SETUP transfers awaiting the second ioctl poll
+        // that drains completion (OK -> STOP), matching EV3 kernel d_iic.c semantics so
+        // transactionI2c() runs identically on hardware and simulator.
+        private pendingSetupDone: boolean[] = [false, false, false, false];
 
         constructor() {
             const data = new Uint8Array(IICOff.Size);
@@ -93,6 +98,7 @@ namespace pxsim {
                         }
                         case I2cIO.IIC_SET_CONN: {
                             for (let port = 0; port < DAL.NUM_INPUTS; port++) {
+                                this.pendingSetupDone[port] = false;
                                 const connection = buf.data[DevConOff.Connection + port];
                                 const mode = buf.data[DevConOff.Mode + port];
                                 const node = ev3board().getInputNodes()[port];
@@ -107,6 +113,15 @@ namespace pxsim {
                             const repeat = buf.data[IICDat.Repeat];
                             const wrLng = buf.data[IICDat.WrLng];
                             const rdLng = buf.data[IICDat.RdLng];
+                            // Second ioctl for a finite (repeat > 0) transfer: report OK (0) and return port to STOP.
+                            if (port >= 0 && port < DAL.NUM_INPUTS && this.pendingSetupDone[port]) {
+                                this.pendingSetupDone[port] = false;
+                                buf.data[IICDat.Result] = 0;
+                                buf.data[IICDat.Result + 1] = 0;
+                                buf.data[IICDat.Result + 2] = 0;
+                                buf.data[IICDat.Result + 3] = 0;
+                                return 0;
+                            }
                             const node = ev3board().getInputNodes()[port];
                             if (node && node.getInterface() === DeviceInterface.I2C && wrLng >= 1) {
                                 const deviceAddress = buf.data[IICDat.WrData];
@@ -119,6 +134,11 @@ namespace pxsim {
                                 const i2cNode = node as I2CSensorNode;
                                 i2cNode.setupI2c(deviceAddress, writeBytes, clampedRd, repeat);
                                 this.writePortData(data, port, i2cNode);
+                            }
+                            // Keep caller's Result = BUSY (1) on initial submission; repeat == 0 stays
+                            // queued for continuous polling while repeat > 0 completes on the next poll.
+                            if (port >= 0 && port < DAL.NUM_INPUTS && repeat > 0) {
+                                this.pendingSetupDone[port] = true;
                             }
                             return 0;
                         }
