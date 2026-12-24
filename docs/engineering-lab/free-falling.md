@@ -4,6 +4,8 @@
 
 How can you time a falling object with a touch sensor and use the result to estimate gravitational acceleration? Run the Drop Tower only when the landing switch is free, record valid drops, and compare the estimate with about 9.8 m/s².
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Explore the lesson example @unplugged
 
 [![A skydiver in free fall](/static/engineering-lab/free-falling/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/)

@@ -4,6 +4,8 @@
 
 Can you measure the slope angle at the instant a test object first starts to slide? Use the angle to estimate the coefficient of friction. Repeat with different surfaces and compare three trials for each material.
 
+**Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Explore the lesson example @unplugged
 
 [![Grip and friction](/static/engineering-lab/sliding-down-a-slope/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/)

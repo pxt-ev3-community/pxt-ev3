@@ -4,6 +4,8 @@
 
 What changes when two gear trains turn at the same speed? Compare the left pointer as a direct-drive reference with the gears attached to the right pointer. Predict both direction and number of turns before each run.
 
+**Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Explore the lesson example @unplugged
 
 [![Meshing gears](/static/engineering-lab/first-gear/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/2-first-gear/)

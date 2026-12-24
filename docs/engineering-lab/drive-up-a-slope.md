@@ -4,6 +4,8 @@
 
 How can a gear train help a robot climb a ramp? Start with the Gear Bot example, then change one mechanical or programming factor at a time. Increase ramp angle across trials and record whether the robot reaches the top.
 
+**Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11-14)
+
 ## Step 2 - Watch the lesson video @unplugged
 
 [![Watch the Gear Bot sample solution](/static/engineering-lab/drive-up-a-slope/preview.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=208975f69cf2d06f07f958f56b856dcb&source=embed&photo%5fid=19857959&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
