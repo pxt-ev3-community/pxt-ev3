@@ -257,6 +257,11 @@ namespace pxsim.visuals {
                     view = new DistanceSliderControl(this.element, this.defs, state, port);
                     break;
                 }
+                case NodeType.NXTUltrasonicSensor: {
+                    const state = ev3board().getInputNodes()[port] as NXTUltrasonicSensorNode;
+                    view = new DistanceSliderControl(this.element, this.defs, state, port);
+                    break;
+                }
                 case NodeType.InfraredSensor: {
                     const state = ev3board().getInputNodes()[port] as InfraredSensorNode;
                     if (state.getMode() == InfraredSensorMode.Proximity)
@@ -328,6 +333,8 @@ namespace pxsim.visuals {
                     view = new NXTLightSensorView(port); break;
                 case NodeType.NXTSoundSensor:
                     view = new NXTSoundSensorView(port); break;
+                case NodeType.NXTUltrasonicSensor:
+                    view = new NXTUltrasonicSensorView(port); break;
                 case NodeType.Brick:
                     //return new BrickView(0);
                     view = this.layoutView.getBrick(); break;

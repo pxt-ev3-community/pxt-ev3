@@ -29,12 +29,14 @@ namespace sensors {
     //% fixedInstances
     export class NXTUltrasonicSensor extends internal.I2cSensor {
         private measurementMode: number;
+        private unit: NXTUltrasonicUnit;
         private polling: boolean;
         private modeSeq: number;
 
         constructor(port: number) {
             super(port);
             this.measurementMode = NXTUltrasonicMode.Continuous;
+            this.unit = NXTUltrasonicUnit.Centimeters;
             this.polling = false;
             this.modeSeq = 0;
         }
@@ -64,7 +66,8 @@ namespace sensors {
             if (this.measurementMode === NXTUltrasonicMode.EventCapture) {
                 return [val !== 0 && val !== 255 ? "det" : "none"];
             }
-            return [`${val}cm`];
+            const suffix = this.unit === NXTUltrasonicUnit.Inches ? "in" : "cm";
+            return [`${this.convertUnit(val, this.unit)}${suffix}`];
         }
 
         /**
@@ -115,7 +118,7 @@ namespace sensors {
          * @param unit the unit of measurement (cm or in), eg: NXTUltrasonicUnit.Centimeters
          */
         //% blockId=nxtUltrasonicDistance
-        //% block="**nxt ultrasonic** $this|distance ($unit)"
+        //% block="**nxt ultrasonic** $this|distance $unit"
         //% blockNamespace=sensors
         //% weight=99
         //% blockGap=8
@@ -128,6 +131,10 @@ namespace sensors {
         //% this.fieldOptions.width=300
         //% help=sensors/nxt-ultrasonic-sensor/distance
         distance(unit: NXTUltrasonicUnit = NXTUltrasonicUnit.Centimeters): number {
+            this.unit = unit;
+            if (this.measurementMode === NXTUltrasonicMode.Continuous) {
+                this._setMode(unit);
+            }
             if (!this.isActive()) return this.convertUnit(255, unit);
             if (this.measurementMode !== NXTUltrasonicMode.Continuous && this.measurementMode !== NXTUltrasonicMode.SingleShot) {
                 this.setMode(NXTUltrasonicMode.Continuous);
@@ -142,7 +149,7 @@ namespace sensors {
          * @param unit the unit of measurement (cm or in), eg: NXTUltrasonicUnit.Centimeters
          */
         //% blockId=nxtUltrasonicSingleShot
-        //% block="**nxt ultrasonic** $this|single-shot ($unit)"
+        //% block="**nxt ultrasonic** $this|single-shot $unit"
         //% blockNamespace=sensors
         //% weight=98
         //% blockGap=8
@@ -155,7 +162,11 @@ namespace sensors {
         //% this.fieldOptions.width=300
         //% help=sensors/nxt-ultrasonic-sensor/single-shot
         singleShot(unit: NXTUltrasonicUnit = NXTUltrasonicUnit.Centimeters): number {
-            if (!this.isActive()) return this.convertUnit(255, unit);
+            this.unit = unit;
+            if (!this.isActive()) {
+                this._setMode(unit);
+                return this.convertUnit(255, unit);
+            }
             this.setMode(NXTUltrasonicMode.SingleShot);
             pause(25);
             this.poke();

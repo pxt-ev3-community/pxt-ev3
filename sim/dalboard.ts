@@ -13,6 +13,7 @@ namespace pxsim {
         batteryState: EV3BatteryState;
         analogState: EV3AnalogState;
         uartState: EV3UArtState;
+        i2cState: EV3I2cState;
         motorState: EV3MotorState;
         screenState: ScreenState;
         audioState: AudioState;
@@ -43,6 +44,7 @@ namespace pxsim {
             this.batteryState = new EV3BatteryState();
             this.analogState = new EV3AnalogState();
             this.uartState = new EV3UArtState();
+            this.i2cState = new EV3I2cState();
             this.motorState = new EV3MotorState();
             this.screenState = new ScreenState(["#97b5a6", "#000000"], visuals.SCREEN_WIDTH, visuals.SCREEN_HEIGHT);
             this.audioState = new AudioState();
@@ -165,6 +167,7 @@ namespace pxsim {
                     case DAL.DEVICE_TYPE_NXT_TOUCH: this.inputNodes[port] = new NXTTouchSensorNode(port); break;
                     case DAL.DEVICE_TYPE_NXT_LIGHT: this.inputNodes[port] = new NXTLightSensorNode(port); break;
                     case DAL.DEVICE_TYPE_NXT_SOUND: this.inputNodes[port] = new NXTSoundSensorNode(port); break;
+                    case DAL.DEVICE_TYPE_NXT_ULTRASONIC: this.inputNodes[port] = new NXTUltrasonicSensorNode(port); break;
                 }
             }
             return this.inputNodes[port];
