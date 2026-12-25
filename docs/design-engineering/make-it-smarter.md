@@ -6,11 +6,13 @@ Design a robotic creature that senses a nearby threat and responds by moving. De
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-it-smarter.png)
+
 ## Step 2 - Watch the lesson video @unplugged
 
 The video below is embedded on the official LEGO Education lesson page for this challenge.
 
-[![Open the official Insect lesson video](/static/lessons/make-it-smarter/insect-bot.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857960&showDescriptions=0&source=embed&token=74bab756dab29eb872f0a49f84a5bddc)
+[![Open the official Insect lesson video](/static/lessons/design-engineering/make-it-smarter-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857960&showDescriptions=0&source=embed&token=74bab756dab29eb872f0a49f84a5bddc)
 
 [Open the official Insect lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857960&showDescriptions=0&source=embed&token=74bab756dab29eb872f0a49f84a5bddc)
 

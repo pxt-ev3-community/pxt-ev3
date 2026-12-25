@@ -6,9 +6,11 @@ Make Turtle sense its orientation and respond with different sounds, eyes, and s
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-it-smarter-with-a-sensor.png)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-smarter-with-a-sensor.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857971&showDescriptions=0&source=embed&token=f863c793eaa847b4986dc8bddc49f98b)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-smarter-with-a-sensor-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857971&showDescriptions=0&source=embed&token=f863c793eaa847b4986dc8bddc49f98b)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857971&showDescriptions=0&source=embed&token=f863c793eaa847b4986dc8bddc49f98b)
 

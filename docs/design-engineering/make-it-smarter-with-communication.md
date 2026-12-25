@@ -6,9 +6,11 @@ Design a creature that interprets different signals and responds with different 
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-it-smarter-with-communication.png)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-smarter-with-communication.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857961&showDescriptions=0&source=embed&token=d77a67cdcac07daded7b3982fed64833)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-smarter-with-communication-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857961&showDescriptions=0&source=embed&token=d77a67cdcac07daded7b3982fed64833)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857961&showDescriptions=0&source=embed&token=d77a67cdcac07daded7b3982fed64833)
 

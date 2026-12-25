@@ -6,9 +6,11 @@ Design a system that picks up the Cuboid from one location and places it in anot
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-a-system-that-picks-and-places.png)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-a-system-that-picks-and-places.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857963&showDescriptions=0&source=embed&token=bb4d0ae1403a4e9f33e80c2d154caaef)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-a-system-that-picks-and-places-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857963&showDescriptions=0&source=embed&token=bb4d0ae1403a4e9f33e80c2d154caaef)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857963&showDescriptions=0&source=embed&token=bb4d0ae1403a4e9f33e80c2d154caaef)
 

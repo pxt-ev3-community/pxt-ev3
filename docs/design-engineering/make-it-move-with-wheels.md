@@ -6,9 +6,11 @@ Build the Bevel Bot to travel about 100 cm. Measure its actual path and compare 
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-it-move-with-wheels.png)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-move-with-wheels.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793399&showDescriptions=0&source=embed&token=5a8519914e29fed4001c1cd81fa34b96)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-move-with-wheels-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793399&showDescriptions=0&source=embed&token=5a8519914e29fed4001c1cd81fa34b96)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=18793399&showDescriptions=0&source=embed&token=5a8519914e29fed4001c1cd81fa34b96)
 

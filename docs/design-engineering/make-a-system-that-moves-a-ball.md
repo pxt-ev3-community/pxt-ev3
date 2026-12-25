@@ -6,9 +6,11 @@ Design a system that moves a ball 90° from one location to another. Make the co
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-a-system-that-moves-a-ball.png)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-a-system-that-moves-a-ball.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19188452&showDescriptions=0&source=embed&token=e1acf84d6113cd4a1be95178442f0509)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-a-system-that-moves-a-ball-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19188452&showDescriptions=0&source=embed&token=e1acf84d6113cd4a1be95178442f0509)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19188452&showDescriptions=0&source=embed&token=e1acf84d6113cd4a1be95178442f0509)
 

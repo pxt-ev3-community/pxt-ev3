@@ -6,9 +6,11 @@ Build a creature that senses food and moves to get it. Use a red food marker, mo
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-it-smarter-and-healthier.png)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-smarter-and-healthier.png)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857974&showDescriptions=0&source=embed&token=9c28ef84dabfa71d008ceefe4c52965e)
+[![Watch the official LEGO Education video](/static/lessons/design-engineering/make-it-smarter-and-healthier-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857974&showDescriptions=0&source=embed&token=9c28ef84dabfa71d008ceefe4c52965e)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857974&showDescriptions=0&source=embed&token=9c28ef84dabfa71d008ceefe4c52965e)
 

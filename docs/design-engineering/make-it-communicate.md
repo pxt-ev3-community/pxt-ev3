@@ -4,7 +4,7 @@
 
 Design a system that follows a path and communicates its position at least twice. Add green and red checkpoints that report where the Track Rover is.
 
-![EV3 brick and LEGO elements](/static/lessons/make-it-communicate/ev3-plus-parts.jpg)
+![LEGO Education lesson illustration](/static/lessons/design-engineering/make-it-communicate.png)
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
@@ -12,7 +12,7 @@ Design a system that follows a path and communicates its position at least twice
 
 The official LEGO system chapter includes a Track Rover example. This video is from that official system lesson page.
 
-[![Open the official Track Rover lesson video](/static/lessons/make-it-communicate/ev3-track-rover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857954&showDescriptions=0&source=embed&token=79c99735f906403a4dd7f2909935983d)
+[![Open the official Track Rover lesson video](/static/lessons/design-engineering/make-it-communicate-video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857954&showDescriptions=0&source=embed&token=79c99735f906403a4dd7f2909935983d)
 
 [Open the Track Rover lesson video](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=19857954&showDescriptions=0&source=embed&token=79c99735f906403a4dd7f2909935983d)
 
