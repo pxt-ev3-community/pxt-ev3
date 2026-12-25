@@ -26,11 +26,12 @@ namespace sensors {
      */
     //% fixedInstances
     export class NXTUltrasonicSensor extends internal.I2cSensor {
+
         private measurementMode: number;
         private unit: NXTUltrasonicUnit;
-        private polling: boolean;
-        private modeSeq: number;
-        private captureBaseline: number;
+        private polling: boolean; // True once continuous polling of REG_DISTANCE (0x42) is active and settled
+        private modeSeq: number; // Monotonic counter to cancel stale continuations across overlapping mode switches
+        private captureBaseline: number; // Stale 0x42 value saved when entering EventCapture (0x03) to filter out no-signal reads
 
         constructor(port: number) {
             super(port);
