@@ -181,7 +181,7 @@ forever(() => {
     }
     pause(3000)
     let closeDegrees = Math.min(70, Math.abs(motors.largeA.angle()))
-    if (closeDegrees > 5) {
+    if (closeDegrees >= 5) {
         motors.largeA.run(50, closeDegrees, MoveUnit.Degrees)
     }
 })
@@ -245,7 +245,7 @@ forever(() => {
     }
     pause(3000)
     let closeDegrees = Math.min(70, Math.abs(motors.largeA.angle()))
-    if (closeDegrees > 5) {
+    if (closeDegrees >= 5) {
         motors.largeA.run(50, closeDegrees, MoveUnit.Degrees)
     }
 })
