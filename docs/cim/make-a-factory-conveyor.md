@@ -97,7 +97,7 @@ function liftBall() {
 
 ## Step 9 - Move the catch and choose a route
 
-Use ``||logic:if then else||`` to select among two catch positions and a reject route. Motor D returns the catch to center after each transfer using ``||motors:run||``.
+Use ``||logic:if then else||`` to select one of two catch positions or an error indication. Motor D returns the catch to center after each transfer using ``||motors:run||``. The red light and ratchet sound signal an error; they do not move the ball to a third location.
 
 ```blocks
 function moveCatch(target: number) {
@@ -133,7 +133,7 @@ function routeBall() {
 
 ## Step 10 - Run the conveyor cycle
 
-Wait for a reflected-light reading from ``||sensors:color sensor light||`` on S3, pause for the ball to settle, lift and route it, then return the belt to its starting encoder position.
+Wait for a reflected-light reading from ``||sensors:color sensor light||`` on S3, pause for the ball to settle, lift and route it, then return the belt to its starting encoder position. After an error signal, wait until the belt and catch are stationary; remove the remaining ball by hand and make sure touch sensor S4 is released before presenting a new ball.
 
 Add the startup and cycle blocks shown in the full program in the next step. Keep the functions you already built.
 

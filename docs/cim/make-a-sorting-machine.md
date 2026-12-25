@@ -81,7 +81,7 @@ let batch: number[] = []
 
 ## Step 9 - Scan a batch of colors
 
-Read colors using ``||sensors:color sensor color||`` on S3 and save up to eight recognized items. Check ``||brick:button is pressed||`` for Enter to end scanning early; waiting for the sensor to leave a recognized color prevents repeated reads of one item.
+Read colors using ``||sensors:color sensor color||`` on S3 and save up to eight recognized items. Remove each scanned item from the sensor before placing it in the chute; the program waits until no recognized color is detected to avoid repeated reads. Check ``||brick:button is pressed||`` for Enter to end scanning early while the program is waiting for the next item. Enter does not skip the wait for the previous item to be removed.
 
 The hint includes earlier blocks for reference. Add only the new definitions at the end.
 
