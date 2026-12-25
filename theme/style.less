@@ -1029,3 +1029,27 @@ a[href*="videomarketingplatform.co/"]:has(> img) {
         }
     }
 }
+
+/* Center standalone images and linked images in docs and tutorials */
+#docs,
+.ui.modal.hintdialog,
+.tutorialhint,
+.tutorial-callout,
+.tutorialsegment .tutorialmessage {
+    p:has(> img.ui.image:only-child),
+    p:has(> a:only-child > img.ui.image:only-child) {
+        text-align: center;
+    }
+
+    p > a:only-child:has(> img.ui.image:only-child) {
+        display: inline-block;
+        max-width: 100%;
+        vertical-align: middle;
+    }
+
+    p > img.ui.image:only-child,
+    p > a:only-child > img.ui.image:only-child {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
