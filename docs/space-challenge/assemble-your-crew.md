@@ -11,11 +11,7 @@ The lunar base has two astronauts. How could a robot tell them apart? Read the m
 
 ## Step 2 - Watch the lesson video @unplugged
 
-<div style="text-align: center;">
-
 [![Watch the lesson video](/static/lessons/space-challenge/assemble-your-crew/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
-
-</div>
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

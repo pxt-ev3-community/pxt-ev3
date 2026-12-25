@@ -11,11 +11,7 @@ What could three Martian rocks tell us about the planet's past? Work out how to 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-<div style="text-align: center;">
-
 [![Watch the lesson video](/static/lessons/space-challenge/return-the-rock-samples/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
-
-</div>
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

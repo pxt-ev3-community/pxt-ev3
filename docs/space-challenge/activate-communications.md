@@ -11,11 +11,7 @@ How can a Mars crew point a dish toward Earth? Drive to the Communications Stati
 
 ## Step 2 - Watch the lesson video @unplugged
 
-<div style="text-align: center;">
-
 [![Watch the lesson video](/static/lessons/space-challenge/activate-communications/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=60a1f54afccf16173594619aa89c5e2e&source=embed&photo%5fid=12545952&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
-
-</div>
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=60a1f54afccf16173594619aa89c5e2e&source=embed&photo%5fid=12545952&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
