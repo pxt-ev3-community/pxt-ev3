@@ -6,12 +6,16 @@ A satellite could relay messages between Earth and a crew on Mars. Your launch t
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The satellite resting on the white target outline](/static/lessons/space-challenge/launch-the-satellite/mission.jpg)
+![A satellite in orbit above Earth](/static/lessons/space-challenge/launch-the-satellite/cover.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/lessons/space-challenge/launch-the-satellite/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=df3d47243eed77c517ae98da91cce6cf&source=embed&photo%5fid=12545987&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+<div style="text-align: center;">
+
+[![Watch the lesson video](/static/lessons/space-challenge/launch-the-satellite/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=df3d47243eed77c517ae98da91cce6cf&source=embed&photo%5fid=12545987&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+
+</div>
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=df3d47243eed77c517ae98da91cce6cf&source=embed&photo%5fid=12545987&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
