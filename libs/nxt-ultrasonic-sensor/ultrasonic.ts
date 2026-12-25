@@ -51,6 +51,9 @@ namespace sensors {
 
         _activated() {
             super._activated();
+            if (this.mode !== 0) {
+                pause(25);
+            }
             this.applyMeasurementMode();
         }
 
@@ -148,8 +151,11 @@ namespace sensors {
         //% help=sensors/nxt-ultrasonic-sensor/distance
         distance(unit: NXTUltrasonicUnit = NXTUltrasonicUnit.Centimeters): number {
             this.unit = unit;
+            const modeChanged = this.isActive() && this.realMode !== unit;
+            this._setMode(unit);
             if (!this.isActive()) return this.convertUnit(255, unit);
-            if (this.measurementMode !== NXTUltrasonicMode.Continuous && this.measurementMode !== NXTUltrasonicMode.SingleShot) {
+            if (modeChanged || (this.measurementMode !== NXTUltrasonicMode.Continuous && this.measurementMode !== NXTUltrasonicMode.SingleShot)) {
+                if (modeChanged) pause(25);
                 this.setMode(NXTUltrasonicMode.Continuous);
                 pause(25);
             }
@@ -176,7 +182,10 @@ namespace sensors {
         //% help=sensors/nxt-ultrasonic-sensor/single-shot
         singleShot(unit: NXTUltrasonicUnit = NXTUltrasonicUnit.Centimeters): number {
             this.unit = unit;
+            const modeChanged = this.isActive() && this.realMode !== unit;
+            this._setMode(unit);
             if (!this.isActive()) return this.convertUnit(255, unit);
+            if (modeChanged) pause(25);
             this.setMode(NXTUltrasonicMode.SingleShot);
             pause(25);
             this.poke();
