@@ -50,7 +50,7 @@
     {
         "name": "Space Challenge",
         "url": "/space-challenge",
-        "imageUrl": "/static/space-challenge/get-ready-to-go-to-mars/cover.jpg"
+        "imageUrl": "/static/lessons/space-challenge/get-ready-to-go-to-mars/cover.jpg"
     },
     {
         "name": "Design Engineering",

@@ -6,12 +6,12 @@ A satellite could relay messages between Earth and a crew on Mars. Your launch t
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The satellite resting on the white target outline](/static/space-challenge/launch-the-satellite/mission.jpg)
+![The satellite resting on the white target outline](/static/lessons/space-challenge/launch-the-satellite/mission.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/space-challenge/launch-the-satellite/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=df3d47243eed77c517ae98da91cce6cf&source=embed&photo%5fid=12545987&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/launch-the-satellite/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=df3d47243eed77c517ae98da91cce6cf&source=embed&photo%5fid=12545987&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=df3d47243eed77c517ae98da91cce6cf&source=embed&photo%5fid=12545987&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -19,7 +19,7 @@ A satellite could relay messages between Earth and a crew on Mars. Your launch t
 
 Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Transmission Module](https://education.lego.com/v3/assets/blt293eea581807678a/blt2fc4783625579622/5ec6cbfb7ec01344da56f2e7/45570_digit_mod12.pdf) and [Satellite Module](https://education.lego.com/v3/assets/blt293eea581807678a/blte7dd7e609ac2ac4f/5ec6cbab0482bd7de6945dfd/45570_digit_mod15.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/blt51575f07098343cc/5ec6cb9a1df2000f9ba95b3e/45570_digit_mod21.pdf). Use **B+C** for wheels and **A** for the carrier.
 
-![Space Driving Base with the two yellow tips of the satellite carrier](/static/space-challenge/launch-the-satellite/robot.jpg)
+![Space Driving Base with the two yellow tips of the satellite carrier](/static/lessons/space-challenge/launch-the-satellite/robot.jpg)
 
 
 ## Step 4 - Plan the run

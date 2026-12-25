@@ -6,12 +6,12 @@ The lunar base has two astronauts. How could a robot tell them apart? Read the m
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The crew attachment pointing toward two astronauts and their light and dark tiles](/static/space-challenge/assemble-your-crew/mission.jpg)
+![The crew attachment pointing toward two astronauts and their light and dark tiles](/static/lessons/space-challenge/assemble-your-crew/mission.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/space-challenge/assemble-your-crew/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/assemble-your-crew/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -19,7 +19,7 @@ The lunar base has two astronauts. How could a robot tell them apart? Read the m
 
 Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Transmission Module](https://education.lego.com/v3/assets/blt293eea581807678a/blt2fc4783625579622/5ec6cbfb7ec01344da56f2e7/45570_digit_mod12.pdf), [Crew Module](https://education.lego.com/v3/assets/blt293eea581807678a/blt779d009863340700/5ec6cb0cd35f150f9021352c/45570_digit_mod14.pdf) and [Color Sensor Down](https://education.lego.com/v3/assets/blt293eea581807678a/blt5f0ef820b148befd/5ec6cc9ba8bb8c02ad275636/45570_digit_mod10.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/bltd307634da5ea9eeb/5ec6cb08d6d1293eb9efd576/45570_digit_mod20.pdf). Use **B+C** for wheels, **A** for the arm and **1** for color.
 
-![Space Driving Base with a long pickup arm and color sensor on one side](/static/space-challenge/assemble-your-crew/robot.jpg)
+![Space Driving Base with a long pickup arm and color sensor on one side](/static/lessons/space-challenge/assemble-your-crew/robot.jpg)
 
 
 ## Step 4 - Plan the run

@@ -6,12 +6,12 @@ The Mars Outpost needs electricity. How could a rover unfold a solar array witho
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The robot turning the handle under the extended blue solar array](/static/space-challenge/secure-the-power-supply/mission.jpg)
+![The robot turning the handle under the extended blue solar array](/static/lessons/space-challenge/secure-the-power-supply/mission.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/space-challenge/secure-the-power-supply/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=145d05aa30d0a11cfc41fb76f5b84df0&source=embed&photo%5fid=12545995&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/secure-the-power-supply/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=145d05aa30d0a11cfc41fb76f5b84df0&source=embed&photo%5fid=12545995&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=145d05aa30d0a11cfc41fb76f5b84df0&source=embed&photo%5fid=12545995&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -19,7 +19,7 @@ The Mars Outpost needs electricity. How could a rover unfold a solar array witho
 
 Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Solar Module](https://education.lego.com/v3/assets/blt293eea581807678a/bltd409cae640ddd100/5ec6cc201881872623d28dd2/45570_digit_mod16.pdf) and [Color Sensor Down](https://education.lego.com/v3/assets/blt293eea581807678a/blt5f0ef820b148befd/5ec6cc9ba8bb8c02ad275636/45570_digit_mod10.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/blte6378ffa48746c62/5ec6cc170482bd7de6945e03/45570_digit_mod22.pdf). Use **B+C** for wheels, **A** for the fork and **3** for color.
 
-![Space Driving Base with a color sensor and two prongs for the panel handle](/static/space-challenge/secure-the-power-supply/robot.jpg)
+![Space Driving Base with a color sensor and two prongs for the panel handle](/static/lessons/space-challenge/secure-the-power-supply/robot.jpg)
 
 
 ## Step 4 - Plan the run

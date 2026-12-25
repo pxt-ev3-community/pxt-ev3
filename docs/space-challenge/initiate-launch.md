@@ -6,12 +6,12 @@ This is the final mission. Finish your other attempts before launching. Follow t
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The launcher arm over the button behind the rocket on Earth](/static/space-challenge/initiate-launch/mission.jpg)
+![The launcher arm over the button behind the rocket on Earth](/static/lessons/space-challenge/initiate-launch/mission.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/space-challenge/initiate-launch/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=64e6d8bd83398f4b0bf3e68058186966&source=embed&photo%5fid=12545992&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/initiate-launch/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=64e6d8bd83398f4b0bf3e68058186966&source=embed&photo%5fid=12545992&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=64e6d8bd83398f4b0bf3e68058186966&source=embed&photo%5fid=12545992&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -19,7 +19,7 @@ This is the final mission. Finish your other attempts before launching. Follow t
 
 Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Launcher Module](https://education.lego.com/v3/assets/blt293eea581807678a/blt1288fcff639b18ca/5ec6cc9fd5c7d2262a38b3e9/45570_digit_mod17.pdf) and [Color Sensor Down](https://education.lego.com/v3/assets/blt293eea581807678a/blt5f0ef820b148befd/5ec6cc9ba8bb8c02ad275636/45570_digit_mod10.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/blt21b4bf3c6ea2463b/5ec6cc94bdc37e61dc2949c4/45570_digit_mod23.pdf). Use **B+C** for wheels, **A** for the arm and **3** for color.
 
-![Space Driving Base with a geared launcher arm above the brick](/static/space-challenge/initiate-launch/robot.jpg)
+![Space Driving Base with a geared launcher arm above the brick](/static/lessons/space-challenge/initiate-launch/robot.jpg)
 
 
 ## Step 4 - Plan the run

@@ -6,12 +6,12 @@ How can a Mars crew point a dish toward Earth? Drive to the Communications Stati
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The robot approaching the red beam on the Communications Station](/static/space-challenge/activate-communications/mission.jpg)
+![The robot approaching the red beam on the Communications Station](/static/lessons/space-challenge/activate-communications/mission.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/space-challenge/activate-communications/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=60a1f54afccf16173594619aa89c5e2e&source=embed&photo%5fid=12545952&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/activate-communications/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=60a1f54afccf16173594619aa89c5e2e&source=embed&photo%5fid=12545952&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=60a1f54afccf16173594619aa89c5e2e&source=embed&photo%5fid=12545952&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -19,7 +19,7 @@ How can a Mars crew point a dish toward Earth? Drive to the Communications Stati
 
 Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Color Sensor Down](https://education.lego.com/v3/assets/blt293eea581807678a/blt5f0ef820b148befd/5ec6cc9ba8bb8c02ad275636/45570_digit_mod10.pdf) and [Ultrasonic Sensor](https://education.lego.com/v3/assets/blt293eea581807678a/blta2a6177e5ba9f97a/5ec6cacef8b8c35280dbab1a/45570_digit_mod11.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/bltfbd5ffe162365bb6/5ec6cac8cd4cf750c888dc4c/45570_digit_mod18.pdf). Use **B+C** for wheels, **3** for color and **4** for distance.
 
-![Space Driving Base with a downward color sensor and forward ultrasonic sensor](/static/space-challenge/activate-communications/robot.jpg)
+![Space Driving Base with a downward color sensor and forward ultrasonic sensor](/static/lessons/space-challenge/activate-communications/robot.jpg)
 
 
 ## Step 4 - Plan the run

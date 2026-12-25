@@ -6,12 +6,12 @@ What could three Martian rocks tell us about the planet's past? Work out how to 
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The robot lining up its raised collector with a white-topped rock sample](/static/space-challenge/return-the-rock-samples/mission.jpg)
+![The robot lining up its raised collector with a white-topped rock sample](/static/lessons/space-challenge/return-the-rock-samples/mission.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/space-challenge/return-the-rock-samples/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/return-the-rock-samples/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -19,7 +19,7 @@ What could three Martian rocks tell us about the planet's past? Work out how to 
 
 Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Transmission Module](https://education.lego.com/v3/assets/blt293eea581807678a/blt2fc4783625579622/5ec6cbfb7ec01344da56f2e7/45570_digit_mod12.pdf) and [Collector Module](https://education.lego.com/v3/assets/blt293eea581807678a/blte7b9256621eea5b5/5ec6cbfa2faa6a2560625827/45570_digit_mod13.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/blt2c269b9a28a3533c/5ec6cb677ec01344da56f2d9/45570_digit_mod19.pdf). Use **B+C** for wheels and **A** for the collector.
 
-![Space Driving Base fitted with the wide hinged collector](/static/space-challenge/free-the-msl-robot/robot.jpg)
+![Space Driving Base fitted with the wide hinged collector](/static/lessons/space-challenge/free-the-msl-robot/robot.jpg)
 
 
 ## Step 4 - Plan the run

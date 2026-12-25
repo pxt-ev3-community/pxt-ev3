@@ -6,12 +6,12 @@ What would a crew need to live on Mars? Pick one job a robot could do before the
 
 **Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11–14)
 
-![A rover exploring the surface of Mars](/static/space-challenge/get-ready-to-go-to-mars/rover.jpg)
+![A rover exploring the surface of Mars](/static/lessons/space-challenge/get-ready-to-go-to-mars/rover.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/space-challenge/get-ready-to-go-to-mars/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=b1a81de20421a6a5af96b3df8bf181c5&source=embed&photo%5fid=55818985&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/get-ready-to-go-to-mars/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=b1a81de20421a6a5af96b3df8bf181c5&source=embed&photo%5fid=55818985&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=b1a81de20421a6a5af96b3df8bf181c5&source=embed&photo%5fid=55818985&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
@@ -31,7 +31,7 @@ Reset moving parts as shown at the end of each guide.
 
 Open the hint to match the models to the mat. Fasten the Flight Crew, crater, solar panel, launcher and outpost with Dual Lock. Leave the rocks and satellite free to move.
 
-![Challenge Mat showing model locations and both starting positions](/static/space-challenge/get-ready-to-go-to-mars/challenge-mat.jpg)
+![Challenge Mat showing model locations and both starting positions](/static/lessons/space-challenge/get-ready-to-go-to-mars/challenge-mat.jpg)
 
 
 ## Step 6 - Check the mechanisms
