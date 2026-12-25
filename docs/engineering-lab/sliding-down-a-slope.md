@@ -47,7 +47,7 @@ motors.mediumA.reset()
 ```
 ## Step 5 - Start raising the ramp
 
-Use ``||sensors:pause until touch||`` to wait for touch sensor 1 to be pressed and released. Use ``||motors:run||`` to raise the platform slowly at −7% and show the current absolute gyro angle while it moves.
+Use ``||sensors:pause until touch||`` to wait for touch sensor 1 to be pressed and released. Use ``||motors:run||`` to start raising the platform slowly at −7%. Add the live angle display and bounded stop in Step 6 before downloading and running the program.
 
 ```blocks
 brick.printString("Resetting ramp", 1)
