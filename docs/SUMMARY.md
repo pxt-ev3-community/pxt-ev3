@@ -83,6 +83,12 @@
     * [Make a Puppet](/maker/puppet)
     * [Make a Security Gadget](/maker/security-gadget)
 
+* [Computer Integrated Manufacturing](/cim)
+    * [Make a CNC Drawing Machine](/cim/make-a-cnc-drawing-machine)
+    * [Make a Factory Conveyor](/cim/make-a-factory-conveyor)
+    * [Make a Pick and Place Robot](/cim/make-a-pick-and-place-robot)
+    * [Make a Sorting Machine](/cim/make-a-sorting-machine)
+
 * [FLL / City Shaper](/tutorials/city-shaper)
     * [Crane Mission / Robot 1](/tutorials/city-shaper/robot-1)
     * [Crane Mission / Robot 2](/tutorials/city-shaper/robot-2)
