@@ -8,6 +8,11 @@
         "imageUrl": "/static/lessons/firmware.png"
     },
     {
+        "name": "Real World Vehicles",
+        "url": "/real-world-vehicles",
+        "imageUrl": "/static/real-world-vehicles/make-a-speed-control-system/cover.jpg"
+    },
+    {
         "name": "Tutorial Videos",
         "url": "/videos",
         "imageUrl": "https://legoeducation.videomarketingplatform.co/27288170/35719444/5d009e5f93fbf479c2e5ed2bf87a7990/thumbnail.png"
@@ -68,6 +73,7 @@
 ## See Also
 
 [Getting Started](/getting-started),
+[Real World Vehicles](/real-world-vehicles),
 [Tutorial Videos](/videos),
 [Brick Tutorials](/tutorials/brick),
 [Motor Tutorials](/tutorials/motors),

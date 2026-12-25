@@ -33,6 +33,11 @@
     * [Object Near?](/tutorials/object-near)
     * [Security Alert](/tutorials/security-alert)
 
+* [Real World Vehicles](/real-world-vehicles)
+    * [Make a Speed Control System](/real-world-vehicles/make-a-speed-control-system)
+    * [Make an Autonomous Robotic Explorer](/real-world-vehicles/make-an-autonomous-robotic-explorer)
+    * [Make a Driverless Car](/real-world-vehicles/make-a-driverless-car)
+
 * [Coding Activities](/coding-activities)
     * [Autonomous Parking](/coding-activities/autonomous-parking)
     * [Reversing Safely](/coding-activities/reversing-safely)
