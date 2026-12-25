@@ -98,7 +98,7 @@ for (let item = 0; item < 5; item++) {
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a System That Sorts Colors](https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-sorts-colors/).
 

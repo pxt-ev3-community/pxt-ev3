@@ -90,7 +90,7 @@ forever(function () {
 
 Click **Download** and load the program on the EV3 Brick. Test on a clear surface. Record the result, make one design change, and repeat under the same conditions.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter With a Sensor](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-with-a-sensor/).
 

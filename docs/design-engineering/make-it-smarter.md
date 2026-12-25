@@ -114,7 +114,7 @@ Place the insect on a clear test area. Start the program, then bring a safe obje
 
 Describe one part of the design that worked and one change you made. Does the insect respond clearly when an object is detected? Try a different leg arrangement, threshold distance, or pivot duration. Explain the change in a short video, a deconstruction photo guide, or a commented program image.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter and Faster](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-faster/).
 
