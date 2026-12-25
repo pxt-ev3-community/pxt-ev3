@@ -6,9 +6,9 @@ Can you measure the slope angle at the instant a test object first starts to sli
 
 **Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-## Step 2 - Explore the lesson example @unplugged
+![Grip and friction](/static/engineering-lab/sliding-down-a-slope/preview.jpg)
 
-[![Grip and friction](/static/engineering-lab/sliding-down-a-slope/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/)
+## Step 2 - Explore the lesson example @unplugged
 
 Open the [Sliding Down a Slope lesson](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/) and use its program image to follow the platform homing and angle-reading sequence. No video is provided.
 

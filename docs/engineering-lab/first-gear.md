@@ -6,9 +6,9 @@ What changes when two gear trains turn at the same speed? Compare the left point
 
 **Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11–14)
 
-## Step 2 - Explore the lesson example @unplugged
+![Meshing gears](/static/engineering-lab/first-gear/preview.jpg)
 
-[![Meshing gears](/static/engineering-lab/first-gear/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/2-first-gear/)
+## Step 2 - Explore the lesson example @unplugged
 
 Open the [First Gear lesson](https://education.lego.com/en-us/lessons/ev3-engineering-lab/2-first-gear/) and use its program image and worksheet gear illustrations to compare the pointer setups. This lesson does not include a video.
 

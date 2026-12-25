@@ -6,9 +6,9 @@ How can you time a falling object with a touch sensor and use the result to esti
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-## Step 2 - Explore the lesson example @unplugged
+![A skydiver in free fall](/static/engineering-lab/free-falling/preview.jpg)
 
-[![A skydiver in free fall](/static/engineering-lab/free-falling/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/)
+## Step 2 - Explore the lesson example @unplugged
 
 Open the [Free Falling lesson](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/) and trace the arm release and touch-sensor timing in its official program image. No lesson video is provided.
 

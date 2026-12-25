@@ -6,9 +6,9 @@ How does a gear train change how fast a vehicle moves? Compare gear arrangements
 
 **Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-## Step 2 - Explore the lesson example @unplugged
+![Vehicle gearbox](/static/engineering-lab/shifting-gears/preview.jpg)
 
-[![Vehicle gearbox](/static/engineering-lab/shifting-gears/preview.jpg)](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/)
+## Step 2 - Explore the lesson example @unplugged
 
 Open the [Shifting Gears lesson](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/) to study the classroom program and gear-train examples. No video is provided for this lesson.
 
