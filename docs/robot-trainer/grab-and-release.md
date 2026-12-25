@@ -62,12 +62,15 @@ motors.mediumA.run(-30, 100, MoveUnit.Degrees)
 
 ## Step 6 - Read the wheel angle
 
-Use ``||motors:motor angle||`` of B as the number of degrees for the reverse ``||motors:run||``. Lift the arm only after the drive finishes.
+Store the ``||motors:motor angle||`` of B in a variable. Use ``||logic:if||`` to reverse with ``||motors:run||`` only if the angle is greater than zero. A zero angle means no return movement is needed; if the count is negative, check the motor direction before trying again. Lift the arm after the return movement or when it is skipped.
 
 #### ~ tutorialhint
 
 ```blocks
-motors.largeBC.run(-50, motors.largeB.angle(), MoveUnit.Degrees)
+let returnAngle = motors.largeB.angle()
+if (returnAngle > 0) {
+    motors.largeBC.run(-50, returnAngle, MoveUnit.Degrees)
+}
 motors.mediumA.run(30, 100, MoveUnit.Degrees)
 ```
 
@@ -85,7 +88,10 @@ while (sensors.ultrasonic4.distance() >= 3.8) {
 }
 motors.largeBC.stop()
 motors.mediumA.run(-30, 100, MoveUnit.Degrees)
-motors.largeBC.run(-50, motors.largeB.angle(), MoveUnit.Degrees)
+let returnAngle = motors.largeB.angle()
+if (returnAngle > 0) {
+    motors.largeBC.run(-50, returnAngle, MoveUnit.Degrees)
+}
 motors.mediumA.run(30, 100, MoveUnit.Degrees)
 ```
 
