@@ -233,6 +233,6 @@ forever(function () {
 
 With the wheels raised, compare short and long presses. Test S2 only in versions that use it. Check the requested value on versions with a display. Stop the program before lowering the vehicle. Adjust the calibration using measurements from the assembled base.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a Speed Control System](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/speed-control-system/).

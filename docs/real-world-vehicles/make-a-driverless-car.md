@@ -378,6 +378,6 @@ pause(2000)
 
 Run the same route several times. For Lab variants, verify turn and straight-run rotations. For MicroPython adaptations, check a 90-degree turn and an approximately 30 cm straight run, then recalibrate speed and duration on the assembled base. Try one, three, and five recorded actions and confirm order.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a Driverless Car](https://education.lego.com/en-us/lessons/ev3-real-world-vehicles/make-a-driverless-car/).
