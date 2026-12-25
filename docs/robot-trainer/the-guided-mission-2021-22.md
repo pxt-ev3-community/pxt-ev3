@@ -126,6 +126,6 @@ motors.largeBC.run(100, 8, MoveUnit.Rotations)
 
 **Download** to the EV3 Brick. Start from the same field marks each time. Check the two line sections, the package release and the return separately. Reset the model and repeat three times. Which alignment gives the most reliable release?
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [The Guided Mission 2021-22](https://education.lego.com/en-us/lessons/ev3-robot-trainer/ev3-7-the-guided-mission/).

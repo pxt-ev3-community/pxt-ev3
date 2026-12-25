@@ -52,6 +52,8 @@ brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
 
 Make a ``||functions:reflection||`` function with a return value. Subtract dark and divide by the measured range to turn the reading into a percentage. Calibrate again if bright is no higher than dark.
 
+The hint includes the earlier calibration blocks for reference. Keep them and add only the reflection function.
+
 #### ~ tutorialhint
 
 ```blocks
@@ -95,6 +97,8 @@ brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
 ## Step 7 - Compare two corrections
 
 Add Right to switch between two wheel speeds with ``||logic:if then else||`` and ``||motors:tank motors||``. Download and try it before and after calibration. Press Left to switch back to finding black.
+
+Keep the earlier variables, calibration blocks and functions shown in the hint. Add only the Right button event.
 
 #### ~ tutorialhint
 
@@ -188,6 +192,6 @@ brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
 
 **Download** to the EV3 Brick. Calibrate on the two surfaces. Position the sensor on the edge with black to its left and press Right once. Compare the time and number of overshoots with the first run.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Colors and Lines](https://education.lego.com/en-us/lessons/ev3-robot-trainer/4-colors-and-lines/).

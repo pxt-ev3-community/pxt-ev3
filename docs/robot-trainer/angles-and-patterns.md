@@ -87,6 +87,8 @@ function segment(angle: number) {
 
 Call ``||functions:segment||`` four times for a square and three times for a triangle using repeat loops. Why is the outside turn of the triangle 120°?
 
+The hint includes the segment function from the previous step. Keep that definition and add only square and triangle.
+
 #### ~ tutorialhint
 
 ```blocks
@@ -151,6 +153,6 @@ triangle()
 
 **Download** to the EV3 Brick. Leave space for both shapes. Mark the first corner and count three square laps before the triangle. Adjust the two-degree allowance if the corners drift.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Angles and Patterns](https://education.lego.com/en-us/lessons/ev3-robot-trainer/5-angles-and-patterns/).

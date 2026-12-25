@@ -117,6 +117,6 @@ motors.largeBC.stop()
 
 **Download** to the EV3 Brick. Place the Cuboid about 40 cm away. Listen for shorter gaps and increasing volume. Check that the motors stop below 5 cm. Keep the sensor facing the flat side.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Objects and Obstacles](https://education.lego.com/en-us/lessons/ev3-robot-trainer/2-objects-and-obstacles/).

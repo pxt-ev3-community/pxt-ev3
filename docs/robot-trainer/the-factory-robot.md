@@ -159,6 +159,6 @@ followLine()
 
 **Download** to the EV3 Brick. Test the first two calls alone first. Measure how far the Cuboid lands from the center. Then run all four calls and measure the gap at the charger. Change one value at a time.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [The Factory Robot](https://education.lego.com/en-us/lessons/ev3-robot-trainer/6-the-factory-robot/).

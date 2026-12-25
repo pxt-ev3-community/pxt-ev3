@@ -93,6 +93,6 @@ motors.mediumA.run(30, 100, MoveUnit.Degrees)
 
 **Download** to the EV3 Brick. Mark the axle position. Run twice with different box positions. Measure the return error each time. If the arm misses, check the sensor height and arm starting angle.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Grab and Release](https://education.lego.com/en-us/lessons/ev3-robot-trainer/3-grab-and-release/).
