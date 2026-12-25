@@ -13,11 +13,6 @@
         "imageUrl": "https://legoeducation.videomarketingplatform.co/27288170/35719444/5d009e5f93fbf479c2e5ed2bf87a7990/thumbnail.png"
     },
     {
-        "name": "Engineering Lab",
-        "url": "/engineering-lab",
-        "imageUrl": "/static/engineering-lab/unit-cover.jpg"
-    },
-    {
         "name": "Brick Tutorials",
         "url": "/tutorials/brick",
         "imageUrl": "/static/tutorials/wake-up.png"
@@ -53,9 +48,9 @@
         "imageUrl": "/static/tutorials/security-alert.png"
     },
     {
-        "name": "Space Challenge",
-        "url": "/space-challenge",
-        "imageUrl": "/static/lessons/space-challenge/get-ready-to-go-to-mars/cover.jpg"
+        "name": "Engineering Lab",
+        "url": "/engineering-lab",
+        "imageUrl": "/static/engineering-lab/unit-cover.jpg"
     },
     {
         "name": "Design Engineering",
@@ -66,6 +61,11 @@
         "name": "Computer Integrated Manufacturing",
         "url": "/cim",
         "imageUrl": "/static/cim/make-a-cnc-drawing-machine/cover.jpg"
+    },
+    {
+        "name": "Space Challenge",
+        "url": "/space-challenge",
+        "imageUrl": "/static/lessons/space-challenge/get-ready-to-go-to-mars/cover.jpg"
     },
     {
         "name": "Coding Activities",
@@ -84,7 +84,6 @@
 
 [Getting Started](/getting-started),
 [Tutorial Videos](/videos),
-[Engineering Lab](/engineering-lab),
 [Brick Tutorials](/tutorials/brick),
 [Motor Tutorials](/tutorials/motors),
 [Touch Sensor Tutorials](/tutorials/touch-sensor),
@@ -92,9 +91,10 @@
 [Ultrasonic Sensor Tutorials](/tutorials/ultrasonic-sensor),
 [Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
-[Space Challenge](/space-challenge),
+[Engineering Lab](/engineering-lab),
 [Design Engineering](/design-engineering),
 [Computer Integrated Manufacturing](/cim),
+[Space Challenge](/space-challenge),
 [Coding Activities](/coding-activities),
 [Maker](/maker)
 
