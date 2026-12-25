@@ -6,9 +6,11 @@ Design, build, and program a machine that draws a pattern accurately and repeats
 
 **Duration:** 120+ min. · **Level:** Intermediate · **Grades:** 9–12 (ages 14–18)
 
+![Make a CNC Drawing Machine](/static/cim/make-a-cnc-drawing-machine/cover.jpg)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official Make a CNC Drawing Machine video](/static/cim/make-a-cnc-drawing-machine/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=50473411&showDescriptions=0&source=embed&token=bf9b5bf038fbaee7a4433e2d47d693b5)
+[![Watch the official Make a CNC Drawing Machine video](/static/cim/make-a-cnc-drawing-machine/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=50473411&showDescriptions=0&source=embed&token=bf9b5bf038fbaee7a4433e2d47d693b5)
 
 [Open the official LEGO® Education lesson page](https://education.lego.com/en-us/lessons/ev3-cim/make-a-cnc-drawing-machine/)
 

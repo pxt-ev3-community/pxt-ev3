@@ -6,9 +6,11 @@ Design a machine that identifies at least three colors of LEGO® elements and so
 
 **Duration:** 120+ min. · **Level:** Intermediate · **Grades:** 9–12 (ages 14–18)
 
+![Make a Sorting Machine](/static/cim/make-a-sorting-machine/cover.jpg)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official Make a Sorting Machine video](/static/cim/make-a-sorting-machine/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=50473354&showDescriptions=0&source=embed&token=6f1e8723207b8915996004293704c363)
+[![Watch the official Make a Sorting Machine video](/static/cim/make-a-sorting-machine/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=50473354&showDescriptions=0&source=embed&token=6f1e8723207b8915996004293704c363)
 
 [Open the official LEGO® Education lesson page](https://education.lego.com/en-us/lessons/ev3-cim/make-a-sorting-machine/)
 

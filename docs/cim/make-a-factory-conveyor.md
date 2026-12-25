@@ -6,9 +6,11 @@ Design a robotic system that moves a ball along a path with a 90-degree turn, us
 
 **Duration:** 120+ min. · **Level:** Intermediate · **Grades:** 9–12 (ages 14–18)
 
+![Make a Factory Conveyor](/static/cim/make-a-factory-conveyor/cover.jpg)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official Make a Factory Conveyor video](/static/cim/make-a-factory-conveyor/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=50473528&showDescriptions=0&source=embed&token=6974b4c6e20851322041b255c3a77682)
+[![Watch the official Make a Factory Conveyor video](/static/cim/make-a-factory-conveyor/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=50473528&showDescriptions=0&source=embed&token=6974b4c6e20851322041b255c3a77682)
 
 [Open the official LEGO® Education lesson page](https://education.lego.com/en-us/lessons/ev3-cim/make-a-factory-conveyor/)
 

@@ -6,9 +6,11 @@ Design a robotic system that picks up an object at one location and places it at
 
 **Duration:** 120+ min. · **Level:** Intermediate · **Grades:** 9–12 (ages 14–18)
 
+![Make a Pick and Place Robot](/static/cim/make-a-pick-and-place-robot/cover.jpg)
+
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the official Make a Pick and Place Robot video](/static/cim/make-a-pick-and-place-robot/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=12546008&showDescriptions=0&source=embed&token=57ab19f40347795a2020d9901a5d3158)
+[![Watch the official Make a Pick and Place Robot video](/static/cim/make-a-pick-and-place-robot/video.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?autoMute=0&autoPlay=0&hideBigPlay=1&photo_id=12546008&showDescriptions=0&source=embed&token=57ab19f40347795a2020d9901a5d3158)
 
 [Open the official LEGO® Education lesson page](https://education.lego.com/en-us/lessons/ev3-cim/make-a-pick-and-place-robot/)
 
