@@ -32,7 +32,7 @@ The saved BrickCode sample waits for an object-detected event on Ultrasonic 4, r
 
 ## Step 5 - Measure distance
 
-Use ``||brick:show value||`` with ``||sensors:ultrasonic distance||`` on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger.
+Use ``||brick:show value||`` with ``||sensors:ultrasonic distance||`` on Ultrasonic 4 and compare its reading with a ruler around the 15 cm trigger used in the archived EV3 Lab solution (Step 7). The saved BrickCode example (Step 8) detects changes in distance rather than a fixed distance.
 
 ```blocks
 forever(function () {
@@ -114,7 +114,7 @@ Place the insect on a clear test area. Start the program, then bring a safe obje
 
 ## Step 10 - Review and improve
 
-Describe one part of the design that worked and one change you made. Does the insect respond clearly when an object is detected? Try a different leg arrangement, threshold distance, or pivot duration. Explain the change in a short video, a deconstruction photo guide, or a commented program image.
+Describe one part of the design that worked and one change you made. Does the insect respond clearly when an object is detected? Try a different leg arrangement or pivot duration. For the archived EV3 Lab solution in Step 7, try changing the 15 cm trigger distance; for the saved BrickCode example in Step 8, test how changes in the measured distance trigger the event. Explain the change in a short video, a deconstruction photo guide, or a commented program image.
 
 ### Source
 

@@ -49,7 +49,7 @@ forever(function () {
 
 ## Step 6 - Test edge following
 
-Test edge following slowly with ``||logic:if then else||`` for white and non-white responses. Use ``||motors:run||`` for the moving track and stop the opposite track before adding marker sounds.
+Use ``||logic:if then else||`` to test white and non-white edge-following responses. On a raised stand, use ``||motors:run||`` for one track and stop the other. The archived example below uses −100%; reduce the speed magnitude for a slow driving test before adding marker sounds.
 
 ```blocks
 let leftTrack = motors.largeB
