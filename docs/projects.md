@@ -13,6 +13,11 @@
         "imageUrl": "https://legoeducation.videomarketingplatform.co/27288170/35719444/5d009e5f93fbf479c2e5ed2bf87a7990/thumbnail.png"
     },
     {
+        "name": "Engineering Lab",
+        "url": "/engineering-lab",
+        "imageUrl": "/static/engineering-lab/unit-cover.jpg"
+    },
+    {
         "name": "Brick Tutorials",
         "url": "/tutorials/brick",
         "imageUrl": "/static/tutorials/wake-up.png"
@@ -74,6 +79,7 @@
 
 [Getting Started](/getting-started),
 [Tutorial Videos](/videos),
+[Engineering Lab](/engineering-lab),
 [Brick Tutorials](/tutorials/brick),
 [Motor Tutorials](/tutorials/motors),
 [Touch Sensor Tutorials](/tutorials/touch-sensor),
