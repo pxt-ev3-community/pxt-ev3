@@ -970,3 +970,62 @@ body.pxt-theme-root .modal>.closeIcon {
 .project-qrcode {
     display: none !important;
 }
+
+/* Play icon overlay and hover state for linked video thumbnail images */
+a[href*="23video.com/"]:has(> img),
+a[href*="videomarketingplatform.co/"]:has(> img) {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+    overflow: hidden;
+    vertical-align: middle;
+
+    > img {
+        display: block;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        transition: filter 0.2s ease;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 60px;
+        height: 60px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        background: rgba(0, 0, 0, 0.58)
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E")
+            center / 28px 28px no-repeat;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        pointer-events: none;
+    }
+
+    &:hover > img,
+    &:focus-visible > img {
+        filter: brightness(0.82);
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+        background-color: var(--pxt-primary-background-hover, #0f97b7);
+        border-color: #ffffff;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a[href*="23video.com/"]:has(> img),
+    a[href*="videomarketingplatform.co/"]:has(> img) {
+        > img,
+        &::after {
+            transition: none;
+        }
+    }
+}
