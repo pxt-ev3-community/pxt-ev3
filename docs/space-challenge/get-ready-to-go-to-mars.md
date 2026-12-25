@@ -11,11 +11,7 @@ What would a crew need to live on Mars? Pick one job a robot could do before the
 
 ## Step 2 - Watch the lesson video @unplugged
 
-<div style="text-align: center;">
-
 [![Watch the lesson video](/static/lessons/space-challenge/get-ready-to-go-to-mars/rover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=b1a81de20421a6a5af96b3df8bf181c5&source=embed&photo%5fid=55818985&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
-
-</div>
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=b1a81de20421a6a5af96b3df8bf181c5&source=embed&photo%5fid=55818985&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

@@ -11,11 +11,7 @@ This is the final mission. Finish your other attempts before launching. Follow t
 
 ## Step 2 - Watch the lesson video @unplugged
 
-<div style="text-align: center;">
-
 [![Watch the lesson video](/static/lessons/space-challenge/initiate-launch/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=64e6d8bd83398f4b0bf3e68058186966&source=embed&photo%5fid=12545992&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
-
-</div>
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=64e6d8bd83398f4b0bf3e68058186966&source=embed&photo%5fid=12545992&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
