@@ -240,6 +240,6 @@ brick.exitProgram()
 
 Download and restart for each new trial. Try three runs per surface. Record the material, final angle and coefficient. Ensure the ramp is level before homing and do not record a trial where the object never slides.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Sliding Down a Slope](https://education.lego.com/en-us/lessons/ev3-engineering-lab/4-sliding-down-a-slope/).

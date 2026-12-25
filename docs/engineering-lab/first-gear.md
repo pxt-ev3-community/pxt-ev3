@@ -24,10 +24,9 @@ motors.largeBC.setBrake(true)
 ```
 ## Step 5 - Run both motors together
 
-Use ``||motors:tank motors||`` to run B and C together at 15% for one motor rotation. Watch the left pointer directly driven by the motor, then compare the geared right pointer.
+After the braking block, use ``||motors:tank motors||`` to run B and C together at 15% for one motor rotation. Watch the left pointer directly driven by the motor, then compare the geared right pointer.
 
 ```blocks
-motors.largeBC.setBrake(true)
 motors.largeBC.tank(15, 15, 1, MoveUnit.Rotations)
 ```
 ## Step 6 - Check your full program
@@ -42,6 +41,6 @@ motors.largeBC.tank(15, 15, 1, MoveUnit.Rotations)
 
 Download to the EV3 Brick and run once for each gear arrangement shown in the worksheet. Record pointer direction and output turns. Compare the geared side with direct drive, then try reduction, speed-up and idler arrangements.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [First Gear](https://education.lego.com/en-us/lessons/ev3-engineering-lab/2-first-gear/).

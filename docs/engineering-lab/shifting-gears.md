@@ -100,6 +100,6 @@ forever(() => {
 
 Run each gear train three times from the same mark. Aim the sensor squarely at the wall. Record the displayed distance, vehicle speed and motor rev/s. To estimate elapsed seconds for one turn, divide 1 by the motor rev/s. Drive away from the wall within sensor range.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Shifting Gears](https://education.lego.com/en-us/lessons/ev3-engineering-lab/3-shifting-gears/).

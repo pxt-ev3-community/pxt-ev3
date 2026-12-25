@@ -74,6 +74,6 @@ brick.printValue("Estimate cm", estimatedCm, 3)
 
 Download to the EV3 Brick and mark a start line. Measure travel for three runs and compare each result with the estimate. Change one factor at a time.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Trial and Error](https://education.lego.com/en-us/lessons/ev3-engineering-lab/1-trial-and-error/).

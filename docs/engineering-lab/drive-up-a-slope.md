@@ -24,10 +24,9 @@ motors.largeBC.setBrake(true)
 ```
 ## Step 5 - Drive up the ramp
 
-Use ``||motors:steer motors||`` to drive straight forward at 100% for 13 motor rotations. The classroom example is a starting point; a different build may need another direction, gear train or distance.
+After the braking block, use ``||motors:steer motors||`` to drive straight forward at 100% for 13 motor rotations. The classroom example is a starting point; a different build may need another direction, gear train or distance.
 
 ```blocks
-motors.largeBC.setBrake(true)
 motors.largeBC.steer(0, 100, 13, MoveUnit.Rotations)
 ```
 ## Step 6 - Check your full program
@@ -43,6 +42,6 @@ motors.largeBC.steer(0, 100, 13, MoveUnit.Rotations)
 
 Download and test at a shallow angle first. Increase the ramp angle between runs. Record angle, gear ratio, motor setting and completion for at least three trials. Change one factor at a time and keep hands clear while the robot moves.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Drive Up a Slope](https://education.lego.com/en-us/lessons/ev3-engineering-lab/6-drive-up-a-slope/).

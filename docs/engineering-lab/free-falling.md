@@ -254,6 +254,6 @@ forever(() => {
 
 Download and test with the tower clear. Record three valid times. For a changed tower height, measure the actual drop height in metres; average speed is height ÷ time and gravitational acceleration is 2 × height ÷ time². Treat the sensor and polling timing as approximate.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Free Falling](https://education.lego.com/en-us/lessons/ev3-engineering-lab/5-free-falling/).
