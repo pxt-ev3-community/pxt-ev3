@@ -17,9 +17,9 @@ What could three Martian rocks tell us about the planet's past? Work out how to 
 
 ## Step 3 - Build the robot
 
-Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Transmission Module](https://education.lego.com/v3/assets/blt293eea581807678a/blt2fc4783625579622/5ec6cbfb7ec01344da56f2e7/45570_digit_mod12.pdf) and [Collector Module](https://education.lego.com/v3/assets/blt293eea581807678a/blte7b9256621eea5b5/5ec6cbfa2faa6a2560625827/45570_digit_mod13.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/bltd38cd0bca19919f6/5ec6cbeb5a704c3e9ae10eb3/45570_digit_mod19.pdf). Use **B+C** for wheels and **A** for the collector.
+Build the [Space Driving Base](https://education.lego.com/v3/assets/blt293eea581807678a/blt9bb3c75df83a0b6b/5ec6ccaa2238e044d39d060f/45570_digit_mod09.pdf), [Transmission Module](https://education.lego.com/v3/assets/blt293eea581807678a/blt2fc4783625579622/5ec6cbfb7ec01344da56f2e7/45570_digit_mod12.pdf) and [Collector Module](https://education.lego.com/v3/assets/blt293eea581807678a/blte7b9256621eea5b5/5ec6cbfa2faa6a2560625827/45570_digit_mod13.pdf). [View Building Instructions](https://education.lego.com/v3/assets/blt293eea581807678a/blt2c269b9a28a3533c/5ec6cb677ec01344da56f2d9/45570_digit_mod19.pdf). Use **B+C** for wheels and **A** for the collector.
 
-![Space Driving Base fitted with the wide hinged collector](/static/space-challenge/return-the-rock-samples/robot.jpg)
+![Space Driving Base fitted with the wide hinged collector](/static/space-challenge/free-the-msl-robot/robot.jpg)
 
 
 ## Step 4 - Plan the run
@@ -111,6 +111,6 @@ motors.mediumA.run(20, 100, MoveUnit.Degrees)
 
 **Platinum** Add an original improvement to your gold run. Can you keep the rocks from rolling out on a pivot?
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Return the Rock Samples](https://education.lego.com/en-us/lessons/ev3-space-challenge/6-return-the-rock-samples/).

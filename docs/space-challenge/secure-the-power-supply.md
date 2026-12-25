@@ -156,6 +156,6 @@ motors.largeBC.steer(10, -30, 4, MoveUnit.Rotations)
 
 **Platinum** Add an original improvement to your gold run. Can the robot cope with a small change in starting angle?
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Secure the Power Supply](https://education.lego.com/en-us/lessons/ev3-space-challenge/7-secure-the-power-supply/).

@@ -129,6 +129,6 @@ motors.largeBC.steer(-10, -33, 3.7, MoveUnit.Rotations)
 
 **Platinum** Add an original improvement to your gold run. Can your robot signal a missed target?
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Activate Communications](https://education.lego.com/en-us/lessons/ev3-space-challenge/2-activate-communications/).

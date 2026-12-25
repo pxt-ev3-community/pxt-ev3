@@ -64,8 +64,6 @@ brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 Add ``||motors:set brake||`` for **B+C** and switch it on. Add ``||motors:steer motors||`` with turn ratio **0** and speed **30%**. Expand **(+)** and choose **1 rotation**.
 
 ```blocks
-brick.printString("Ready", 1)
-brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 motors.largeBC.setBrake(true)
 motors.largeBC.steer(0, 30, 1, MoveUnit.Rotations)
 ```
@@ -90,6 +88,6 @@ On a clear surface, mark the front axle position. **Download** the program, pres
 
 Earn **bronze** by placing your model, **silver** by explaining its purpose and **gold** by testing its mechanism too. For **platinum**, sketch the route and attachment for your first mission. Keep the models assembled and wrap them for storage.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Get Ready to Go to Mars](https://education.lego.com/en-us/lessons/ev3-space-challenge/1-get-ready-to-go-to-mars/).

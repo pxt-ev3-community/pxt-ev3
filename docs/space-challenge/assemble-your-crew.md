@@ -154,6 +154,6 @@ if (sensors.color1.light(LightIntensityMode.Reflected) > 20) {
 
 **Platinum** Add an original improvement to your gold run. Can the brick show which route it took?
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Assemble Your Crew](https://education.lego.com/en-us/lessons/ev3-space-challenge/3-assemble-your-crew/).

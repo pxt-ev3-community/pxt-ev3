@@ -32,12 +32,6 @@
     * [Reflected Light Calibration](/tutorials/reflected-light-calibration)
     * [Object Near?](/tutorials/object-near)
     * [Security Alert](/tutorials/security-alert)
-
-* [Coding](/coding)
-    * [Autonomous Parking](/coding/autonomous-parking)
-    * [Object Detection](/coding/object-detection)
-    * [Line Detection](/coding/line-detection)
-        
 * [Space Challenge](/space-challenge)
     * [Get Ready to Go to Mars](/space-challenge/get-ready-to-go-to-mars)
     * [Activate Communications](/space-challenge/activate-communications)
@@ -48,6 +42,11 @@
     * [Secure the Power Supply](/space-challenge/secure-the-power-supply)
     * [Initiate Launch](/space-challenge/initiate-launch)
 
+* [Coding](/coding)
+    * [Autonomous Parking](/coding/autonomous-parking)
+    * [Object Detection](/coding/object-detection)
+    * [Line Detection](/coding/line-detection)
+        
 * [Design Engineering](/design-engineering)
     * [Make It Move Without Wheels](/design-engineering/make-it-move)
     * [Make It Smarter and Faster](/design-engineering/make-it-smarter)

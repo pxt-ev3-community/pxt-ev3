@@ -103,6 +103,6 @@ Reset the rover and collector. **Download**, start at **1** and press **Enter**.
 
 **Platinum** Add an original improvement to your gold run. Can a guide keep the rover centered?
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Free the MSL Robot](https://education.lego.com/en-us/lessons/ev3-space-challenge/4-free-the-msl-robot/).

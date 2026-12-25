@@ -97,6 +97,6 @@ motors.mediumA.run(20, 80, MoveUnit.Degrees)
 
 **Platinum** Add an original improvement to your gold run. Can a self-centering carrier make the landing repeatable?
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Launch the Satellite](https://education.lego.com/en-us/lessons/ev3-space-challenge/5-launch-the-satellite/).

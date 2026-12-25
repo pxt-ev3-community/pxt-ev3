@@ -115,6 +115,6 @@ motors.mediumA.run(-100, 600, MoveUnit.Degrees)
 
 **Platinum** Add an original improvement to your gold run. Show the judge your improvement, tally your badges and explain which test changed your design most.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Initiate Launch](https://education.lego.com/en-us/lessons/ev3-space-challenge/8-initiate-launch/).
