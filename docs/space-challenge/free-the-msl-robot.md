@@ -6,12 +6,12 @@ The Mars Science Laboratory (MSL) rover is stuck on a crater rim. Can you pull i
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The collector reaching over the MSL rover at the crater rim](/static/lessons/space-challenge/free-the-msl-robot/mission.jpg)
+![The Mars Science Laboratory rover on the Martian surface](/static/lessons/space-challenge/free-the-msl-robot/cover.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/lessons/space-challenge/free-the-msl-robot/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=4fed6a3902cfd1ca4fa8a116839b4237&source=embed&photo%5fid=12545986&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/free-the-msl-robot/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=4fed6a3902cfd1ca4fa8a116839b4237&source=embed&photo%5fid=12545986&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=4fed6a3902cfd1ca4fa8a116839b4237&source=embed&photo%5fid=12545986&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

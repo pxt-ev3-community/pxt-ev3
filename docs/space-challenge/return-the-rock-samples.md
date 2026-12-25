@@ -6,12 +6,12 @@ What could three Martian rocks tell us about the planet's past? Work out how to 
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The robot lining up its raised collector with a white-topped rock sample](/static/lessons/space-challenge/return-the-rock-samples/mission.jpg)
+![Rock samples on the Martian surface](/static/lessons/space-challenge/return-the-rock-samples/cover.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/lessons/space-challenge/return-the-rock-samples/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/return-the-rock-samples/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=71d566ca7061b91e8552730e1b305568&source=embed&photo%5fid=12545991&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 

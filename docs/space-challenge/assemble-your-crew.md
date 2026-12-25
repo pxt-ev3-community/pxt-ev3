@@ -6,12 +6,12 @@ The lunar base has two astronauts. How could a robot tell them apart? Read the m
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![The crew attachment pointing toward two astronauts and their light and dark tiles](/static/lessons/space-challenge/assemble-your-crew/mission.jpg)
+![An astronaut wearing a spacesuit](/static/lessons/space-challenge/assemble-your-crew/cover.jpg)
 
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the lesson video](/static/lessons/space-challenge/assemble-your-crew/cover.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the lesson video](/static/lessons/space-challenge/assemble-your-crew/mission.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the lesson video](https://legoeducation.23video.com/v.ihtml/player.html?token=f03b24f95b7913a0ffb765de8c3c837f&source=embed&photo%5fid=12545984&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
