@@ -292,6 +292,6 @@ Download only after checking the complete program. Use your planned test cases, 
 
 Present your design, test table, and evidence. Explain which requirements it meets consistently, where it fails, and what changed after testing.
 
-## Source
+### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a Sorting Machine](https://education.lego.com/en-us/lessons/ev3-cim/make-a-sorting-machine/).
