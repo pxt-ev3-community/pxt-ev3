@@ -6,7 +6,7 @@ How can you time a falling object with a touch sensor and use the result to esti
 
 **Duration:** 90–120 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![A skydiver in free fall](/static/engineering-lab/free-falling/preview.jpg)
+![A skydiver in free fall](/static/lessons/engineering-lab/free-falling/preview.jpg)
 
 ## Step 2 - Explore the lesson example @unplugged
 

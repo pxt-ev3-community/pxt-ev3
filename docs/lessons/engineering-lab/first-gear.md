@@ -6,7 +6,7 @@ What changes when two gear trains turn at the same speed? Compare the left point
 
 **Duration:** 45–90 min. · **Level:** Beginner · **Grades:** 6–8 (ages 11–14)
 
-![Meshing gears](/static/engineering-lab/first-gear/preview.jpg)
+![Meshing gears](/static/lessons/engineering-lab/first-gear/preview.jpg)
 
 ## Step 2 - Explore the lesson example @unplugged
 

@@ -8,7 +8,7 @@ How can a gear train help a robot climb a ramp? Start with the Gear Bot example,
 
 ## Step 2 - Watch the lesson video @unplugged
 
-[![Watch the Gear Bot sample solution](/static/engineering-lab/drive-up-a-slope/preview.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=208975f69cf2d06f07f958f56b856dcb&source=embed&photo%5fid=19857959&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
+[![Watch the Gear Bot sample solution](/static/lessons/engineering-lab/drive-up-a-slope/preview.jpg)](https://legoeducation.23video.com/v.ihtml/player.html?token=208975f69cf2d06f07f958f56b856dcb&source=embed&photo%5fid=19857959&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
 [Watch the official Gear Bot sample video](https://legoeducation.23video.com/v.ihtml/player.html?token=208975f69cf2d06f07f958f56b856dcb&source=embed&photo%5fid=19857959&autoPlay=0&autoMute=0&hideBigPlay=1&showDescriptions=0)
 
