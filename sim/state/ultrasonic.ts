@@ -23,6 +23,10 @@ namespace pxsim {
             }
         }
 
+        getDistance() {
+            return this.distance;
+        }
+
         getValue() {
             return this.distance * 10; // convert to 0.1 cm
         }

@@ -18,6 +18,7 @@
         "libs/nxt-light-sensor",
         "libs/nxt-touch-sensor",
         "libs/nxt-sound-sensor",
+        "libs/nxt-ultrasonic-sensor",
         "libs/screen",
         "libs/ev3",
         "libs/storage",

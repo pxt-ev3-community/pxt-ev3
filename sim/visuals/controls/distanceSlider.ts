@@ -3,7 +3,7 @@ namespace pxsim.visuals {
     const SLIDER_HANDLE_HEIGHT = 26;
     const SLIDER_SIDE_PADDING = 6;
 
-    export class DistanceSliderControl extends ControlView<UltrasonicSensorNode> {
+    export class DistanceSliderControl extends ControlView<UltrasonicSensorNode | NXTUltrasonicSensorNode> {
         
         private group: SVGGElement;
         private gradient: SVGLinearGradientElement;
@@ -32,17 +32,21 @@ namespace pxsim.visuals {
         }
 
         private getMaxValue() {
-            return 250; // cm
+            return this.state.getDeviceType() === DAL.DEVICE_TYPE_NXT_ULTRASONIC ? 255 : 250; // cm
         }
 
         updateState() {
             if (!this.visible) return;
 
             const node = this.state;
-            const percentage = node.getValue() / 10; /* convert back to cm */
-            const y = this.getSliderHeight() * percentage / this.getMaxValue();
+            const cm = node.getDistance();
+            const y = this.getSliderHeight() * cm / this.getMaxValue();
             this.slider.setAttribute("transform", `translate(0, ${y - SLIDER_HANDLE_HEIGHT / 2})`);
-            this.reporter.textContent = `${parseFloat((percentage).toString()).toFixed(0)}cm`; // Update reporter text
+            if (node.getDeviceType() === DAL.DEVICE_TYPE_NXT_ULTRASONIC && node.getMode() === 1) {
+                this.reporter.textContent = `${Math.round(cm / 2.54)}in`;
+            } else {
+                this.reporter.textContent = `${parseFloat((cm).toString()).toFixed(0)}cm`; // Update reporter text
+            }
         }
 
         updateSliderValue(pt: SVGPoint, parent: SVGSVGElement, ev: MouseEvent) {

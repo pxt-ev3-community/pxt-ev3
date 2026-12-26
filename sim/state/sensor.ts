@@ -111,5 +111,21 @@ namespace pxsim {
         getInterface() {
             return DeviceInterface.I2C;
         }
+
+        getManufacturer(): string {
+            return "";
+        }
+
+        getSensorType(): string {
+            return "";
+        }
+
+        setupI2c(deviceAddress: number, writeBytes: number[], readLength: number, repeat: number) {
+            // Pass
+        }
+
+        readI2cBytes(): number[] {
+            return [];
+        }
     }
 }
