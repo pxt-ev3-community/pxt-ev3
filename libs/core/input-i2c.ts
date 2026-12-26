@@ -124,8 +124,8 @@ namespace sensors.internal {
                 // In EV3 d_iic, an immediate OK/FAIL before submission drains a stale
                 // completion (setting IicPort.Result = STOP) without queuing WrData yet.
                 if (submitted) break;
-                submitted = true;
                 if (control.millis() - start >= 250) break;
+                pause(2);
                 continue;
             } else {
                 break;

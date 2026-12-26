@@ -64,7 +64,13 @@ namespace pxsim {
         }
 
         readI2cBytes(): number[] {
-            if (this.readLength <= 0 || this.readRegister !== NXT_ULTRASONIC_REG_DISTANCE) {
+            if (this.readLength <= 0) {
+                return [];
+            }
+            if (this.readRegister === NXT_ULTRASONIC_REG_COMMAND) {
+                return [this.hwMode];
+            }
+            if (this.readRegister !== NXT_ULTRASONIC_REG_DISTANCE) {
                 return [];
             }
             if (this.hwMode === 0x00) {

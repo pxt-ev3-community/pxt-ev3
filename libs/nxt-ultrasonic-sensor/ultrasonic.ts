@@ -20,6 +20,7 @@ namespace sensors {
     const CMD_WARM_RESET = 0x04; // Command value written to REG_COMMAND to request a warm reset
     const POLL_INTERVAL = 50; // Kernel continuous I2C polling interval (ms)
     const WARM_RESET_DELAY = 250; // Wait for NXT ultrasonic warm reset to finish rebooting (ms)
+    const SIGNAL_HOLD_MS = 300; // Keep presence() true for this window after each change in 0x42 (ms)
 
     /**
      * LEGO MINDSTORMS NXT Ultrasonic Sensor.
@@ -31,7 +32,8 @@ namespace sensors {
         private unit: NXTUltrasonicUnit;
         private polling: boolean; // True once continuous polling of REG_DISTANCE (0x42) is active and settled
         private modeSeq: number; // Monotonic counter to cancel stale continuations across overlapping mode switches
-        private captureBaseline: number; // Stale 0x42 value saved when entering EventCapture (0x03) to filter out no-signal reads
+        private lastCaptureRaw: number; // Last 0x42 byte observed in EventCapture (0x03) to detect incoming changes
+        private lastSignalTime: number; // Timestamp (ms) of the last 0x42 change observed in EventCapture (0x03)
 
         constructor(port: number) {
             super(port);
@@ -39,7 +41,8 @@ namespace sensors {
             this.unit = NXTUltrasonicUnit.Centimeters;
             this.polling = false;
             this.modeSeq = 0;
-            this.captureBaseline = 255;
+            this.lastCaptureRaw = 255;
+            this.lastSignalTime = 0;
         }
 
         _i2cId(): string {
@@ -66,16 +69,22 @@ namespace sensors {
 
         _info(): string[] {
             if (this.measurementMode === NXTUltrasonicMode.Off) return ["off"];
-            const val = this._query()[0];
             if (this.measurementMode === NXTUltrasonicMode.EventCapture) {
-                return [this.isExternalSignal(val) ? "det" : "none"];
+                return [this.isExternalSignal() ? "det" : "none"];
             }
+            const val = this._query()[0];
             const suffix = this.unit === NXTUltrasonicUnit.Inches ? "in" : "cm";
             return [`${this.convertUnit(val, this.unit)}${suffix}`];
         }
 
-        private isExternalSignal(val: number): boolean {
-            return val !== 0 && val !== 255 && val !== this.captureBaseline;
+        private isExternalSignal(): boolean {
+            if (!this.isActive() || !this.polling) return false;
+            const val = this._query()[0];
+            if (val !== this.lastCaptureRaw) {
+                this.lastCaptureRaw = val;
+                this.lastSignalTime = control.millis();
+            }
+            return this.lastSignalTime > 0 && (control.millis() - this.lastSignalTime) < SIGNAL_HOLD_MS;
         }
 
         /**
@@ -115,16 +124,32 @@ namespace sensors {
                 return;
             }
             if (mode !== NXTUltrasonicMode.Off) {
-                pause(mode === NXTUltrasonicMode.SingleShot ? 50 : 25);
+                if (mode === NXTUltrasonicMode.EventCapture || mode === NXTUltrasonicMode.Continuous) {
+                    // Verify REG_COMMAND (0x41) actually latched because the NXT ultrasonic sensor
+                    // can occasionally drop/NACK a mode write when busy pinging or right after startup.
+                    for (let attempt = 0; attempt < 3; attempt++) {
+                        pause(25);
+                        if (!this.isActive() || seq !== this.modeSeq) return;
+                        this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_COMMAND], 1, 0, POLL_INTERVAL);
+                        pause(POLL_INTERVAL + 20);
+                        if (!this.isActive() || seq !== this.modeSeq) return;
+                        const check = this.getBytes();
+                        if (check.length > 0 && check[0] === mode) break;
+                        this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_COMMAND, mode], 0, 1, 0);
+                    }
+                } else {
+                    pause(50);
+                }
                 if (this.isActive() && seq === this.modeSeq) {
                     this.transaction(NXT_ULTRASONIC_ADDRESS, [REG_DISTANCE], 1, 0, POLL_INTERVAL);
                     pause(POLL_INTERVAL + 20);
                     if (this.isActive() && seq === this.modeSeq) {
                         if (mode === NXTUltrasonicMode.EventCapture) {
-                            // Capture the stale 0x42 value left over from the previous mode
-                            // so presence() only triggers when an external pulse updates 0x42.
+                            // Seed the previous 0x42 value left over from the prior mode so presence()
+                            // triggers only on subsequent changes caused by external ultrasonic pulses.
                             const buf = this.getBytes();
-                            this.captureBaseline = buf.length > 0 ? buf[0] : 255;
+                            this.lastCaptureRaw = buf.length > 0 ? buf[0] : 255;
+                            this.lastSignalTime = 0;
                         }
                         this.polling = true;
                     }
@@ -210,13 +235,16 @@ namespace sensors {
         //% this.fieldOptions.width=300
         //% help=sensors/nxt-ultrasonic-sensor/presence
         presence(): boolean {
-            if (!this.isActive()) return false;
+            if (!this.isActive()) {
+                this.measurementMode = NXTUltrasonicMode.EventCapture;
+                return false;
+            }
             if (this.measurementMode !== NXTUltrasonicMode.EventCapture) {
                 this.setMode(NXTUltrasonicMode.EventCapture);
                 pause(25);
             }
             this.poke();
-            return this.isExternalSignal(this._query()[0]);
+            return this.isExternalSignal();
         }
 
         /**
