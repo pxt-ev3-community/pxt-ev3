@@ -56,7 +56,6 @@
     * [Colors and Lines](/robot-trainer/colors-and-lines)
     * [Angles and Patterns](/robot-trainer/angles-and-patterns)
     * [The Factory Robot](/robot-trainer/the-factory-robot)
-    * [The Guided Mission 2021-22](/robot-trainer/the-guided-mission-2021-22)
 
 * [Maker](/maker)
     * [Make a Sound Machine](/maker/sound-machine)

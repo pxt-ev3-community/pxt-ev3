@@ -45,13 +45,6 @@
         "cardType": "tutorial",
         "url": "/robot-trainer/the-factory-robot",
         "imageUrl": "/static/robot-trainer/the-factory-robot/cover.jpg"
-    },
-    {
-        "name": "The Guided Mission 2021-22",
-        "description": "Follow the field line and trigger the Air Drop model to release its package.",
-        "cardType": "tutorial",
-        "url": "/robot-trainer/the-guided-mission-2021-22",
-        "imageUrl": "/static/robot-trainer/the-guided-mission-2021-22/cover.jpg"
     }
 ]
 ```
