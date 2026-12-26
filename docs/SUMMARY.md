@@ -85,6 +85,14 @@
     * [Roaming Vehicles](/coding-activities/roaming-vehicles)
     * [Autonomous Intersection](/coding-activities/autonomous-intersection)
 
+* [Robot Trainer](/robot-trainer)
+    * [Moves and Turns](/robot-trainer/moves-and-turns)
+    * [Objects and Obstacles](/robot-trainer/objects-and-obstacles)
+    * [Grab and Release](/robot-trainer/grab-and-release)
+    * [Colors and Lines](/robot-trainer/colors-and-lines)
+    * [Angles and Patterns](/robot-trainer/angles-and-patterns)
+    * [The Factory Robot](/robot-trainer/the-factory-robot)
+
 * [Maker](/maker)
     * [Make a Sound Machine](/maker/sound-machine)
     * [Make a Puppet](/maker/puppet)
