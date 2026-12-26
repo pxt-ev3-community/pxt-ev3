@@ -6,7 +6,7 @@ Can you measure the slope angle at the instant a test object first starts to sli
 
 **Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![Grip and friction](/static/engineering-lab/sliding-down-a-slope/preview.jpg)
+![Grip and friction](/static/lessons/engineering-lab/sliding-down-a-slope/preview.jpg)
 
 ## Step 2 - Explore the lesson example @unplugged
 

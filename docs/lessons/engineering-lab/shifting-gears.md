@@ -6,7 +6,7 @@ How does a gear train change how fast a vehicle moves? Compare gear arrangements
 
 **Duration:** 45–90 min. · **Level:** Intermediate · **Grades:** 6–8 (ages 11–14)
 
-![Vehicle gearbox](/static/engineering-lab/shifting-gears/preview.jpg)
+![Vehicle gearbox](/static/lessons/engineering-lab/shifting-gears/preview.jpg)
 
 ## Step 2 - Explore the lesson example @unplugged
 
