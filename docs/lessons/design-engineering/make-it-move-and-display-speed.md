@@ -71,5 +71,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Move And Display Speed](https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-and-display-speed/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt416f973985692346/5ec7ee35daab7c7c2a552cd2/display-speed-program.ev3?locale=en-us).

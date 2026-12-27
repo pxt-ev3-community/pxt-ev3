@@ -97,5 +97,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter With Communication](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-with-communication/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt98dd5e7e2085addc/5ec7f068d5c7d2262a38d826/with-communication.ev3?locale=en-us).

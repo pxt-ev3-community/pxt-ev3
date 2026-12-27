@@ -119,5 +119,3 @@ Describe one part of the design that worked and one change you made. Does the in
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter and Faster](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-and-faster/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt4149837a699b0c80/5ec7efd1bdc37e61dc296f36/and-faster.ev3?locale=en-us).

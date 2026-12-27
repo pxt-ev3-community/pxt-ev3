@@ -62,5 +62,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Move With Wheels](https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-with-wheels/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blta4aeec52aed5ffeb/5ec7edf7e014445192ea61e0/with-wheels.ev3?locale=en-us).

@@ -70,5 +70,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Move In A Pattern](https://education.lego.com/en-us/lessons/ev3-dep/make-it-move-in-a-pattern/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt51a10a4447fe6bb7/5ec7ef3c2238e044d39d2b10/in-a-pattern.ev3?locale=en-us).

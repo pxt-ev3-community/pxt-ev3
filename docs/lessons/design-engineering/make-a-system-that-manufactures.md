@@ -105,5 +105,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a System That Manufactures](https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-manufactures/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt1a9f49e955bea5c1/5ec7f248694dd13eb3ff896c/that-manufactures.ev3?locale=en-us).
