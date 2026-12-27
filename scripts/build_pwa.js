@@ -113,8 +113,8 @@ function isCoreFile(rel) {
         return ROOT_CORE_EXTS.test(rel);
     }
     if (rel === "docs/static/hero.png") return true;
+    if (rel.startsWith("docs/_locales/")) return false;
     if (rel.startsWith("docs/") && rel.endsWith(".md")) return true;
-    if (rel.startsWith("locales/") && rel.includes("/docs/")) return false;
     for (const prefix of CORE_DIR_PREFIXES) {
         if (rel.startsWith(prefix)) return true;
     }
@@ -123,69 +123,12 @@ function isCoreFile(rel) {
 
 function isOptionalFile(rel) {
     if (rel.startsWith("docs/")) {
+        if (rel.startsWith("docs/_locales/") && rel.endsWith(".md")) return true;
         if (rel.endsWith(".html") || rel.endsWith(".pdf")) return true;
         if (rel.startsWith("docs/static/")) return true;
     }
-    if (rel.startsWith("locales/") && rel.includes("/docs/") && rel.endsWith(".md")) return true;
     if (rel.startsWith("share/")) return true;
     return false;
-}
-
-function isExtendsOverlayDoc(filePath) {
-    if (!fs.existsSync(filePath)) return false;
-    const head = fs.readFileSync(filePath, "utf8").slice(0, 128).trimStart();
-    return /^#\s*@extends\b/i.test(head);
-}
-
-function copyTranslatedDocs(repoRoot, outdir) {
-    const trRoot = path.join(repoRoot, "translations");
-    if (!fs.existsSync(trRoot)) return 0;
-
-    let copied = 0;
-    const langs = fs.readdirSync(trRoot, { withFileTypes: true });
-    for (const entry of langs) {
-        if (!entry.isDirectory() || entry.name === "en") continue;
-        const lang = entry.name;
-        const ev3Dir = path.join(trRoot, lang, "ev3");
-        if (!fs.existsSync(ev3Dir)) continue;
-
-        const sources = [];
-        const mainDocsDir = path.join(ev3Dir, "docs");
-        if (fs.existsSync(mainDocsDir)) {
-            sources.push({ dir: mainDocsDir, srcDocsDir: path.join(repoRoot, "docs") });
-        }
-        const libsDir = path.join(ev3Dir, "libs");
-        if (fs.existsSync(libsDir)) {
-            for (const pkg of fs.readdirSync(libsDir, { withFileTypes: true })) {
-                if (!pkg.isDirectory()) continue;
-                const pkgDocsDir = path.join(libsDir, pkg.name, "docs");
-                if (fs.existsSync(pkgDocsDir)) {
-                    sources.push({ dir: pkgDocsDir, srcDocsDir: path.join(repoRoot, "libs", pkg.name, "docs") });
-                }
-            }
-        }
-
-        const dstBase = path.join(outdir, "locales", lang, "docs");
-        fs.rmSync(dstBase, { recursive: true, force: true });
-
-        for (const source of sources) {
-            const files = [];
-            walkFiles(source.dir, source.dir, files);
-            for (const f of files) {
-                if (!f.rel.endsWith(".md")) continue;
-                const builtDocPath = path.join(outdir, "docs", f.rel);
-                if (!fs.existsSync(builtDocPath)) continue;
-                // Skip raw @extends overlay files because Crowdin translates the directive
-                // and static builds cannot merge them server-side.
-                if (isExtendsOverlayDoc(path.join(source.srcDocsDir, f.rel))) continue;
-                const dstPath = path.join(dstBase, f.rel);
-                fs.mkdirSync(path.dirname(dstPath), { recursive: true });
-                fs.copyFileSync(f.fullPath, dstPath);
-                copied++;
-            }
-        }
-    }
-    return copied;
 }
 
 function resolvePwaIdentity(pkgTarget) {
@@ -445,8 +388,8 @@ async function findInCache(cache, request, url) {
     const scopePath = getScopePath();
     const pathname = url.pathname;
 
-    // Translated markdown lookup: <scope>docs/<x>.md?lang=<lang> -> <scope>locales/<lang>/docs/<x>.md
-    if (pathname.startsWith(scopePath + "docs/") && pathname.endsWith(".md")) {
+    // Translated markdown lookup: <scope>docs/<x>.md?lang=<lang> -> <scope>docs/_locales/<lang>/<x>.md
+    if (pathname.startsWith(scopePath + "docs/") && !pathname.startsWith(scopePath + "docs/_locales/") && pathname.endsWith(".md")) {
         const lang = url.searchParams.get("lang");
         if (lang && lang.toLowerCase() !== "en") {
             const relDoc = pathname.slice((scopePath + "docs/").length);
@@ -459,7 +402,7 @@ async function findInCache(cache, request, url) {
                 if (c && candidates.indexOf(c) === -1) candidates.push(c);
             }
             for (const c of candidates) {
-                const trUrl = url.origin + scopePath + "locales/" + c + "/docs/" + relDoc;
+                const trUrl = url.origin + scopePath + "docs/_locales/" + c + "/" + relDoc;
                 match = await cache.match(trUrl);
                 if (match) return match;
             }
@@ -766,7 +709,6 @@ function main() {
     stripAppCacheManifest(outdir);
     patchPwaHtmlMeta(outdir, identity);
     generateWebManifest(outdir, pxtarget, identity);
-    const translatedDocsCount = copyTranslatedDocs(repoRoot, outdir);
 
     const allFiles = [];
     walkFiles(outdir, outdir, allFiles);
@@ -777,6 +719,7 @@ function main() {
     let coreBytes = 0;
     let optionalBytes = 0;
     let hexcacheCount = 0;
+    let translatedDocsCount = 0;
 
     const hash = crypto.createHash("sha256");
     hash.update(identity.channel + "\n" + version + "\n");
@@ -791,6 +734,8 @@ function main() {
 
         if (item.rel.startsWith("hexcache/") && item.rel.endsWith(".hex")) {
             hexcacheCount++;
+        } else if (item.rel.startsWith("docs/_locales/") && item.rel.endsWith(".md")) {
+            translatedDocsCount++;
         }
 
         const relUrl = "./" + item.rel;

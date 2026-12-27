@@ -330,7 +330,7 @@ export async function showUsbPairingDialogAsync(): Promise<boolean> {
                     <strong>'WebHID'</strong>
                 )}
                 <br />
-                {lf("This is the fastest download method with speeds around 130–230 KB/s.")}
+                {lf("This is the fastest download method with high transfer speed.")}
             </p>
 
             <div className="ui two column grid stackable" style={{ alignItems: "center" }}>
@@ -437,7 +437,7 @@ async function showBluetoothPairingDialogAsync(): Promise<boolean> {
                     <strong>'Web Serial'</strong>
                 )}
                 <br />
-                {lf("Download speed is around 30–40 KB/s, which is slower than 'USB WebHID'.")}
+                {lf("Download speed is slower than 'USB WebHID'.")}
             </p>
 
             <div style={{ marginBottom: "0.9rem", display: "flex", alignItems: "flex-start" }}>
@@ -556,7 +556,10 @@ export function showEv3ConnectionFailedDialogAsync(transportType?: DeployTranspo
                             <div>
                                 <strong>{lf("Just reconnected?")}</strong>
                                 <div style={{ fontSize: "15px", marginTop: "0.25rem" }}>
-                                    {lf("Wait 2–3 seconds for your computer to detect the brick, then click 'Retry'.")}
+                                    {jsxLF(
+                                        lf("Wait a few seconds for your computer to detect the brick, then click {0}."),
+                                        <strong>'{lf("Retry")}'</strong>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -567,9 +570,10 @@ export function showEv3ConnectionFailedDialogAsync(transportType?: DeployTranspo
                                 <strong>{lf("Check the cable")}</strong>
                                 <div style={{ fontSize: "15px", marginTop: "0.25rem" }}>
                                     {jsxLF(
-                                        lf("Make sure the {0} cable is firmly plugged into the {1} port on the top of the EV3 and into your computer."),
+                                        lf("Make sure the {0} cable is firmly plugged into the {1} port on the top of the EV3 and into your computer. When connected, {2} should appear next to the battery icon on the EV3 screen."),
                                         <strong>'miniUSB'</strong>,
-                                        <strong>'PC'</strong>
+                                        <strong>'PC'</strong>,
+                                        <strong>'USB'</strong>
                                     )}
                                 </div>
                             </div>

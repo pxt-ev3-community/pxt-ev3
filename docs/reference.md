@@ -23,5 +23,7 @@ control.runInParallel(function(){});
 [music](/reference/music),
 [images](/reference/images),
 [control](/reference/control),
+[broadcast](/reference/broadcast),
 [usb-serial](/reference/usb-serial),
+[storage](/reference/storage),
 [console](/reference/console)

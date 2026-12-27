@@ -19,11 +19,14 @@
         "Touch Sensor Tutorials": "tutorials/touch-sensor",
         "Color Sensor Tutorials": "tutorials/color-sensor",
         "Ultrasonic Sensor Tutorials": "tutorials/ultrasonic-sensor",
-        "Gyro Tutorials": "tutorials/gyro",
+        "Gyroscope Sensor Tutorials": "tutorials/gyroscope-sensor",
         "Infrared Sensor Tutorials": "tutorials/infrared-sensor",
-        "Design Engineering": "design-engineering",
-        "Coding": "coding",
-        "Maker": "maker"
+        "Engineering Lab": "lessons/engineering-lab",
+        "Design Engineering": "lessons/design-engineering",
+        "Computer Integrated Manufacturing": "lessons/cim",
+        "Space Challenge": "lessons/space-challenge",
+        "Coding Activities": "lessons/coding-activities",
+        "Maker": "lessons/maker"
     },
     "electronManifest": {
         "latest": "v1.2.26"

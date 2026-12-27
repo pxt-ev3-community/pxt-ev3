@@ -38,8 +38,8 @@
         "imageUrl": "/static/tutorials/object-near.png"
     },
     {
-        "name": "Gyro Tutorials",
-        "url": "/tutorials/gyro",
+        "name": "Gyroscope Sensor Tutorials",
+        "url": "/tutorials/gyroscope-sensor",
         "imageUrl": "/static/tutorials/calibrate-gyro.png"
     },
     {
@@ -48,19 +48,34 @@
         "imageUrl": "/static/tutorials/security-alert.png"
     },
     {
-        "name": "Design Engineering",
-        "url": "/design-engineering",
-        "imageUrl": "/static/lessons/make-it-move-without-wheels.png"
+        "name": "Engineering Lab",
+        "url": "/lessons/engineering-lab",
+        "imageUrl": "/static/lessons/engineering-lab/trial-and-error/cover.jpg"
     },
     {
-        "name": "Coding",
-        "url": "/coding",
-        "imageUrl": "/static/lessons/autonomous-parking.png"
+        "name": "Design Engineering",
+        "url": "/lessons/design-engineering",
+        "imageUrl": "/static/lessons/design-engineering/make-it-move-with-wheels.png"
+    },
+    {
+        "name": "Computer Integrated Manufacturing",
+        "url": "/lessons/cim",
+        "imageUrl": "/static/lessons/cim/make-a-cnc-drawing-machine/cover.jpg"
+    },
+    {
+        "name": "Space Challenge",
+        "url": "/lessons/space-challenge",
+        "imageUrl": "/static/lessons/space-challenge/get-ready-to-go-to-mars/cover.jpg"
+    },
+    {
+        "name": "Coding Activities",
+        "url": "/lessons/coding-activities",
+        "imageUrl": "/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg"
     },
     {
         "name": "Maker",
-        "url": "/maker",
-        "imageUrl": "/static/lessons/make-a-sound-machine.png"
+        "url": "/lessons/maker",
+        "imageUrl": "/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-1.jpg"
     }
 ]
 ```
@@ -74,9 +89,12 @@
 [Touch Sensor Tutorials](/tutorials/touch-sensor),
 [Color Sensor Tutorials](/tutorials/color-sensor),
 [Ultrasonic Sensor Tutorials](/tutorials/ultrasonic-sensor),
-[Gyro Tutorials](/tutorials/gyro),
+[Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
-[Design Engineering](/design-engineering),
-[Coding](/coding),
-[Maker](/maker)
+[Engineering Lab](/lessons/engineering-lab),
+[Design Engineering](/lessons/design-engineering),
+[Computer Integrated Manufacturing](/lessons/cim),
+[Space Challenge](/lessons/space-challenge),
+[Coding Activities](/lessons/coding-activities),
+[Maker](/lessons/maker)
 
