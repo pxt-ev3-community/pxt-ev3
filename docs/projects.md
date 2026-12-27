@@ -48,6 +48,11 @@
         "imageUrl": "/static/tutorials/security-alert.png"
     },
     {
+        "name": "Robot Trainer",
+        "url": "/lessons/robot-trainer",
+        "imageUrl": "/static/lessons/robot-trainer/moves-and-turns/cover.jpg"
+    },
+    {
         "name": "Engineering Lab",
         "url": "/lessons/engineering-lab",
         "imageUrl": "/static/lessons/engineering-lab/trial-and-error/cover.jpg"
@@ -91,6 +96,7 @@
 [Ultrasonic Sensor Tutorials](/tutorials/ultrasonic-sensor),
 [Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
+[Robot Trainer](/lessons/robot-trainer),
 [Engineering Lab](/lessons/engineering-lab),
 [Design Engineering](/lessons/design-engineering),
 [Computer Integrated Manufacturing](/lessons/cim),

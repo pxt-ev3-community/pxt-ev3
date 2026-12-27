@@ -33,6 +33,14 @@
     * [Object Near?](/tutorials/object-near)
     * [Security Alert](/tutorials/security-alert)
 
+* [Robot Trainer](/lessons/robot-trainer)
+    * [Moves and Turns](/lessons/robot-trainer/moves-and-turns)
+    * [Objects and Obstacles](/lessons/robot-trainer/objects-and-obstacles)
+    * [Grab and Release](/lessons/robot-trainer/grab-and-release)
+    * [Colors and Lines](/lessons/robot-trainer/colors-and-lines)
+    * [Angles and Patterns](/lessons/robot-trainer/angles-and-patterns)
+    * [The Factory Robot](/lessons/robot-trainer/the-factory-robot)
+
 * [Engineering Lab](/lessons/engineering-lab)
     * [Trial and Error](/lessons/engineering-lab/trial-and-error)
     * [First Gear](/lessons/engineering-lab/first-gear)
