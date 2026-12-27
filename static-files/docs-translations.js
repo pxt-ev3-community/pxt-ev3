@@ -12,6 +12,24 @@
         }
     }
 
+    function getBasePrefix() {
+        var relprefix = window.pxtConfig && window.pxtConfig.relprefix;
+        if (typeof relprefix === "string" && relprefix.length > 0) {
+            if (!relprefix.startsWith("/")) relprefix = "/" + relprefix;
+            return relprefix.endsWith("/") ? relprefix : relprefix + "/";
+        }
+        return window.location.pathname.replace(/\/[^\/]*$/, "/") || "/";
+    }
+
+    function normalizeLangTag(lang) {
+        if (!lang) return "";
+        if (lang.indexOf("-") !== -1) {
+            var parts = lang.split("-");
+            return parts[0].toLowerCase() + "-" + parts[1].toUpperCase();
+        }
+        return lang.toLowerCase();
+    }
+
     function bindDocsXHROpen() {
         var originalOpen = XMLHttpRequest.prototype.open;
         var originalSend = XMLHttpRequest.prototype.send;
@@ -22,18 +40,20 @@
             }
 
             var match = typeof url === "string" ? url.match(/(?:^|\/)docs\/(.+?)\.md\?lang=([\w-]+)$/) : null;
-            if (match && !url.includes("cdn.makecode.com") && match[2] !== "en" && navigator.onLine !== false) {
+            if (match && !url.includes("cdn.makecode.com") && match[2].toLowerCase() !== "en") {
                 var docPath = match[1];
-                var lang = match[2];
-                var cdnUrl = "https://cdn.makecode.com/api/md/ev3/" + docPath + "?targetVersion=1.4.41&lang=" + lang;
+                var lang = normalizeLangTag(match[2]);
+                var localTrUrl = getBasePrefix() + "locales/" + lang + "/docs/" + docPath + ".md";
+                var cdnUrl = "https://cdn.makecode.com/api/md/ev3/" + docPath + "?targetVersion=1.4.41&lang=" + match[2];
                 var originalUrl = url;
 
                 this._isDocTranslation = true;
                 this._originalDocUrl = originalUrl;
+                this._localTrUrl = localTrUrl;
                 this._cdnDocUrl = cdnUrl;
                 this._openArgs = [method, ...rest];
 
-                return originalOpen.apply(this, [method, cdnUrl, ...rest]);
+                return originalOpen.apply(this, [method, localTrUrl, ...rest]);
             }
 
             return originalOpen.apply(this, [method, url, ...rest]);
@@ -43,36 +63,61 @@
             if (this._isDocTranslation) {
                 var xhr = this;
                 var originalUrl = this._originalDocUrl;
+                var cdnUrl = this._cdnDocUrl;
                 var openArgs = this._openArgs;
 
-                var fallbackAttempted = false;
-                var tryFallback = function() {
-                    if (fallbackAttempted) return;
-                    fallbackAttempted = true;
-                    console.log("Translation not found on CDN, falling back to local doc: " + originalUrl);
+                var applyFallbackResponse = function(fallbackXhr) {
+                    Object.defineProperty(xhr, "status", { value: fallbackXhr.status, writable: true, configurable: true });
+                    Object.defineProperty(xhr, "responseText", { value: fallbackXhr.responseText, writable: true, configurable: true });
+                    Object.defineProperty(xhr, "response", { value: fallbackXhr.response, writable: true, configurable: true });
+                    Object.defineProperty(xhr, "readyState", { value: fallbackXhr.readyState, writable: true, configurable: true });
+                    if (xhr.onload) xhr.onload();
+                    if (xhr.onreadystatechange) xhr.onreadystatechange();
+                };
+
+                var fallbackChain = [];
+                if (navigator.onLine !== false) {
+                    fallbackChain.push(cdnUrl);
+                }
+                fallbackChain.push(originalUrl);
+
+                var step = 0;
+                var fallbackActive = false;
+                var tryNextFallback = function() {
+                    if (step >= fallbackChain.length) {
+                        if (xhr.onerror) xhr.onerror();
+                        return;
+                    }
+                    fallbackActive = true;
+                    var nextUrl = fallbackChain[step++];
                     var fallbackXhr = new XMLHttpRequest();
-                    fallbackXhr.open(openArgs[0], originalUrl, openArgs[1] !== undefined ? openArgs[1] : true);
+                    fallbackXhr.open(openArgs[0], nextUrl, openArgs[1] !== undefined ? openArgs[1] : true);
                     fallbackXhr.onload = function() {
-                        Object.defineProperty(xhr, "status", { value: fallbackXhr.status, writable: true, configurable: true });
-                        Object.defineProperty(xhr, "responseText", { value: fallbackXhr.responseText, writable: true, configurable: true });
-                        Object.defineProperty(xhr, "response", { value: fallbackXhr.response, writable: true, configurable: true });
-                        Object.defineProperty(xhr, "readyState", { value: fallbackXhr.readyState, writable: true, configurable: true });
-                        if (xhr.onload) xhr.onload();
-                        if (xhr.onreadystatechange) xhr.onreadystatechange();
+                        if (fallbackXhr.status === 404 && step < fallbackChain.length) {
+                            tryNextFallback();
+                            return;
+                        }
+                        applyFallbackResponse(fallbackXhr);
                     };
                     fallbackXhr.onerror = function() {
+                        if (step < fallbackChain.length) {
+                            tryNextFallback();
+                            return;
+                        }
                         if (xhr.onerror) xhr.onerror();
                     };
                     fallbackXhr.send(...args);
                 };
 
                 xhr.addEventListener("load", function() {
-                    if (xhr.status === 404) {
-                        tryFallback();
+                    if (!fallbackActive && xhr.status === 404) {
+                        tryNextFallback();
                     }
                 });
                 xhr.addEventListener("error", function() {
-                    tryFallback();
+                    if (!fallbackActive) {
+                        tryNextFallback();
+                    }
                 });
             }
             return originalSend.apply(this, args);

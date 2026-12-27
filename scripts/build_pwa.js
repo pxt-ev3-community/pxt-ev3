@@ -107,14 +107,6 @@ const CORE_DIR_PREFIXES = [
 
 const ROOT_CORE_EXTS = /\.(html|js|css|woff2?|ttf|svg|png|ico)$/i;
 
-const OPTIONAL_DOC_HTMLS = new Set([
-    "docs/troubleshoot.html",
-    "docs/reference.html",
-    "docs/getting-started.html",
-    "docs/offline.html",
-    "docs/fll.html"
-]);
-
 function isCoreFile(rel) {
     if (!rel.includes("/")) {
         if (rel === "sim.webmanifest" || rel === "targetconfig.json") return true;
@@ -122,6 +114,7 @@ function isCoreFile(rel) {
     }
     if (rel === "docs/static/hero.png") return true;
     if (rel.startsWith("docs/") && rel.endsWith(".md")) return true;
+    if (rel.startsWith("locales/") && rel.includes("/docs/")) return false;
     for (const prefix of CORE_DIR_PREFIXES) {
         if (rel.startsWith(prefix)) return true;
     }
@@ -129,10 +122,70 @@ function isCoreFile(rel) {
 }
 
 function isOptionalFile(rel) {
-    if (OPTIONAL_DOC_HTMLS.has(rel)) return true;
-    if (rel.startsWith("docs/static/")) return true;
+    if (rel.startsWith("docs/")) {
+        if (rel.endsWith(".html") || rel.endsWith(".pdf")) return true;
+        if (rel.startsWith("docs/static/")) return true;
+    }
+    if (rel.startsWith("locales/") && rel.includes("/docs/") && rel.endsWith(".md")) return true;
     if (rel.startsWith("share/")) return true;
     return false;
+}
+
+function isExtendsOverlayDoc(filePath) {
+    if (!fs.existsSync(filePath)) return false;
+    const head = fs.readFileSync(filePath, "utf8").slice(0, 128).trimStart();
+    return /^#\s*@extends\b/i.test(head);
+}
+
+function copyTranslatedDocs(repoRoot, outdir) {
+    const trRoot = path.join(repoRoot, "translations");
+    if (!fs.existsSync(trRoot)) return 0;
+
+    let copied = 0;
+    const langs = fs.readdirSync(trRoot, { withFileTypes: true });
+    for (const entry of langs) {
+        if (!entry.isDirectory() || entry.name === "en") continue;
+        const lang = entry.name;
+        const ev3Dir = path.join(trRoot, lang, "ev3");
+        if (!fs.existsSync(ev3Dir)) continue;
+
+        const sources = [];
+        const mainDocsDir = path.join(ev3Dir, "docs");
+        if (fs.existsSync(mainDocsDir)) {
+            sources.push({ dir: mainDocsDir, srcDocsDir: path.join(repoRoot, "docs") });
+        }
+        const libsDir = path.join(ev3Dir, "libs");
+        if (fs.existsSync(libsDir)) {
+            for (const pkg of fs.readdirSync(libsDir, { withFileTypes: true })) {
+                if (!pkg.isDirectory()) continue;
+                const pkgDocsDir = path.join(libsDir, pkg.name, "docs");
+                if (fs.existsSync(pkgDocsDir)) {
+                    sources.push({ dir: pkgDocsDir, srcDocsDir: path.join(repoRoot, "libs", pkg.name, "docs") });
+                }
+            }
+        }
+
+        const dstBase = path.join(outdir, "locales", lang, "docs");
+        fs.rmSync(dstBase, { recursive: true, force: true });
+
+        for (const source of sources) {
+            const files = [];
+            walkFiles(source.dir, source.dir, files);
+            for (const f of files) {
+                if (!f.rel.endsWith(".md")) continue;
+                const builtDocPath = path.join(outdir, "docs", f.rel);
+                if (!fs.existsSync(builtDocPath)) continue;
+                // Skip raw @extends overlay files because Crowdin translates the directive
+                // and static builds cannot merge them server-side.
+                if (isExtendsOverlayDoc(path.join(source.srcDocsDir, f.rel))) continue;
+                const dstPath = path.join(dstBase, f.rel);
+                fs.mkdirSync(path.dirname(dstPath), { recursive: true });
+                fs.copyFileSync(f.fullPath, dstPath);
+                copied++;
+            }
+        }
+    }
+    return copied;
 }
 
 function generateWebManifest(outdir, pkgTarget) {
@@ -173,23 +226,41 @@ function generateWebManifest(outdir, pkgTarget) {
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
 }
 
+function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+function normalizeUrlPrefix(urlPrefix) {
+    let p = String(urlPrefix || "").trim();
+    if (!p || p === "/") return "/";
+    if (!p.startsWith("/")) p = "/" + p;
+    return p.endsWith("/") ? p : p + "/";
+}
+
 function stripAppCacheManifest(outdir) {
     const entries = fs.readdirSync(outdir, { withFileTypes: true });
     for (const entry of entries) {
         if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
         const htmlPath = path.join(outdir, entry.name);
         const orig = fs.readFileSync(htmlPath, "utf8");
-        const stripped = orig.replace(/\s+manifest=(["'])[^"']*\1/gi, "");
+        const stripped = orig.replace(/<html\b[^>]*>/i, (tag) =>
+            tag.replace(/\s+manifest=(["'])[^"']*\1/gi, "")
+        );
         if (stripped !== orig) {
             fs.writeFileSync(htmlPath, stripped, "utf8");
         }
     }
 }
 
-function buildServiceWorkerSource(cacheName, coreUrls, optionalUrls) {
+function buildServiceWorkerSource(buildTag, coreUrls, optionalUrls) {
     return `"use strict";
 
-const CACHE_NAME = ${JSON.stringify(cacheName)};
+const BUILD_TAG = ${JSON.stringify(buildTag)};
 const CORE_PRECACHE_URLS = ${JSON.stringify(coreUrls, null, 2)};
 const OPTIONAL_PRECACHE_URLS = ${JSON.stringify(optionalUrls, null, 2)};
 const PRECACHE_CONCURRENCY = 8;
@@ -200,12 +271,83 @@ const DisconnectResponse = {
     TimedOut: 2
 };
 
+function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+}
+
 function getScopeUrl() {
     return self.registration ? self.registration.scope : new URL("./", self.location.href).href;
 }
 
+function getScopePath() {
+    const pathname = new URL(getScopeUrl()).pathname;
+    return pathname.endsWith("/") ? pathname : pathname + "/";
+}
+
+function getScopeCachePrefix() {
+    return "brickcode-offline-" + hashString(getScopePath()) + "-";
+}
+
+function getCacheName() {
+    return getScopeCachePrefix() + BUILD_TAG;
+}
+
 function resolveScopeUrl(rel) {
     return new URL(rel, getScopeUrl()).href;
+}
+
+async function normalizeResponse(resp) {
+    if (!resp || !resp.redirected) return resp;
+    const body = await resp.blob();
+    return new Response(body, {
+        status: resp.status,
+        statusText: resp.statusText,
+        headers: resp.headers
+    });
+}
+
+function escapeHtmlAttr(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+function createOfflineDocResponse(scopePath) {
+    const safeHref = escapeHtmlAttr(scopePath);
+    const html = \`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline - BrickCode for EV3</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fafafa;color:#222;padding:1.5rem;box-sizing:border-box}
+main{max-width:420px;background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:1.5rem;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+h1{font-size:1.25rem;margin:0 0 .5rem}
+p{line-height:1.5;color:#555;margin:0 0 1rem}
+a{display:inline-block;padding:.5rem .9rem;background:#0089BF;color:#fff;text-decoration:none;border-radius:4px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Page unavailable offline</h1>
+<p>This documentation page has not been cached for offline use yet. Reconnect to the internet to open it, or return to the editor.</p>
+<a href="\${safeHref}">Back to BrickCode</a>
+</main>
+</body>
+</html>\`;
+    return new Response(html, {
+        status: 503,
+        statusText: "Offline",
+        headers: { "Content-Type": "text/html; charset=utf-8" }
+    });
 }
 
 async function precacheBatch(cache, urls, opts) {
@@ -222,7 +364,8 @@ async function precacheBatch(cache, urls, opts) {
                 if (!resp || !resp.ok) {
                     throw new Error("HTTP " + (resp ? resp.status : "unknown"));
                 }
-                await cache.put(reqUrl, resp);
+                const cleanResp = await normalizeResponse(resp);
+                await cache.put(reqUrl, cleanResp);
             } catch (err) {
                 if (required) {
                     throw new Error("Failed to precache required resource " + rel + ": " + err.message);
@@ -244,12 +387,32 @@ async function findInCache(cache, request, url) {
     let match = await cache.match(request);
     if (match) return match;
 
+    const scopePath = getScopePath();
+    const pathname = url.pathname;
+
+    // Translated markdown lookup: <scope>docs/<x>.md?lang=<lang> -> <scope>locales/<lang>/docs/<x>.md
+    if (pathname.startsWith(scopePath + "docs/") && pathname.endsWith(".md")) {
+        const lang = url.searchParams.get("lang");
+        if (lang && lang.toLowerCase() !== "en") {
+            const relDoc = pathname.slice((scopePath + "docs/").length);
+            const normalizedLang = lang.includes("-")
+                ? lang.split("-")[0].toLowerCase() + "-" + lang.split("-")[1].toUpperCase()
+                : lang.toLowerCase();
+            const baseLang = lang.split("-")[0].toLowerCase();
+            const candidates = [];
+            for (const c of [lang, normalizedLang, baseLang]) {
+                if (c && candidates.indexOf(c) === -1) candidates.push(c);
+            }
+            for (const c of candidates) {
+                const trUrl = url.origin + scopePath + "locales/" + c + "/docs/" + relDoc;
+                match = await cache.match(trUrl);
+                if (match) return match;
+            }
+        }
+    }
+
     match = await cache.match(request, { ignoreSearch: true });
     if (match) return match;
-
-    const scopeUrl = new URL(getScopeUrl());
-    const scopePath = scopeUrl.pathname.endsWith("/") ? scopeUrl.pathname : scopeUrl.pathname + "/";
-    const pathname = url.pathname;
 
     // Directory index normalization: <dir>/ <-> <dir>/index.html
     if (pathname.endsWith("/")) {
@@ -281,23 +444,30 @@ async function findInCache(cache, request, url) {
 function initWebappServiceWorker() {
     self.addEventListener("install", (event) => {
         event.waitUntil((async () => {
-            const cache = await caches.open(CACHE_NAME);
+            const cache = await caches.open(getCacheName());
             await precacheBatch(cache, CORE_PRECACHE_URLS, { required: true, concurrency: PRECACHE_CONCURRENCY });
             await precacheBatch(cache, OPTIONAL_PRECACHE_URLS, { required: false, concurrency: PRECACHE_CONCURRENCY });
+
             await self.skipWaiting();
         })());
     });
 
     self.addEventListener("activate", (event) => {
         event.waitUntil((async () => {
+            const cachePrefix = getScopeCachePrefix();
+            const cacheName = getCacheName();
+            const scopeRef = getScopePath().replace(/^\\/+/, "");
             const keys = await caches.keys();
             await Promise.all(
                 keys
                     .filter((key) => {
-                        if (key === CACHE_NAME) return false;
-                        return key.startsWith("brickcode-offline-") ||
-                            key.startsWith("makecode;") ||
-                            key.startsWith("makecode-sim;");
+                        if (key === cacheName) return false;
+                        if (key.startsWith(cachePrefix)) return true;
+                        if (key.startsWith("makecode;") || key.startsWith("makecode-sim;")) {
+                            const parts = key.split(";");
+                            return parts.length === 3 && parts[1] === scopeRef;
+                        }
+                        return false;
                     })
                     .map((key) => caches.delete(key))
             );
@@ -307,7 +477,7 @@ function initWebappServiceWorker() {
                 client.postMessage({
                     type: "serviceworker",
                     state: "activated",
-                    cacheName: CACHE_NAME
+                    cacheName: cacheName
                 });
             }
         })());
@@ -330,23 +500,29 @@ function initWebappServiceWorker() {
         if (url.pathname.endsWith("/serviceworker.js")) return;
 
         event.respondWith((async () => {
-            const cache = await caches.open(CACHE_NAME);
+            const cache = await caches.open(getCacheName());
             const cached = await findInCache(cache, request, url);
             if (cached) {
-                return cached;
+                return request.mode === "navigate" ? normalizeResponse(cached) : cached;
             }
 
             try {
                 const networkResponse = await fetch(request);
-                if (networkResponse && networkResponse.ok && networkResponse.type === "basic") {
-                    cache.put(request, networkResponse.clone()).catch(() => {});
+                if (networkResponse && networkResponse.ok && networkResponse.status !== 206 && networkResponse.type === "basic") {
+                    normalizeResponse(networkResponse.clone())
+                        .then((cleanResp) => cache.put(request, cleanResp))
+                        .catch(() => {});
                 }
                 return networkResponse;
             } catch (err) {
                 if (request.mode === "navigate") {
+                    const scopePath = getScopePath();
+                    if (url.pathname.startsWith(scopePath + "docs/")) {
+                        return createOfflineDocResponse(scopePath);
+                    }
                     const fallback = await cache.match(resolveScopeUrl("./index.html")) ||
                         await cache.match(resolveScopeUrl("./"));
-                    if (fallback) return fallback;
+                    if (fallback) return normalizeResponse(fallback);
                 }
                 return new Response("", { status: 503, statusText: "Offline" });
             }
@@ -416,7 +592,7 @@ function initWebUSBAndPwaMessages() {
             const payload = {
                 type: "pwa",
                 state: "ready",
-                cacheName: CACHE_NAME
+                cacheName: getCacheName()
             };
             if (event.source && typeof event.source.postMessage === "function") {
                 event.source.postMessage(payload);
@@ -510,6 +686,7 @@ initWebUSBAndPwaMessages();
 
 function main() {
     const outdirArg = process.argv[2];
+    const urlPrefixArg = process.argv[3];
     if (!outdirArg) {
         console.error("Usage: node scripts/build_pwa.js <outdir> [urlPrefix]");
         process.exit(1);
@@ -521,6 +698,9 @@ function main() {
         process.exit(1);
     }
 
+    const normalizedPrefix = normalizeUrlPrefix(urlPrefixArg);
+    const scopeId = hashString(normalizedPrefix);
+
     const repoRoot = path.resolve(__dirname, "..");
     const pkgJson = readJsonSafe(path.join(repoRoot, "package.json")) || {};
     const pxtarget = readJsonSafe(path.join(repoRoot, "pxtarget.json")) ||
@@ -529,6 +709,7 @@ function main() {
 
     stripAppCacheManifest(outdir);
     generateWebManifest(outdir, pxtarget);
+    const translatedDocsCount = copyTranslatedDocs(repoRoot, outdir);
 
     const allFiles = [];
     walkFiles(outdir, outdir, allFiles);
@@ -567,10 +748,13 @@ function main() {
 
     const coreUrls = Array.from(coreSet).sort();
     const optionalUrls = Array.from(optionalSet).filter((u) => !coreSet.has(u)).sort();
+    hash.update("core:\n" + coreUrls.join("\n") + "\n");
+    hash.update("optional:\n" + optionalUrls.join("\n") + "\n");
     const digest = hash.digest("hex").slice(0, 12);
-    const cacheName = "brickcode-offline-" + version + "-" + digest;
+    const buildTag = version + "-" + digest;
+    const cacheName = "brickcode-offline-" + scopeId + "-" + buildTag;
 
-    const swSource = buildServiceWorkerSource(cacheName, coreUrls, optionalUrls);
+    const swSource = buildServiceWorkerSource(buildTag, coreUrls, optionalUrls);
     fs.writeFileSync(path.join(outdir, "serviceworker.js"), swSource, "utf8");
 
     const coreMb = (coreBytes / (1024 * 1024)).toFixed(2);
@@ -579,6 +763,7 @@ function main() {
     console.log("[build_pwa] Core precache: " + coreUrls.length + " entries (" + coreMb + " MB)");
     console.log("[build_pwa] Optional precache: " + optionalUrls.length + " entries (" + optMb + " MB)");
     console.log("[build_pwa] Bundled hexcache files: " + hexcacheCount);
+    console.log("[build_pwa] Bundled translated doc markdown files: " + translatedDocsCount);
 }
 
 main();
