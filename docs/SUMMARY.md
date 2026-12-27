@@ -98,7 +98,7 @@
     * [Make a Puppet](/lessons/maker/puppet)
     * [Make a Security Gadget](/lessons/maker/security-gadget)
 
-* [FLL / City Shaper](/tutorials/city-shaper)
+* [FLL / City Shaper (2019-20)](/tutorials/city-shaper)
     * [Crane Mission / Robot 1](/tutorials/city-shaper/robot-1)
     * [Crane Mission / Robot 2](/tutorials/city-shaper/robot-2)
     * [Turn with Gyro](https://youtu.be/I7ncuXAfBwk)
@@ -106,6 +106,9 @@
     * [Line following with 1 color sensor](https://youtu.be/_LeduyKQVjg)
     * [Proportional line following with 1 color sensor](https://youtu.be/-AirqwC9DL4)
     * [Proportional line following with 2 color sensors](https://youtu.be/QWOflBuu9Oo)
+
+* [FLL / Cargo Connect (2021-22)](/tutorials/cargo-connect)
+    * [The Guided Mission 2021-22](/tutorials/cargo-connect/the-guided-mission-2021-22)
 
 ## Reference #reference
 

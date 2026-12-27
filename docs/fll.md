@@ -29,7 +29,7 @@ We have compiled a [guide for EV3 LabView users](/labview).
 
 Go to https://brickcode.org/. The home screen is filled with videos, tutorials and examples that might be relevant for your missions.
 
-See the **[FLL / City Shaper](/tutorials/city-shaper)** tutorials for specific lessons related to Mission 2.
+See the **[FLL / City Shaper (2019-20)](/tutorials/city-shaper)** tutorials for specific lessons related to Mission 2, or **[FLL / Cargo Connect (2021-22)](/tutorials/cargo-connect)** for [The Guided Mission 2021-22](/tutorials/cargo-connect/the-guided-mission-2021-22).
 
 ### Can I load both LEGO MINDSTORMS EV3 Software and MakeCode programs onto my EV3?
 
