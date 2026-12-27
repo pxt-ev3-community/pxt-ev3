@@ -107,6 +107,9 @@
     * [Proportional line following with 1 color sensor](https://youtu.be/-AirqwC9DL4)
     * [Proportional line following with 2 color sensors](https://youtu.be/QWOflBuu9Oo)
 
+* [FLL / Cargo Connect](/tutorials/cargo-connect)
+    * [The Guided Mission 2021-22](/tutorials/cargo-connect/the-guided-mission-2021-22)
+
 ## Reference #reference
 
 * [Reference](/reference)
