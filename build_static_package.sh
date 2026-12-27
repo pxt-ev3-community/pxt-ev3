@@ -15,7 +15,7 @@ then npm install pxt
 fi
 
 # Run pxt site generator
-$PXT staticpkg --locs-src translations --route "$URL/"
+$PXT staticpkg --locs-src translations --route "$URL/" --no-appcache
 OUTDIR=built/packaged$URL
 
 # Copy translated Markdown docs/tutorials into $OUTDIR/docs/_locales/<lang>/
@@ -269,6 +269,9 @@ cp -R static-files/* $OUTDIR
 for file in $OUTDIR/*.html
 do sed -i '/<\/head>/e cat static-files/static-patches.html' $file
 done
+
+# Generate PWA manifest and offline Service Worker precache
+node scripts/build_pwa.js "$OUTDIR" "$URL"
 
 
 

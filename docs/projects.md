@@ -48,38 +48,38 @@
         "imageUrl": "/static/tutorials/security-alert.png"
     },
     {
-        "name": "Engineering Lab",
-        "url": "/engineering-lab",
-        "imageUrl": "/static/engineering-lab/unit-cover.jpg"
-    },
-    {
-        "name": "Design Engineering",
-        "url": "/design-engineering",
-        "imageUrl": "/static/lessons/make-it-move-without-wheels.png"
-    },
-    {
-        "name": "Computer Integrated Manufacturing",
-        "url": "/cim",
-        "imageUrl": "/static/cim/make-a-cnc-drawing-machine/cover.jpg"
-    },
-    {
-        "name": "Space Challenge",
-        "url": "/space-challenge",
-        "imageUrl": "/static/lessons/space-challenge/get-ready-to-go-to-mars/cover.jpg"
-    },
-    {
         "name": "Robot Trainer",
         "url": "/lessons/robot-trainer",
         "imageUrl": "/static/lessons/robot-trainer/moves-and-turns/cover.jpg"
     },
     {
+        "name": "Engineering Lab",
+        "url": "/lessons/engineering-lab",
+        "imageUrl": "/static/lessons/engineering-lab/trial-and-error/cover.jpg"
+    },
+    {
+        "name": "Design Engineering",
+        "url": "/lessons/design-engineering",
+        "imageUrl": "/static/lessons/design-engineering/make-it-move-with-wheels.png"
+    },
+    {
+        "name": "Computer Integrated Manufacturing",
+        "url": "/lessons/cim",
+        "imageUrl": "/static/lessons/cim/make-a-cnc-drawing-machine/cover.jpg"
+    },
+    {
+        "name": "Space Challenge",
+        "url": "/lessons/space-challenge",
+        "imageUrl": "/static/lessons/space-challenge/get-ready-to-go-to-mars/cover.jpg"
+    },
+    {
         "name": "Coding Activities",
-        "url": "/coding-activities",
+        "url": "/lessons/coding-activities",
         "imageUrl": "/static/lessons/coding-activities/autonomous-parking/auto-parking-connect.jpg"
     },
     {
         "name": "Maker",
-        "url": "/maker",
+        "url": "/lessons/maker",
         "imageUrl": "/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-1.jpg"
     }
 ]
@@ -96,11 +96,11 @@
 [Ultrasonic Sensor Tutorials](/tutorials/ultrasonic-sensor),
 [Gyroscope Sensor Tutorials](/tutorials/gyroscope-sensor),
 [Infrared Sensor Tutorials](/tutorials/infrared-sensor),
-[Engineering Lab](/engineering-lab),
-[Design Engineering](/design-engineering),
-[Computer Integrated Manufacturing](/cim),
-[Space Challenge](/space-challenge),
 [Robot Trainer](/lessons/robot-trainer),
-[Coding Activities](/coding-activities),
-[Maker](/maker)
+[Engineering Lab](/lessons/engineering-lab),
+[Design Engineering](/lessons/design-engineering),
+[Computer Integrated Manufacturing](/lessons/cim),
+[Space Challenge](/lessons/space-challenge),
+[Coding Activities](/lessons/coding-activities),
+[Maker](/lessons/maker)
 

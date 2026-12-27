@@ -19,7 +19,7 @@ If you found a bug, please try if it hasn't been fixed yet! Go to https://beta.b
 * You will need to install the latest EV3 firmware on your brick. See the [Troubleshoot](/troubleshoot) page for instructions on how to do that.
 * You will need a computer with a USB port to connect to the EV3 in order to download your programs.
 * You will need internet access and a browser on your computer to get to https://brickcode.org/.
-* You can also [use the editor offline](/offline) when an internet connection is unavailable.
+* If you need to work without internet access, see the [offline](/offline) page for current limitations and local hosting options.
 
 ### I know LabView, how is MakeCode different?
 
@@ -44,7 +44,7 @@ select your program and click the center button to run it again.
 
 ### Does it work without internet?
 
-No, the editor is cached in your browser cache. See the [offline guide](/offline) for details on using MakeCode without internet access.
+No, an active internet connection is currently required to load BrickCode and compile programs. Offline PWA caching is not available yet — see the [offline](/offline) page for details and local hosting options.
 
 ### How do I figure out what a block does?
 
