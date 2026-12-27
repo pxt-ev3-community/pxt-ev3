@@ -262,6 +262,8 @@ const BUILD_TAG = ${JSON.stringify(buildTag)};
 const CORE_PRECACHE_URLS = ${JSON.stringify(coreUrls, null, 2)};
 const OPTIONAL_PRECACHE_URLS = ${JSON.stringify(optionalUrls, null, 2)};
 const PRECACHE_CONCURRENCY = 8;
+const PRECACHE_RETRIES = 2;
+const PRECACHE_RETRY_BASE_MS = 400;
 
 const DisconnectResponse = {
     Disconnected: 0,
@@ -348,27 +350,54 @@ a{display:inline-block;padding:.5rem .9rem;background:#0089BF;color:#fff;text-de
     });
 }
 
+async function fetchWithRetry(reqUrl, retries) {
+    let lastErr;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+        try {
+            const resp = await fetch(reqUrl, { cache: "no-cache" });
+            if (resp && resp.ok) {
+                return resp;
+            }
+            const status = resp ? resp.status : 0;
+            lastErr = new Error("HTTP " + (status || "unknown"));
+            // Do not retry permanent client errors (except 408 and 429).
+            if (status >= 400 && status < 500 && status !== 408 && status !== 429) {
+                throw lastErr;
+            }
+        } catch (err) {
+            lastErr = err;
+            if (err && /^HTTP 4\\d\\d$/.test(err.message) && err.message !== "HTTP 408" && err.message !== "HTTP 429") {
+                throw err;
+            }
+        }
+        if (attempt < retries) {
+            await new Promise((resolve) => setTimeout(resolve, PRECACHE_RETRY_BASE_MS * Math.pow(2, attempt)));
+        }
+    }
+    throw lastErr || new Error("Failed to fetch " + reqUrl);
+}
+
 async function precacheBatch(cache, urls, opts) {
     const required = !!(opts && opts.required);
     const concurrency = (opts && opts.concurrency) || PRECACHE_CONCURRENCY;
+    const retries = (opts && typeof opts.retries === "number") ? opts.retries : PRECACHE_RETRIES;
     let index = 0;
+    const failedOptional = [];
 
     async function worker() {
         while (index < urls.length) {
             const rel = urls[index++];
             const reqUrl = resolveScopeUrl(rel);
             try {
-                const resp = await fetch(reqUrl, { cache: "no-cache" });
-                if (!resp || !resp.ok) {
-                    throw new Error("HTTP " + (resp ? resp.status : "unknown"));
-                }
+                const resp = await fetchWithRetry(reqUrl, retries);
                 const cleanResp = await normalizeResponse(resp);
                 await cache.put(reqUrl, cleanResp);
             } catch (err) {
                 if (required) {
                     throw new Error("Failed to precache required resource " + rel + ": " + err.message);
                 }
-                console.warn("[SW] Skipping optional precache resource:", rel, err && err.message ? err.message : err);
+                failedOptional.push(rel);
+                console.warn("[SW] Skipping optional precache resource after retries:", rel, err && err.message ? err.message : err);
             }
         }
     }
@@ -379,6 +408,10 @@ async function precacheBatch(cache, urls, opts) {
         workers.push(worker());
     }
     await Promise.all(workers);
+
+    if (!required && failedOptional.length > 0) {
+        console.warn("[SW] Optional precache completed with " + failedOptional.length + " missing resource(s)");
+    }
 }
 
 async function findInCache(cache, request, url) {
@@ -748,8 +781,16 @@ function main() {
         }
     }
 
+    function optionalPriority(u) {
+        if (u.startsWith("./docs/static/")) return 0;
+        if (u.startsWith("./docs/_locales/")) return 2;
+        return 1;
+    }
+
     const coreUrls = Array.from(coreSet).sort();
-    const optionalUrls = Array.from(optionalSet).filter((u) => !coreSet.has(u)).sort();
+    const optionalUrls = Array.from(optionalSet)
+        .filter((u) => !coreSet.has(u))
+        .sort((a, b) => (optionalPriority(a) - optionalPriority(b)) || a.localeCompare(b));
     hash.update("core:\n" + coreUrls.join("\n") + "\n");
     hash.update("optional:\n" + optionalUrls.join("\n") + "\n");
     const digest = hash.digest("hex").slice(0, 12);
