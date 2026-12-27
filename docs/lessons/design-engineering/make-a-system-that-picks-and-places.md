@@ -102,5 +102,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a System That Picks and Places](https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-picks-and-places/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/bltc01a08848a8cf014/5ec7f1ca9b2ffb61d5c810d6/that-picks-and-places.ev3?locale=en-us).

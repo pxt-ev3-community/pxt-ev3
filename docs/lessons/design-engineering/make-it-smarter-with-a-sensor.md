@@ -95,5 +95,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make It Smarter With a Sensor](https://education.lego.com/en-us/lessons/ev3-dep/make-it-smarter-with-a-sensor/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt7da1bfe6817e521d/5ec7ef967f28810f8452197e/with-a-sensor.ev3?locale=en-us).

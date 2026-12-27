@@ -89,5 +89,3 @@ Click **Download** and load the program on the EV3 Brick. Test on a clear surfac
 ### Source
 
 Adapted from the LEGO® Education MINDSTORMS® EV3 lesson [Make a System That Moves a Ball](https://education.lego.com/en-us/lessons/ev3-dep/make-a-system-that-moves-a-ball/).
-
-Official EV3 Lab sample archive: [Download the LEGO sample program](https://assets.education.lego.com/v3/assets/blt293eea581807678a/blt222a12a5cdcc5d63/5ec7f1485a704c3e9ae13442/that-moves-a-ball.ev3?locale=en-us).
