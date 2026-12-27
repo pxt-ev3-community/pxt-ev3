@@ -41,6 +41,8 @@ jobs:
         run: npm install --ignore-scripts
 
       - name: Build static package
+        env:
+          PWA_CHANNEL: stable
         run: ./build_static_package.sh /
 
       - name: Verify package output exists

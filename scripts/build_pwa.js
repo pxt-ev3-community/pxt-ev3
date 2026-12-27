@@ -188,13 +188,37 @@ function copyTranslatedDocs(repoRoot, outdir) {
     return copied;
 }
 
-function generateWebManifest(outdir, pkgTarget) {
+function resolvePwaIdentity(pkgTarget) {
+    const channel = String(process.env.PWA_CHANNEL || "stable").trim().toLowerCase() === "beta"
+        ? "beta"
+        : "stable";
+    const isBeta = channel === "beta";
+    const baseName = "BrickCode EV3";
+    const displayName = isBeta ? baseName + " Beta" : baseName;
+    const description = (pkgTarget && pkgTarget.description) ||
+        "Community-maintained fork of the MakeCode Blocks / JavaScript code editor for the LEGO MINDSTORMS Education EV3.";
+
+    return {
+        channel,
+        isBeta,
+        id: isBeta ? "./?channel=beta" : "./",
+        name: displayName,
+        short_name: displayName,
+        description
+    };
+}
+
+function generateWebManifest(outdir, pkgTarget, identity) {
     const appTheme = (pkgTarget && pkgTarget.appTheme) || {};
     const iconSizes = ["192x192", "256x256", "512x512"];
     const icons = [];
 
     for (const size of iconSizes) {
-        const iconRel = "docs/static/icons/android-chrome-" + size + ".png";
+        const betaRel = "docs/static/icons/android-chrome-beta-" + size + ".png";
+        const stableRel = "docs/static/icons/android-chrome-" + size + ".png";
+        const iconRel = (identity.isBeta && fs.existsSync(path.join(outdir, betaRel)))
+            ? betaRel
+            : stableRel;
         if (fs.existsSync(path.join(outdir, iconRel))) {
             icons.push({
                 src: "./" + iconRel,
@@ -206,13 +230,12 @@ function generateWebManifest(outdir, pkgTarget) {
     }
 
     const manifest = {
-        id: "./",
+        id: identity.id,
         lang: "en",
         dir: "ltr",
-        name: (pkgTarget && pkgTarget.title) || "BrickCode for EV3",
-        short_name: (pkgTarget && pkgTarget.name) || "BrickCode",
-        description: (pkgTarget && pkgTarget.description) ||
-            "Community-maintained fork of the MakeCode Blocks / JavaScript code editor for the LEGO MINDSTORMS Education EV3.",
+        name: identity.name,
+        short_name: identity.short_name,
+        description: identity.description,
         background_color: "#FAFAFA",
         theme_color: appTheme.accentColor || "#0089BF",
         scope: "./",
@@ -224,6 +247,38 @@ function generateWebManifest(outdir, pkgTarget) {
 
     const manifestPath = path.join(outdir, "sim.webmanifest");
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+}
+
+function patchPwaHtmlMeta(outdir, identity) {
+    const indexPath = path.join(outdir, "index.html");
+    if (!fs.existsSync(indexPath)) return;
+    const orig = fs.readFileSync(indexPath, "utf8");
+    const safeName = identity.short_name
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    let updated = orig
+        .replace(
+            /(<meta\s+name="apple-mobile-web-app-title"\s+content=")[^"]*(")/i,
+            "$1" + safeName + "$2"
+        )
+        .replace(
+            /(<meta\s+name="application-name"\s+content=")[^"]*(")/i,
+            "$1" + safeName + "$2"
+        );
+    if (identity.isBeta) {
+        updated = updated.replace(/<title>[^<]*<\/title>/i, "<title>" + safeName + "</title>");
+        if (fs.existsSync(path.join(outdir, "docs/static/icons/android-chrome-beta-192x192.png"))) {
+            updated = updated.replace(
+                /docs\/static\/icons\/android-chrome-192x192\.png/g,
+                "docs/static/icons/android-chrome-beta-192x192.png"
+            );
+        }
+    }
+    if (updated !== orig) {
+        fs.writeFileSync(indexPath, updated, "utf8");
+    }
 }
 
 function hashString(str) {
@@ -707,8 +762,10 @@ function main() {
         readJsonSafe(path.join(outdir, "target.json")) || {};
     const version = String(pkgJson.version || "0.0.0").replace(/[^0-9A-Za-z._-]/g, "_");
 
+    const identity = resolvePwaIdentity(pxtarget);
     stripAppCacheManifest(outdir);
-    generateWebManifest(outdir, pxtarget);
+    patchPwaHtmlMeta(outdir, identity);
+    generateWebManifest(outdir, pxtarget, identity);
     const translatedDocsCount = copyTranslatedDocs(repoRoot, outdir);
 
     const allFiles = [];
@@ -722,7 +779,7 @@ function main() {
     let hexcacheCount = 0;
 
     const hash = crypto.createHash("sha256");
-    hash.update(version + "\n");
+    hash.update(identity.channel + "\n" + version + "\n");
 
     for (const item of allFiles) {
         if (shouldSkipRel(item.rel)) continue;
@@ -759,6 +816,7 @@ function main() {
 
     const coreMb = (coreBytes / (1024 * 1024)).toFixed(2);
     const optMb = (optionalBytes / (1024 * 1024)).toFixed(2);
+    console.log("[build_pwa] PWA channel: " + identity.channel + " (" + identity.short_name + ")");
     console.log("[build_pwa] CACHE_NAME: " + cacheName);
     console.log("[build_pwa] Core precache: " + coreUrls.length + " entries (" + coreMb + " MB)");
     console.log("[build_pwa] Optional precache: " + optionalUrls.length + " entries (" + optMb + " MB)");
