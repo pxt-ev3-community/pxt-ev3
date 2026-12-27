@@ -27,7 +27,8 @@
         "Computer Integrated Manufacturing": "lessons/cim",
         "Space Challenge": "lessons/space-challenge",
         "Coding Activities": "lessons/coding-activities",
-        "Maker": "lessons/maker"
+        "Maker": "lessons/maker",
+        "Real World Vehicles": "lessons/real-world-vehicles"
     },
     "electronManifest": {
         "latest": "v1.2.26"

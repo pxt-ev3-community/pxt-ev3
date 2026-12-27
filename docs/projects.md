@@ -81,6 +81,11 @@
         "name": "Maker",
         "url": "/lessons/maker",
         "imageUrl": "/static/lessons/maker/make-a-sound-machine/lego-maker-sound-machine-1.jpg"
+    },
+    {
+        "name": "Real World Vehicles",
+        "url": "/lessons/real-world-vehicles",
+        "imageUrl": "/static/lessons/real-world-vehicles/make-a-speed-control-system/cover.jpg"
     }
 ]
 ```
@@ -102,5 +107,6 @@
 [Computer Integrated Manufacturing](/lessons/cim),
 [Space Challenge](/lessons/space-challenge),
 [Coding Activities](/lessons/coding-activities),
-[Maker](/lessons/maker)
+[Maker](/lessons/maker),
+[Real World Vehicles](/lessons/real-world-vehicles)
 

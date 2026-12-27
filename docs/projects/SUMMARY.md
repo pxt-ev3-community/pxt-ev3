@@ -104,3 +104,7 @@
   * [Make a Sound Machine](/lessons/maker/sound-machine)
   * [Make a Puppet](/lessons/maker/puppet)
   * [Make a Security Gadget](/lessons/maker/security-gadget)
+* [Real World Vehicles](/lessons/real-world-vehicles)
+  * [Make a Speed Control System](/lessons/real-world-vehicles/make-a-speed-control-system)
+  * [Make an Autonomous Robotic Explorer](/lessons/real-world-vehicles/make-an-autonomous-robotic-explorer)
+  * [Make a Driverless Car](/lessons/real-world-vehicles/make-a-driverless-car)
