@@ -49,7 +49,7 @@ namespace pxsim {
         TypeData = 0, // Types
         Port = 56, // int8
         Mode = 57, // int8
-        Size = 58
+        Size = 60 // padded to 4-byte alignment (matches 0x3c in IO.UART_READ_MODE_INFO)
     }
 
     enum TypesOff {

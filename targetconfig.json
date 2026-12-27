@@ -21,9 +21,13 @@
         "Ultrasonic Sensor Tutorials": "tutorials/ultrasonic-sensor",
         "Gyroscope Sensor Tutorials": "tutorials/gyroscope-sensor",
         "Infrared Sensor Tutorials": "tutorials/infrared-sensor",
-        "Design Engineering": "design-engineering",
-        "Coding Activities": "coding-activities",
-        "Maker": "maker",
+        "Robot Trainer": "lessons/robot-trainer",
+        "Engineering Lab": "lessons/engineering-lab",
+        "Design Engineering": "lessons/design-engineering",
+        "Computer Integrated Manufacturing": "lessons/cim",
+        "Space Challenge": "lessons/space-challenge",
+        "Coding Activities": "lessons/coding-activities",
+        "Maker": "lessons/maker",
         "Real World Vehicles": "lessons/real-world-vehicles"
     },
     "electronManifest": {
