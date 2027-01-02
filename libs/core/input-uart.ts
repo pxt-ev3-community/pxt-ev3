@@ -43,7 +43,7 @@ namespace sensors.internal {
     /**
      * Resets the UART driver state on a 0-based input port (0..3) by setting its connection to CONN_NONE.
      */
-    function uartReset(port: number) {
+    export function uartReset(port: number) {
         if (port < 0) return;
         control.dmesg(`UART reset at ${port}`);
         const devcon = getDevcon();

@@ -218,8 +218,14 @@ namespace sensors.internal {
             if (newConn == sensorInfo.connType && sensorInfo.sensor && sensorInfo.sensor.isActive()) {
                 continue;
             }
+            const prevConn = sensorInfo.connType;
             sensorInfo.connType = newConn;
             sensorInfo.devType = DAL.DEVICE_TYPE_NONE;
+            sensorInfo.sensor = undefined;
+            sensorInfo.i2cId = undefined;
+            if (prevConn == DAL.CONN_INPUT_UART && newConn != DAL.CONN_INPUT_UART) {
+                uartReset(sensorInfo.port);
+            }
             if (newConn == DAL.CONN_INPUT_UART) {
                 const status = getUartStatus(sensorInfo.port);
                 control.dmesg(`new UART connection at port ${sensorInfo.port} with status ${status}`);
