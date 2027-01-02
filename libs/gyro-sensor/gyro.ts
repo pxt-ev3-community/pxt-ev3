@@ -129,14 +129,13 @@ namespace sensors {
             // calibrating
             brick.setStatusLight(StatusLight.OrangePulse);
 
-            // send a reset command
-            super.reset();
-            // wait till sensor is live
-            pauseUntil(() => this.isActive(), 7000);
-            // mode toggling
-            this._setMode(GyroSensorMode.Rate);
-            this._setMode(GyroSensorMode.Angle);
-            this._setMode(GyroSensorMode.Rate);
+            // Toggle mode Angle -> Rate instead of super.reset() (UART_SET_CONN with CONN_NONE),
+            // which can leave the EV3 gyro oscillating between UART status 0 and 1.
+            if (this.isActive()) {
+                this._setMode(GyroSensorMode.Angle);
+                pause(100);
+                this._setMode(GyroSensorMode.Rate);
+            }
 
             // check sensor is ready
             if (!this.isActive()) {
@@ -181,11 +180,8 @@ namespace sensors {
             const statusLight = brick.statusLight(); // save current status light
             brick.setStatusLight(StatusLight.Orange);
 
-            // send a reset command
-            super.reset();
             this._drift = 0;
             this._angle.reset();
-            pauseUntil(() => this.isActive(), 7000);
 
             // check sensor is ready
             if (!this.isActive()) {
@@ -197,6 +193,10 @@ namespace sensors {
                 return;
             }
 
+            // Toggle mode Angle -> Rate instead of super.reset() (UART_SET_CONN with CONN_NONE),
+            // which can leave the EV3 gyro oscillating between UART status 0 and 1.
+            this._setMode(GyroSensorMode.Angle);
+            pause(100);
             this._setMode(GyroSensorMode.Rate);
 
             // and done
