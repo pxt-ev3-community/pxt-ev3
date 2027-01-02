@@ -22,5 +22,13 @@ namespace control {
             this.v = 0;
             this.t = control.millis();
         }
+
+        /**
+         * Clears the pending rate and re-anchors the timestamp without resetting the accumulated value.
+         */
+        public resetTime() {
+            this.v = 0;
+            this.t = control.millis();
+        }
     }
 }

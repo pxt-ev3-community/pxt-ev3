@@ -23,7 +23,13 @@ namespace sensors {
             return DAL.DEVICE_TYPE_GYRO
         }
 
+        _activated() {
+            super._activated();
+            this._angle.resetTime();
+        }
+
         _query() {
+            if (!this.isActive()) return [0];
             const v = this.getNumber(NumberFormat.Int16LE, 0);
             this._angle.integrate(v - this._drift);
             return [v];
@@ -74,6 +80,7 @@ namespace sensors {
         //% weight=99 blockGap=8
         //% group="Gyro Sensor"
         rate(): number {
+            if (!this.isActive()) return 0;
             this.poke();
             if (this._calibrating)
                 pauseUntil(() => !this._calibrating, 2000);
