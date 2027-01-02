@@ -79,20 +79,18 @@ namespace sensors.internal {
      * Acknowledges UART_PORT_CHANGED on a 0-based port until UART_DATA_READY is asserted.
      */
     function uartClearChange(port: number) {
+        if (port < 0) return;
         control.dmesg(`UART clear change at port ${port}`);
-        const devcon = getDevcon();
         const uartMM = getUartMM();
+        const uartCtl = output.createBuffer(UartCtlOff.Size);
+        uartCtl[UartCtlOff.Port] = port;
         while (true) {
             let status = getUartStatus(port);
-            if (port < 0) break;
 
             if ((status & UART_DATA_READY) != 0 && (status & UART_PORT_CHANGED) == 0) break;
 
-            devcon.setNumber(NumberFormat.Int8LE, DevConOff.Connection + port, DAL.CONN_INPUT_UART);
-            devcon.setNumber(NumberFormat.Int8LE, DevConOff.Type + port, 0);
-            devcon.setNumber(NumberFormat.Int8LE, DevConOff.Mode + port, 0);
-            control.dmesg(`UART_CLEAR_CHANGED status ${status} ${devcon.toHex()}`);
-            uartMM.ioctl(IO.UART_CLEAR_CHANGED, devcon);
+            control.dmesg(`UART_CLEAR_CHANGED status ${status} p:${port}`);
+            uartMM.ioctl(IO.UART_CLEAR_CHANGED, uartCtl);
 
             uartMM.setNumber(NumberFormat.Int8LE, UartOff.Status + port, getUartStatus(port) & 0xfffe);
             pause(10);
